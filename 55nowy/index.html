@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>55nowy — my55.pl</title>
-<meta name="description" content="55nowy: biolink. Wszystkie moje strony i profile w jednym miejscu.">
+<title>@55nowy</title>
+<meta name="description" content="Profil założyciela 55nowy">
 <link rel="icon" type="image/png" href="/my55.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,6 +135,12 @@ main{position:relative;z-index:2;flex:1 0 auto;width:100%;max-width:42rem;margin
 @keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(2.2);opacity:0}}
 .who{min-width:0}
 .who h3{margin:0;font:700 1.25rem var(--serif);color:var(--accent-bright)}
+.who h3 .ch{display:inline-block;animation:chWave 4.2s ease-in-out infinite;animation-delay:calc(var(--d,0)*.11s)}
+@keyframes chWave{
+  0%,50%,82%,100%{transform:translateY(0) scale(1);color:var(--accent-bright);text-shadow:none}
+  64%{transform:translateY(-.3em) scale(1.2) rotate(-4deg);color:var(--accent);text-shadow:0 0 16px var(--accent)}
+}
+.card-in:hover .who h3 .ch{animation-duration:1.15s}
 .who p{margin:.15rem 0 0;color:var(--text-muted);font-size:.85rem;overflow-wrap:anywhere}
 
 .icons{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;padding-top:.6rem}
@@ -148,18 +154,6 @@ main{position:relative;z-index:2;flex:1 0 auto;width:100%;max-width:42rem;margin
 .icons a.has-img:hover img,.icons a.has-img:focus-visible img{transform:scale(1.15) rotate(-6deg)}
 .g55{font:700 1.1rem var(--mono);letter-spacing:-.08em}
 
-.tab{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.6rem;border:1px solid var(--border-strong);background:var(--bg-obsidian);color:var(--accent-bright);font:700 .8rem var(--mono);text-transform:uppercase;letter-spacing:.08em;cursor:pointer;transition:border-color .15s}
-.tab::before{content:"";position:absolute;inset:0;background:var(--accent-dark);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.tab>*{position:relative}
-.tab:hover::before,.tab[aria-expanded="true"]::before{transform:scaleX(1)}
-.tab[aria-expanded="true"]{border-color:var(--accent)}
-.tab .chev{transition:transform .3s}
-.tab[aria-expanded="true"] .chev{transform:rotate(180deg)}
-.panel{display:none;width:min(30rem,100%);max-height:45vh;overflow:auto;padding:1rem 1.15rem;background:var(--bg-obsidian);border:1px solid var(--border-subtle);border-left:3px solid var(--accent);text-align:left;line-height:1.7;color:var(--text-ink)}
-.panel.show{display:block;animation:pop .3s cubic-bezier(.2,.8,.2,1)}
-@keyframes pop{from{opacity:0;transform:translateY(8px)}}
-.panel p{margin:0 0 .8rem}.panel p:last-child{margin:0}
-.panel p.caret::after{content:"▍";color:var(--accent);margin-left:2px;animation:blink 1s steps(1) infinite}
 
 .player{position:relative;width:min(26rem,100%);display:flex;flex-direction:column;gap:.85rem;padding:1rem 1.1rem;text-align:left;overflow:hidden;border:1px solid var(--border-strong);background:linear-gradient(135deg,var(--accent-dark),transparent 65%),var(--bg-obsidian)}
 .player::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
@@ -227,10 +221,6 @@ footer{position:relative;z-index:2;flex:none;padding:.9rem 1rem;text-align:cente
 
 /* ===== Układ: Bio w pasku, muzyka po lewej, skin po prawej ===== */
 .actions{position:relative}
-.bio-btn .chev{color:var(--accent);transition:transform .3s}
-.bio-btn[aria-expanded="true"]{border-color:var(--accent);background:var(--accent-dark)}
-.bio-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
-.panel{position:absolute;top:calc(100% + .6rem);right:0;width:min(28rem,calc(100vw - 2rem));max-height:60vh;z-index:40;box-shadow:0 18px 50px -12px rgba(0,0,0,.65)}
 @media(min-width:1360px){.player{position:fixed;left:max(1rem,calc((100vw - 80rem)/4));top:calc(50% - 6rem);width:19rem;z-index:2}}
 
 /* ===== Odtwarzacz v3 ===== */
@@ -284,8 +274,6 @@ body.go .icons a{animation:iconIn .6s cubic-bezier(.2,.8,.2,1) backwards;animati
       <span class="logo-fb" hidden>my55</span>
     </a>
     <div class="actions">
-      <button class="btn bio-btn" id="tabBio" type="button" aria-expanded="false" aria-controls="panel"><span>Bio</span><span class="chev" aria-hidden="true">▾</span></button>
-      <div class="panel" id="panel" role="region" aria-label="Bio"></div>
       <div class="vol"><button id="mute" type="button" aria-label="Wycisz / włącz dźwięk"><svg viewBox="0 0 24 24"><path id="vi" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button><input id="vr" type="range" min="0" max="100" value="50" aria-label="Głośność"></div>
       <a class="btn btn-back" href="/" aria-label="Wróć na stronę główną my55.pl"><span class="arr" aria-hidden="true">←</span><span class="lbl">Strona główna</span></a>
     </div>
@@ -310,11 +298,9 @@ body.go .icons a{animation:iconIn .6s cubic-bezier(.2,.8,.2,1) backwards;animati
     <canvas class="p-viz" id="viz" aria-hidden="true"></canvas>
     <div class="p-seek"><span id="tcur">0:00</span><input class="range" id="seek" type="range" min="0" max="1000" value="0" aria-label="Przewijanie utworu"><span id="tdur">0:00</span></div>
     <div class="p-ctl">
-      <button class="p-btn sm" id="shuf" type="button" aria-pressed="false" aria-label="Losowa kolejność" title="Losowo"><svg viewBox="0 0 24 24"><path d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg></button>
       <button class="p-btn" id="prev" type="button" aria-label="Poprzedni utwór" title="Poprzedni"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
       <button class="p-btn main" id="play" type="button" aria-label="Odtwarzaj" title="Odtwarzaj / pauza"><svg viewBox="0 0 24 24"><path id="pi" d="M8 5v14l11-7z"/></svg></button>
       <button class="p-btn" id="next" type="button" aria-label="Następny utwór" title="Następny"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
-      <button class="p-btn sm" id="rep" type="button" aria-pressed="false" aria-label="Powtarzaj utwór" title="Powtarzaj utwór"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4zm-4-2V9h-1l-2 1v1h1.5v4H13z"/></svg></button>
     </div>
     <ol class="p-list" id="plist" hidden></ol>
   </div>
@@ -323,7 +309,7 @@ body.go .icons a{animation:iconIn .6s cubic-bezier(.2,.8,.2,1) backwards;animati
     <img class="skin-fb" id="skinFb" alt="Skin Minecraft 55nowy" hidden>
     <div class="skin-cap"><b id="mcNick"></b><span>minecraft</span></div>
     <button class="skin-btn" id="capeBtn" type="button" hidden>↻ pokaż pelerynę</button>
-    <div class="skin-info" id="mcInfo">wczytuję skin…</div>
+    <div class="skin-info" id="mcInfo"></div>
   </aside>
 </main>
 
@@ -338,8 +324,6 @@ const CONFIG = {
   location: "Poland",
   status: "be like 55",
   discordId: "669961091698393143",
-  // Biografia: akapity oddzielaj pustą linią
-  bio: "Tu wpisz swoją biografię. Kim jesteś, co robisz, jaką muzykę tworzysz.\n\nDrugi akapit: osiągnięcia, plany, kontakt do współprac.",
   // Utwory: wrzuć pliki mp3 do folderu music/ obok index.html i wpisz je tutaj
   tracks: [
     { title: "Utwór 1", artist: "55nowy", src: "music/utwor1.mp3" },
@@ -364,8 +348,18 @@ const ICONS={
 };
 const $=id=>document.getElementById(id);
 const RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Nazwa na karcie: litery po kolei unoszą się i świecą (fala)
+function setCardName(t){
+  const el=$("n2");t=String(t||"");
+  if(el.dataset.v===t)return;
+  el.dataset.v=t;el.textContent="";el.setAttribute("aria-label",t);
+  Array.from(t).forEach((c,i)=>{
+    const sp=document.createElement("span");sp.className="ch";sp.setAttribute("aria-hidden","true");
+    sp.style.setProperty("--d",i);sp.textContent=c===" "?" ":c;el.appendChild(sp);
+  });
+}
 $("name").textContent=CONFIG.name;$("name").dataset.t=CONFIG.name;document.title=CONFIG.name+" — my55.pl";
-$("n2").textContent=CONFIG.name;$("loc").textContent=CONFIG.location;$("status").textContent=CONFIG.status;
+setCardName(CONFIG.name);$("loc").textContent=CONFIG.location;$("status").textContent=CONFIG.status;
 if(/^\d{15,22}$/.test(CONFIG.discordId||""))$("tilt").href="https://discord.com/users/"+CONFIG.discordId;
 CONFIG.links.forEach((l,k)=>{
   const a=document.createElement("a");a.href=l.u;
@@ -385,7 +379,7 @@ const aud=$("aud"),TR=CONFIG.tracks||[];
 const MUTE_ON="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z";
 const MUTE_OFF="M3 9v6h4l5 4V5L7 9H3zm13 .6L14.600 11l-1.400-1.400-1.400 1.400 1.400 1.400L14.600 14l1.400 1.400L17.400 14l-1.400-1.400L17.400 11z";
 const PLAY_D="M8 5v14l11-7z",PAUSE_D="M6 5h4v14H6zm8 0h4v14h-4z";
-let vol=.5,muted=false,idx=0,started=false,dragging=false,shuffle=false,repeatOne=false;
+let vol=.5,muted=false,idx=0,started=false,dragging=false;
 let actx=null,an=null,abuf=null;
 const fmt=s=>{if(!isFinite(s))return"0:00";s=Math.floor(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 function applyVol(){aud.volume=muted?0:vol}
@@ -422,10 +416,7 @@ function setTitle(i){
   $("pcount").textContent=String(i+1).padStart(2,"0")+" / "+String(TR.length).padStart(2,"0");
   setMeta(i);updateList();
 }
-function nextIndex(){
-  if(shuffle&&TR.length>1){let n;do{n=Math.floor(Math.random()*TR.length)}while(n===idx);return n}
-  return idx+1;
-}
+function nextIndex(){return idx+1}
 function loadTrack(i,play){
   if(!TR.length)return;
   idx=(i+TR.length)%TR.length;aud.src=TR[idx].src;setTitle(idx);
@@ -451,22 +442,20 @@ TR.forEach((t,k)=>{
 if(TR.length)setTitle(0);
 else{
   $("track").textContent="Brak utworów";$("artist").textContent="Dodaj pliki do folderu music/";
-  ["prev","play","next","seek","shuf","rep","listBtn"].forEach(id=>$(id).disabled=true);
+  ["prev","play","next","seek","listBtn"].forEach(id=>$(id).disabled=true);
 }
 
 aud.addEventListener("play",()=>{$("now").classList.remove("paused");$("pi").setAttribute("d",PAUSE_D);$("play").setAttribute("aria-label","Pauza")});
 aud.addEventListener("pause",()=>{$("now").classList.add("paused");$("pi").setAttribute("d",PLAY_D);$("play").setAttribute("aria-label","Odtwarzaj")});
 aud.addEventListener("loadedmetadata",()=>{$("tdur").textContent=fmt(aud.duration)});
 aud.addEventListener("timeupdate",()=>{if(!dragging&&aud.duration){$("seek").value=aud.currentTime/aud.duration*1000;setPct()}$("tcur").textContent=fmt(aud.currentTime)});
-aud.addEventListener("ended",()=>{if(repeatOne){aud.currentTime=0;aud.play().catch(()=>{})}else loadTrack(nextIndex(),true)});
+aud.addEventListener("ended",()=>loadTrack(idx+1,true));
 aud.addEventListener("error",()=>{if(TR.length){$("track").textContent="Nie znaleziono pliku";$("artist").textContent=TR[idx].src}$("now").classList.add("paused")});
 $("play").addEventListener("click",togglePlay);
 $("next").addEventListener("click",()=>{started=true;initAnalyser();loadTrack(nextIndex(),true)});
 $("prev").addEventListener("click",()=>{started=true;initAnalyser();if(aud.currentTime>3)aud.currentTime=0;else loadTrack(idx-1,true)});
 $("seek").addEventListener("input",e=>{dragging=true;setPct();if(aud.duration)aud.currentTime=e.target.value/1000*aud.duration});
 $("seek").addEventListener("change",()=>{dragging=false});
-$("shuf").addEventListener("click",e=>{shuffle=!shuffle;e.currentTarget.setAttribute("aria-pressed",String(shuffle))});
-$("rep").addEventListener("click",e=>{repeatOne=!repeatOne;e.currentTarget.setAttribute("aria-pressed",String(repeatOne))});
 $("listBtn").addEventListener("click",e=>{const o=e.currentTarget.getAttribute("aria-expanded")==="true";e.currentTarget.setAttribute("aria-expanded",String(!o));$("plist").hidden=o});
 $("mute").addEventListener("click",()=>{muted=!muted;applyVol();$("vi").setAttribute("d",muted?MUTE_OFF:MUTE_ON)});
 $("vr").addEventListener("input",e=>{vol=e.target.value/100;muted=false;applyVol();$("vi").setAttribute("d",MUTE_ON)});
@@ -520,7 +509,7 @@ applyVol();setPct();
 const DOT={online:"online",idle:"idle",dnd:"dnd",offline:""};
 function render(d){
   const u=d.discord_user;if(!u)return;
-  $("n2").textContent=u.global_name||u.username;
+  setCardName(u.global_name||u.username);
   if(u.avatar&&/^[a-z0-9_]+$/i.test(u.avatar)){
     $("av").style.backgroundImage="url(https://cdn.discordapp.com/avatars/"+u.id+"/"+u.avatar+".png?size=256)";
     $("avtxt").style.display="none";
@@ -557,36 +546,6 @@ async function lanyard(){
 }
 lanyard();setInterval(lanyard,15000);
 
-
-// ===== Zakładka Bio (efekt pisania) =====
-const panel=$("panel"),tabBio=$("tabBio");let typeIv;
-function fillBio(){
-  clearInterval(typeIv);panel.textContent="";
-  const parts=String(CONFIG.bio).split(/\n\s*\n/);
-  const ps=parts.map(()=>{const p=document.createElement("p");panel.appendChild(p);return p});
-  if(RM){ps.forEach((p,i)=>p.textContent=parts[i]);return}
-  let pi=0,ci=0;ps[0].classList.add("caret");
-  typeIv=setInterval(()=>{
-    ci+=2;ps[pi].textContent=parts[pi].slice(0,ci);
-    if(ci>=parts[pi].length){
-      ps[pi].textContent=parts[pi];ps[pi].classList.remove("caret");pi++;ci=0;
-      if(pi>=ps.length){clearInterval(typeIv);return}
-      ps[pi].classList.add("caret");
-    }
-  },18);
-}
-document.addEventListener("click",e=>{
-  if(tabBio.getAttribute("aria-expanded")==="true"&&!panel.contains(e.target)&&!tabBio.contains(e.target))tabBio.click();
-});
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"&&tabBio.getAttribute("aria-expanded")==="true")tabBio.click();
-});
-tabBio.addEventListener("click",()=>{
-  const open=tabBio.getAttribute("aria-expanded")==="true";
-  tabBio.setAttribute("aria-expanded",String(!open));
-  if(open){panel.classList.remove("show");clearInterval(typeIv);return}
-  fillBio();panel.classList.add("show");
-});
 
 // ===== Wejście: napis "rozszyfrowuje się" =====
 function scramble(el,final){
@@ -701,7 +660,6 @@ if(!RM&&window.matchMedia("(hover:hover)").matches){
   }
 
   async function start(){
-    say("ładuję bibliotekę 3D…");
     try{
       await loadScript([
         "https://cdn.jsdelivr.net/npm/skinview3d@3.0.1/bundles/skinview3d.bundle.js",
@@ -716,7 +674,6 @@ if(!RM&&window.matchMedia("(hover:hover)").matches){
     const https=u=>String(u).replace(/^http:/,"https:");
     if(mc.skin)skins.push({u:mc.skin,n:"własny plik"});
     if(mc.cape)capes.push({u:mc.cape,n:"własny plik"});
-    say("pobieram dane gracza…");
     const R=await Promise.allSettled([
       getJSON("https://api.ashcon.app/mojang/v2/user/"+who),
       getJSON("https://playerdb.co/api/player/minecraft/"+who),
@@ -752,7 +709,6 @@ if(!RM&&window.matchMedia("(hover:hover)").matches){
     try{viewer=new skinview3d.SkinViewer({canvas:cv,width:d.w,height:d.h})}
     catch(e){console.warn("WebGL:",e);fallback("WebGL niedostępny w tej przeglądarce");return}
 
-    say("pobieram skin…");
     let skinSrc=null;
     for(const c of skins){
       try{await viewer.loadSkin(c.u,model?{model:model}:undefined);skinSrc=c.n;break}
@@ -760,13 +716,11 @@ if(!RM&&window.matchMedia("(hover:hover)").matches){
     }
     if(!skinSrc){fallback("nie udało się pobrać skina (wrzuć własny plik, np. mc/skin.png)");return}
 
-    say("szukam peleryny…");
     let capeSrc=null;
     for(const c of capes){
       try{await viewer.loadCape(c.u);capeSrc=c.n;break}
       catch(e){console.info("Peleryna "+c.n+": nie wczytano")}
     }
-    say("skin: "+skinSrc+(capeSrc?" • peleryna: "+capeSrc:" • peleryny nie znaleziono w publicznych API (wybierz ją w profilu na minecraft.net albo wrzuć mc/cape.png)"));
 
     viewer.controls.enableZoom=false;viewer.controls.enablePan=false;
     viewer.autoRotate=false;
@@ -819,4 +773,3 @@ if(!RM&&window.matchMedia("(hover:hover)").matches){
 </script>
 </body>
 </html>
-
