@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>my55.pl - Strona główna</title>
-    <meta name="description" content="my55.pl: Strona główna">
+    <title>my55.pl — 55tools, archiwum KM-55, 55bot i 55nowy</title>
+    <meta name="description" content="my55.pl: praktyczne narzędzia, archiwum Kolektywu Miłośników 55, 55bot oraz biolink 55nowy.">
     <link rel="icon" type="image/png" href="my55.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -139,6 +139,12 @@
         .tools-feature:hover .tools-go { transform: translateX(6px); }
         .tools-ghost { position: absolute; right: -1rem; bottom: -2.2rem; font-family: 'Space Mono', monospace; font-weight: 700; font-size: clamp(7rem, 20vw, 15rem); line-height: 1; letter-spacing: -0.08em; color: var(--accent-dark); pointer-events: none; user-select: none; }
 
+
+        /* Animacja nazw kart: podkreślenie rośnie, tytuł lekko się przesuwa i zmienia kolor */
+        .card-title { display: inline-block; align-self: flex-start; padding-bottom: 2px; background-image: linear-gradient(var(--accent), var(--accent)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 2px; transition: background-size .45s cubic-bezier(.2,.7,.2,1), transform .35s cubic-bezier(.2,.7,.2,1), color .25s ease; }
+        .home-tile:hover .card-title, .home-tile:focus-visible .card-title,
+        .tools-feature:hover .card-title, .tools-feature:focus-visible .card-title { background-size: 100% 2px; transform: translateX(6px); color: var(--accent); }
+
         .nav-pill { transition: background .15s ease, border-color .15s ease, color .15s ease; }
         .nav-pill:hover { border-color: var(--accent); color: var(--accent-bright); }
 
@@ -224,9 +230,10 @@
 
             <!-- Nawigacja -->
             <nav aria-label="Główne działy my55.pl" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 font-mono text-xs">
-                <a href="/tools" class="nav-pill px-4 py-2 bg-crimson text-white font-bold border border-crimson shrink-0">/tools</a>
+                <a href="/55tools" class="nav-pill px-4 py-2 bg-crimson text-white font-bold border border-crimson shrink-0">/55tools</a>
                 <a href="/km" class="nav-pill px-4 py-2 border border-crimson-border text-ink shrink-0">/km</a>
-                <a href="/bot" class="nav-pill px-4 py-2 border border-crimson-border text-ink shrink-0">/bot</a>
+                <a href="/55bot" class="nav-pill px-4 py-2 border border-crimson-border text-ink shrink-0">/55bot</a>
+                <a href="/55nowy" class="nav-pill px-4 py-2 border border-crimson-border text-ink shrink-0">/55nowy</a>
             </nav>
         </div>
     </header>
@@ -237,48 +244,55 @@
             <div class="flex items-center gap-2 font-mono text-xs text-crimson font-bold">
                 <span class="w-2 h-2 rounded-full bg-crimson animate-pulse"></span>
                 <span>my55.pl</span>
-                <span class="text-muted font-normal">prowadzone przez @55nowy</span>
+                <span class="text-muted font-normal">prowadzone przez 55nowy</span>
             </div>
 
             <!-- Hero -->
             <div class="hero-seq max-w-4xl space-y-6 py-2 sm:py-8">
                 <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-extrabold text-crimson-bright leading-[1.05] tracking-tight">Witaj na my55.pl</h1>
                 <div class="prose-home text-base sm:text-lg max-w-2xl">
-                    <p>Poznaj moje projekty powstające po to, by usprawniać pracę innym i budować społeczność z charakterem. Praktyczne narzędzia, autorskie inicjatywy i wszystko pod jednym adresem. - @55nowy</p>
+                    <p>Poznaj moje projekty powstające po to, by usprawniać pracę innym i budować społeczność z charakterem. Praktyczne narzędzia, autorskie inicjatywy i wszystko pod jednym adresem. - 55nowy</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
-                    <a href="/tools" class="px-7 py-4 bg-crimson text-white font-bold inline-flex items-center gap-2.5 text-sm hover:brightness-110 transition">
+                    <a href="/55tools" class="px-7 py-4 bg-crimson text-white font-bold inline-flex items-center gap-2.5 text-sm hover:brightness-110 transition">
                         <span>55tools</span><span aria-hidden="true">→</span>
                     </a>
                     <a href="/km" class="px-5 py-4 border border-crimson-border text-ink hover:border-crimson transition-colors">Archiwum KM-55</a>
-                    <a href="/bot" class="px-5 py-4 border border-crimson-border text-ink hover:border-crimson transition-colors">Bot</a>
+                    <a href="/55bot" class="px-5 py-4 border border-crimson-border text-ink hover:border-crimson transition-colors">55bot</a>
+                    <a href="/55nowy" class="px-5 py-4 border border-crimson-border text-ink hover:border-crimson transition-colors">55nowy</a>
                 </div>
             </div>
 
             <!-- Wyróżniony panel: narzędzia -->
-            <a href="/tools" class="tools-feature p-6 sm:p-10" aria-label="Przejdź do narzędzi">
-                <span class="tools-ghost" aria-hidden="true">/tools</span>
+            <a href="/55tools" class="tools-feature p-6 sm:p-10" aria-label="Przejdź do 55tools">
+                <span class="tools-ghost" aria-hidden="true">/55tools</span>
                 <div class="relative max-w-2xl space-y-3">
                     <span class="inline-block px-2 py-0.5 bg-crimson text-white font-mono text-[11px] font-bold">Najczęściej wybierane</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-crimson-bright leading-tight">Wszystkie narzędzia w jednym miejscu</h2>
+                    <h2 class="card-title font-serif text-3xl sm:text-4xl font-extrabold text-crimson-bright leading-tight">55tools: wszystkie narzędzia w jednym miejscu</h2>
                     <p class="text-sm sm:text-base text-muted leading-relaxed">Najważniejsza część my55.pl. Narzędzia są rozwijane na bieżąco, a wszystko, co nowe, pojawia się najpierw tutaj.</p>
-                    <span class="tools-go inline-flex items-center gap-2 pt-2 font-mono text-sm font-bold text-crimson">my55.pl/tools <span aria-hidden="true">→</span></span>
+                    <span class="tools-go inline-flex items-center gap-2 pt-2 font-mono text-sm font-bold text-crimson">my55.pl/55tools <span aria-hidden="true">→</span></span>
                 </div>
             </a>
 
             <!-- Pozostałe działy -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <a href="/km" class="home-tile">
                     <span class="tile-arrow" aria-hidden="true">→</span>
-                    <span class="font-serif text-xl font-bold text-crimson-bright">Archiwum KM-55</span>
+                    <span class="card-title font-serif text-xl font-bold text-crimson-bright">Archiwum KM-55</span>
                     <span class="text-xs text-muted">Ogłoszenia, encyklopedia i dokumenty Kolektywu Miłośników 55.</span>
                     <span class="font-mono text-[11px] text-crimson mt-2">my55.pl/km</span>
                 </a>
-                <a href="/bot" class="home-tile">
+                <a href="/55bot" class="home-tile">
                     <span class="tile-arrow" aria-hidden="true">→</span>
-                    <span class="font-serif text-xl font-bold text-crimson-bright">55bot</span>
-                    <span class="text-xs text-muted">Informacje o bocie 55bot i jak z niego korzystać.</span>
+                    <span class="card-title font-serif text-xl font-bold text-crimson-bright">55bot</span>
+                    <span class="text-xs text-muted">Informacje o bocie i jak z niego korzystać.</span>
                     <span class="font-mono text-[11px] text-crimson mt-2">my55.pl/55bot</span>
+                </a>
+                <a href="/55nowy" class="home-tile">
+                    <span class="tile-arrow" aria-hidden="true">→</span>
+                    <span class="card-title font-serif text-xl font-bold text-crimson-bright">55nowy</span>
+                    <span class="text-xs text-muted">Biolink: wszystkie moje strony i profile w jednym miejscu.</span>
+                    <span class="font-mono text-[11px] text-crimson mt-2">my55.pl/55nowy</span>
                 </a>
             </div>
         </div>
@@ -286,11 +300,12 @@
 
     <footer class="border-t border-crimson-border bg-obsidian py-4 mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-muted">
-            <div>my55.pl — 55nowy</div>
+            <div>my55.pl — prowadzone przez 55nowy</div>
             <div class="flex items-center gap-4">
-                <a href="/tools" class="hover:text-crimson transition-colors">/tools</a>
+                <a href="/55tools" class="hover:text-crimson transition-colors">/55tools</a>
                 <a href="/km" class="hover:text-crimson transition-colors">/km</a>
-                <a href="/bot" class="hover:text-crimson transition-colors">/bot</a>
+                <a href="/55bot" class="hover:text-crimson transition-colors">/55bot</a>
+                <a href="/55nowy" class="hover:text-crimson transition-colors">/55nowy</a>
             </div>
         </div>
     </footer>
