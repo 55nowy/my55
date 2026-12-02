@@ -2,44 +2,101 @@ name: 55info Auto Fact-Check
 
 on:
   schedule:
-    - cron: '0 */6 * * *' # Uruchamia się co 6 godzin
-  workflow_dispatch:       # Pozwala uruchomić ręcznie jednym przyciskiem na GitHubie
+    - cron: '0 */6 * * *'   # co 6 godzin
+  workflow_dispatch:         # ręczne uruchomienie przyciskiem na GitHubie
+    inputs:
+      force:
+        description: 'Uruchom mimo otwartego PR-a (nadpisze niezatwierdzony szkic)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
   pull-requests: write
 
+# nigdy dwa przebiegi naraz (konflikty processed.json / gałęzi szkicu)
+concurrency:
+  group: 55info-factcheck
+  cancel-in-progress: false
+
 jobs:
   analyze:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SUMMARY_FILE: ${{ runner.temp }}/55info_summary.json
     steps:
       - name: Pobierz repozytorium
         uses: actions/checkout@v4
 
+      # Jeśli poprzednia analiza wciąż czeka na decyzję, nie spalamy limitu Gemini.
+      - name: Sprawdź, czy czeka niezatwierdzony PR
+        id: gate
+        run: |
+          OPEN=$(gh pr list --head 55info-draft --state open --json url --jq '.[0].url // empty')
+          if [ -n "$OPEN" ] && [ "${{ inputs.force }}" != "true" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Czeka niezatwierdzony PR: $OPEN — pomijam ten przebieg (Merge albo Close, żeby ruszyć dalej)."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Konfiguracja Pythona
+        if: steps.gate.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: pip
+          cache-dependency-path: 55info/scripts/requirements.txt
 
       - name: Instalacja bibliotek
+        if: steps.gate.outputs.skip != 'true'
         run: pip install -r 55info/scripts/requirements.txt
 
       - name: Uruchomienie analizatora 55info
+        if: steps.gate.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python 55info/scripts/analyzer.py
 
+      # processed.json trafia od razu na główną gałąź (niezależnie od decyzji o PR-ze),
+      # dzięki czemu ten sam artykuł nie wraca, także po odrzuceniu analizy.
+      - name: Zapisz processed.json na głównej gałęzi
+        if: steps.gate.outputs.skip != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 55info/processed.json
+          if ! git diff --cached --quiet; then
+            git commit -m "55info: zaktualizowano processed.json"
+            git pull --rebase origin "${{ github.event.repository.default_branch }}" || true
+            git push origin "HEAD:${{ github.event.repository.default_branch }}"
+          fi
+
       - name: Utwórz Pull Request do akceptacji
+        id: cpr
+        if: steps.gate.outputs.skip != 'true'
         uses: peter-evans/create-pull-request@v6
         with:
+          add-paths: |
+            55info/articles.json
+            55info/feed.xml
+            55info/a/**
           commit-message: "55info: nowa analiza do akceptacji"
           branch: "55info-draft"
           delete-branch: true
           title: "📰 55info: Nowa analiza artykułu do publikacji"
           body: |
-            Automatyczna analiza wygenerowana przez system **55info**.
+            Automatyczna analiza wygenerowana przez system **55info** (AI).
             Sprawdź zmiany w pliku `55info/articles.json`.
-            
+
             - Kliknij **Merge pull request**, aby opublikować na `my55.pl/55info`.
-            - Kliknij **Close pull request**, aby odrzucić.
+            - Kliknij **Close pull request**, aby odrzucić (artykuł nie wróci — jest w `processed.json`).
+
+      - name: Powiadomienie na Discordzie (z linkiem do PR-a)
+        if: steps.gate.outputs.skip != 'true' && steps.cpr.outputs.pull-request-url != ''
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python 55info/scripts/analyzer.py --notify "${{ steps.cpr.outputs.pull-request-url }}"
