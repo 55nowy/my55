@@ -1,1 +1,45 @@
+name: 55info Auto Fact-Check
 
+on:
+  schedule:
+    - cron: '0 */6 * * *' # Uruchamia się co 6 godzin
+  workflow_dispatch:       # Pozwala uruchomić ręcznie jednym przyciskiem na GitHubie
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobierz repozytorium
+        uses: actions/checkout@v4
+
+      - name: Konfiguracja Pythona
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalacja bibliotek
+        run: pip install -r scripts/requirements.txt
+
+      - name: Uruchomienie analizatora 55info
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python scripts/analyzer.py
+
+      - name: Utwórz Pull Request do akceptacji
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "55info: nowa analiza do akceptacji"
+          branch: "55info-draft"
+          delete-branch: true
+          title: "📰 55info: Nowa analiza artykułu do publikacji"
+          body: |
+            Automatyczna analiza wygenerowana przez system **55info**.
+            Sprawdź zmiany w pliku `55info/articles.json`.
+            
+            - Kliknij **Merge pull request**, aby opublikować na `my55.pl/55info`.
+            - Kliknij **Close pull request**, aby odrzucić.
