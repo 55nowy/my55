@@ -3,7 +3,7 @@
     "id": "1b0767f0",
     "date": "2026-12-02",
     "score": 9,
-    "source_name": "Polsat News - Wiadomości - Polska",
+    "source_name": "Polsat News",
     "source_url": "https://www.polsatnews.pl/wiadomosc/2026-12-02/kara-dla-dominiki-chorosinskiej-poslanka-pis-szczekala-w-sejmie/",
     "original_title": "Kara dla Dominiki Chorosińskiej. Posłanka PiS \"szczekała\" w Sejmie",
     "title": "Analiza Faktu: Kara dla Dominiki Chorosińskiej za incydent w Sejmie",
@@ -11,24 +11,11 @@
     "claims": "Artykuł twierdzi, że Komisja Etyki Poselskiej nałożyła karę upomnienia na posłankę PiS Dominikę Chorosińską za wydawanie odgłosów szczekania podczas wystąpienia wicepremiera Władysława Kosiniaka-Kamysza. Informuje również o umorzeniu wniosków ws. innych posłów PiS.",
     "analysis": "Weryfikacja faktów w ogólnodostępnych źródłach medialnych potwierdza, że Komisja Etyki Poselskiej zajmowała się tą sprawą i podjęła decyzję o ukaraniu posłanki Chorosińskiej upomnieniem w związku z jej zachowaniem podczas posiedzenia Sejmu we wrześniu. Relacja przewodniczącej komisji Elżbiety Burkiewicz jest spójna i zgodna z faktami.\n\nTytuł oraz śródtytuły mają charakter lekko sensacyjny („szczekała” w cudzysłowie), jednak w tym przypadku cudzysłów jest w pełni uzasadniony, ponieważ odnosi się do naśladowania odgłosów zwierzęcych, co stanowiło istotę zarzutu etycznego. Tekst nie zawiera przekłamań merytorycznych ani manipulacji, a wszelkie cytaty i decyzje komisji zostały oddane wiernie.",
     "verdict": "Informacja jest w pełni prawdziwa, oparta na oficjalnych komunikatach Komisji Etyki Poselskiej, a forma podania, choć chwytliwa, nie narusza zasad rzetelności dziennikarskiej.",
-    "references": [
-      "https://www.polsatnews.pl/wiadomosc/2026-12-02/kara-dla-dominiki-chorosinskiej-poslanka-pis-szczekala-w-sejmie/"
-    ]
-  },
-  {
-    "id": "start-55info-01",
-    "date": "2026-12-02",
-    "score": 4,
-    "source_name": "Przykładowy Portal Newsowy",
-    "source_url": "https://my55.pl",
-    "original_title": "SZOK! Od jutra wszyscy kierowcy zapłacą gigantyczny podatek? Sprawdź!",
-    "title": "Clickbait o nowym podatku dla kierowców — co faktycznie się zmienia?",
-    "summary": "Nagłówek sugeruje natychmiastową opłatę dla każdego kierowcy w Polsce. W rzeczywistości chodzi o projekt unijnej dyrektywy planowanej najwcześniej za kilka lat.",
-    "claims": "Artykuł twierdzi, że od najbliższego dnia każdy posiadacz samochodu osobowego w Polsce zostanie objęty nową, wysoką opłatą ekologiczną.",
-    "analysis": "Analiza treści wykazała klasyczny mechanizm clickbaitu. W pierwszym akapicie autor buduje panikę, jednak dopiero na samym dole tekstu drobnym drukiem wyjaśnia, że przepisy są dopiero na etapie wstępnych konsultacji w Parlamencie Europejskim.\n\nCo więcej, projekt dotyczy wyłącznie nowych pojazdów rejestrowanych po 2030 roku i nie obejmuje obecnych właścicieli aut spalinowych.",
-    "verdict": "Tytuł wprowadza w błąd i celowo wywołuje strach dla kliknięć. Treść artykułu przeczy jego własnemu nagłówkowi.",
-    "references": [
-      "https://www.gov.pl/web/infrastruktura"
-    ]
+    "references": [],
+    "tags": [
+      "polityka",
+      "wypowiedź"
+    ],
+    "percent": 90
   }
 ]
