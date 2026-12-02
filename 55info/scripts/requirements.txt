@@ -1,1 +1,4 @@
-
+google-genai
+feedparser
+trafilatura
+requests
