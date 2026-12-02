@@ -22,13 +22,13 @@ jobs:
           python-version: '3.11'
 
       - name: Instalacja bibliotek
-        run: pip install -r scripts/requirements.txt
+        run: pip install -r 55info/scripts/requirements.txt
 
       - name: Uruchomienie analizatora 55info
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: python scripts/analyzer.py
+        run: python 55info/scripts/analyzer.py
 
       - name: Utwórz Pull Request do akceptacji
         uses: peter-evans/create-pull-request@v6
