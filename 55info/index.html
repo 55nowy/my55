@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="crimson-55" style="--text-scale: 1; --prose-line-height: 1.75; --prose-letter-spacing: 0em;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>55info — Weryfikacja faktów i analiza mediów | my55.pl</title>
+    <meta name="description" content="55info: niezależna analiza popularnych artykułów, weryfikacja faktów i tropienie manipulacji prowadzona przez 55nowy.">
+    <link rel="icon" type="image/png" href="../my55.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        void: 'var(--bg-void)',
+                        obsidian: 'var(--bg-obsidian)',
+                        panel: 'var(--bg-panel)',
+                        ink: 'var(--text-ink)',
+                        muted: 'var(--text-muted)',
+                        crimson: {
+                            DEFAULT: 'var(--accent)',
+                            bright: 'var(--accent-bright)',
+                            muted: 'var(--accent-muted)',
+                            dark: 'var(--accent-dark)',
+                            border: 'var(--border-subtle)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        mono: ['Space Mono', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --bg-void: #050505;
+            --bg-obsidian: #0c0c0e;
+            --bg-panel: #141417;
+            --text-ink: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --accent: #ef4444;
+            --accent-bright: #ffffff;
+            --accent-muted: #b91c1c;
+            --accent-dark: rgba(220, 38, 38, 0.16);
+            --border-subtle: rgba(239, 68, 68, 0.28);
+            --border-strong: rgba(239, 68, 68, 0.72);
+            --grid-line: rgba(239, 68, 68, 0.08);
+            --text-scale: 1;
+            --prose-line-height: 1.75;
+            --prose-letter-spacing: 0em;
+        }
+        html[data-theme="high-contrast-dark"] {
+            --bg-void: #000000;
+            --bg-obsidian: #070707;
+            --bg-panel: #111111;
+            --text-ink: #ffffff;
+            --text-muted: #e4e4e7;
+            --accent: #ff2a2a;
+            --accent-bright: #ffffff;
+            --accent-muted: #ff6b6b;
+            --accent-dark: rgba(255, 42, 42, 0.22);
+            --border-subtle: rgba(255, 255, 255, 0.34);
+            --border-strong: #ff2a2a;
+            --grid-line: rgba(255, 255, 255, 0.06);
+        }
+        html[data-theme="light-readable"] {
+            --bg-void: #f8f7f7;
+            --bg-obsidian: #ffffff;
+            --bg-panel: #f1efef;
+            --text-ink: #111113;
+            --text-muted: #52525b;
+            --accent: #c81e1e;
+            --accent-bright: #09090b;
+            --accent-muted: #991b1b;
+            --accent-dark: rgba(200, 30, 30, 0.1);
+            --border-subtle: rgba(24, 24, 27, 0.16);
+            --border-strong: #c81e1e;
+            --grid-line: rgba(200, 30, 30, 0.06);
+        }
+        html { font-size: calc(16px * var(--text-scale)); }
+        body { background-color: var(--bg-void); color: var(--text-ink); overflow-x: hidden; }
+        ::selection { background: var(--accent); color: #ffffff; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-void); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-muted); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        .bg-archival-grid {
+            background-size: 36px 36px;
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .prose-article p, .prose-article li { line-height: var(--prose-line-height); letter-spacing: var(--prose-letter-spacing); }
+
+        @keyframes logo-breathe {
+            0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.35)); }
+            50% { transform: translateY(-2px); filter: drop-shadow(0 0 18px rgba(239, 68, 68, 0.65)); }
+        }
+        .logo-mark { animation: logo-breathe 3s ease-in-out infinite; }
+
+        .article-card {
+            position: relative;
+            background: var(--bg-obsidian);
+            border: 1px solid var(--border-subtle);
+            transition: border-color .2s ease, background .2s ease, transform .2s ease;
+        }
+        .article-card:hover {
+            border-color: var(--accent);
+            background: var(--bg-panel);
+        }
+        .nav-pill { transition: background .15s ease, border-color .15s ease, color .15s ease; }
+        .nav-pill:hover { border-color: var(--accent); color: var(--accent-bright); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-archival-grid antialiased">
+
+    <!-- Nagłówek -->
+    <header class="border-b border-crimson-border bg-obsidian/95 sticky top-0 z-30 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3 sm:py-4 gap-3">
+                <a href="/" class="flex items-center gap-3 sm:gap-4 shrink-0 group" title="my55.pl — strona główna">
+                    <img src="../my55.png" alt="my55" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="h-12 sm:h-16 md:h-[72px] w-auto object-contain logo-mark transition-transform duration-200 group-hover:scale-105">
+                    <span class="hidden font-serif italic font-extrabold text-3xl sm:text-5xl text-crimson tracking-tight logo-mark">my55</span>
+                </a>
+
+                <div class="flex items-center gap-2 sm:gap-2.5 relative">
+                    <button id="accessibility-toggle-btn" type="button" onclick="toggleAccessibilityPopover(event)" aria-expanded="false" aria-controls="accessibility-popover" class="h-10 px-3 border border-crimson-border bg-panel hover:border-crimson text-ink font-mono text-xs flex items-center gap-2 transition-colors cursor-pointer" title="Ustawienia czytelności">
+                        <svg class="w-4 h-4 text-crimson shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19L9.5 5h1L16 19" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M5.8 14.5h8.4" stroke-linecap="round"></path>
+                            <circle cx="19" cy="7" r="2.2"></circle>
+                            <path d="M19 9.2V17" stroke-linecap="round"></path>
+                        </svg>
+                        <span class="hidden sm:inline font-bold">Czytelność</span>
+                    </button>
+                    <a href="https://discord.gg/sXFHZYu6Px" target="_blank" rel="noopener noreferrer" class="h-10 px-3 sm:px-4 bg-crimson text-white border border-crimson font-mono text-xs font-bold flex items-center gap-2 shrink-0 hover:brightness-110">
+                        <span class="hidden sm:inline">Discord</span>
+                        <span>↗</span>
+                    </a>
+
+                    <!-- Popover ustawień czytelności -->
+                    <div id="accessibility-popover" class="absolute right-0 top-12 w-80 max-w-[calc(100vw-2rem)] bg-obsidian border border-[var(--border-strong)] p-4 shadow-2xl z-40 space-y-4 font-mono text-xs hidden">
+                        <div class="flex items-center justify-between border-b border-crimson-border pb-2">
+                            <span class="font-bold text-crimson">Ustawienia czytelności</span>
+                            <button type="button" onclick="resetPrefs()" class="text-[10px] text-muted hover:text-crimson underline cursor-pointer">Domyślne</button>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="text-[10px] text-muted">Motyw kolorystyczny</div>
+                            <div class="grid grid-cols-1 gap-1.5">
+                                <button type="button" data-theme-option="crimson-55" onclick="setThemeMode('crimson-55')" class="theme-opt-btn flex items-center justify-between px-3 py-2 border bg-panel hover:border-crimson text-left cursor-pointer border-crimson-border">
+                                    <span>Czarny-Czerwony 55</span>
+                                </button>
+                                <button type="button" data-theme-option="high-contrast-dark" onclick="setThemeMode('high-contrast-dark')" class="theme-opt-btn flex items-center justify-between px-3 py-2 border bg-panel hover:border-crimson text-left cursor-pointer border-crimson-border">
+                                    <span>Kontrastowy Ciemny</span>
+                                </button>
+                                <button type="button" data-theme-option="light-readable" onclick="setThemeMode('light-readable')" class="theme-opt-btn flex items-center justify-between px-3 py-2 border border-crimson-border bg-panel hover:border-crimson text-left cursor-pointer">
+                                    <span>Jasny Czytelny</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-[10px] text-muted">
+                                <span>Skala tekstu</span>
+                                <span id="current-scale-label" class="text-crimson font-bold">100%</span>
+                            </div>
+                            <div class="grid grid-cols-4 gap-1.5">
+                                <button type="button" data-scale-option="0.9" onclick="setTextScale(0.9)" class="scale-opt-btn py-1.5 border border-crimson-border bg-panel hover:border-crimson text-center cursor-pointer">90%</button>
+                                <button type="button" data-scale-option="1" onclick="setTextScale(1)" class="scale-opt-btn py-1.5 border border-crimson-border bg-panel hover:border-crimson text-center cursor-pointer">100%</button>
+                                <button type="button" data-scale-option="1.15" onclick="setTextScale(1.15)" class="scale-opt-btn py-1.5 border border-crimson-border bg-panel hover:border-crimson text-center cursor-pointer">115%</button>
+                                <button type="button" data-scale-option="1.3" onclick="setTextScale(1.3)" class="scale-opt-btn py-1.5 border border-crimson-border bg-panel hover:border-crimson text-center cursor-pointer">130%</button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-1 border-t border-crimson-border">
+                            <div>
+                                <div class="text-xs font-bold text-crimson-bright">Luźniejsze odstępy</div>
+                                <div class="text-[10px] text-muted">Większa interlinia w tekstach</div>
+                            </div>
+                            <button id="btn-loose-spacing" type="button" onclick="toggleLooseSpacing()" class="px-3 py-1.5 border border-crimson-border bg-panel hover:border-crimson text-[11px] font-bold cursor-pointer">Wył.</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nawigacja -->
+            <nav aria-label="Główne działy my55.pl" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 font-mono text-xs">
+                <a href="/55info" class="nav-pill px-4 py-2 bg-crimson text-white font-bold border border-crimson shrink-0">/55info</a>
+                <a href="/55tools" class="nav-pill px-4 py-2 border border-crimson-border text-ink shrink-0">/55tools</a>
+                <a href="/km" class="nav-pill px-4 py-2 border border-crimson-border text-ink shrink-0">/km</a>
+                <a href="/55bot" class="nav-pill px-4 py-2 border border-crimson-border text-ink shrink-0">/55bot</a>
+                <a href="/55nowy" class="nav-pill px-4 py-2 border border-crimson-border text-ink shrink-0">/55nowy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+        <!-- Widok listy analiz -->
+        <div id="list-view" class="space-y-8">
+            <div class="space-y-3 border-b border-crimson-border pb-6">
+                <div class="flex items-center gap-2 font-mono text-xs text-crimson font-bold">
+                    <span class="w-2 h-2 rounded-full bg-crimson animate-pulse"></span>
+                    <span>my55.pl/55info</span>
+                    <span class="text-muted font-normal">— system weryfikacji informacji</span>
+                </div>
+                <h1 class="font-serif text-4xl sm:text-5xl font-extrabold text-crimson-bright tracking-tight">55info: Sprawdzamy, co piszą w sieci</h1>
+                <p class="text-sm sm:text-base text-muted max-w-3xl">Automatyczna analiza najpopularniejszych artykułów wspomagana przez AI, weryfikowana i zatwierdzana ręcznie przed publikacją. Oddzielamy fakty od clickbaitu.</p>
+            </div>
+
+            <!-- Filtry -->
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                <button onclick="filterArticles('ALL')" data-filter="ALL" class="filter-btn px-3.5 py-2 border border-crimson bg-crimson text-white font-bold cursor-pointer">Wszystkie</button>
+                <button onclick="filterArticles('PRAWDA')" data-filter="PRAWDA" class="filter-btn px-3.5 py-2 border border-crimson-border bg-obsidian text-ink hover:border-crimson cursor-pointer">Wiarygodne (8-10)</button>
+                <button onclick="filterArticles('MANIPULACJA')" data-filter="MANIPULACJA" class="filter-btn px-3.5 py-2 border border-crimson-border bg-obsidian text-ink hover:border-crimson cursor-pointer">Manipulacja / Clickbait (4-7)</button>
+                <button onclick="filterArticles('FAŁSZ')" data-filter="FAŁSZ" class="filter-btn px-3.5 py-2 border border-crimson-border bg-obsidian text-ink hover:border-crimson cursor-pointer">Dezinformacja (1-3)</button>
+            </div>
+
+            <!-- Kontener kart -->
+            <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="col-span-full py-12 text-center font-mono text-xs text-muted">Ładowanie bazy analiz 55info...</div>
+            </div>
+        </div>
+
+        <!-- Widok pojedynczej analizy -->
+        <div id="detail-view" class="hidden space-y-6 max-w-4xl">
+            <button onclick="closeArticle()" class="px-4 py-2 border border-crimson-border bg-obsidian hover:border-crimson font-mono text-xs text-ink inline-flex items-center gap-2 cursor-pointer">
+                <span>←</span> Wróć do listy analiz 55info
+            </button>
+            <article id="article-content" class="bg-obsidian border border-crimson-border p-6 sm:p-10 space-y-6 prose-article"></article>
+        </div>
+    </main>
+
+    <footer class="border-t border-crimson-border bg-obsidian py-4 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-muted">
+            <div>my55.pl/55info — prowadzone przez 55nowy</div>
+            <div class="flex items-center gap-4">
+                <a href="/" class="hover:text-crimson transition-colors">Strona główna</a>
+                <a href="/55tools" class="hover:text-crimson transition-colors">/55tools</a>
+                <a href="/km" class="hover:text-crimson transition-colors">/km</a>
+                <a href="/55bot" class="hover:text-crimson transition-colors">/55bot</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Wspólne ustawienia czytelności
+        const PREFS_KEY = 'my55_pl_prefs_v1';
+        let prefs = { theme: 'crimson-55', scale: 1, looseSpacing: false };
+
+        function loadPrefs() {
+            try {
+                const raw = localStorage.getItem(PREFS_KEY);
+                if (raw) prefs = { ...prefs, ...JSON.parse(raw) };
+            } catch (_) {}
+        }
+        function savePrefs() { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (_) {} }
+        function applyPrefs() {
+            const root = document.documentElement;
+            root.setAttribute('data-theme', prefs.theme);
+            root.style.setProperty('--text-scale', prefs.scale);
+            root.style.setProperty('--prose-line-height', prefs.looseSpacing ? '2' : '1.75');
+            root.style.setProperty('--prose-letter-spacing', prefs.looseSpacing ? '0.02em' : '0em');
+            document.getElementById('current-scale-label').textContent = Math.round(prefs.scale * 100) + '%';
+            document.getElementById('btn-loose-spacing').textContent = prefs.looseSpacing ? 'Wł.' : 'Wył.';
+        }
+        function setThemeMode(t) { prefs.theme = t; savePrefs(); applyPrefs(); }
+        function setTextScale(s) { prefs.scale = s; savePrefs(); applyPrefs(); }
+        function toggleLooseSpacing() { prefs.looseSpacing = !prefs.looseSpacing; savePrefs(); applyPrefs(); }
+        function resetPrefs() { prefs = { theme: 'crimson-55', scale: 1, looseSpacing: false }; savePrefs(); applyPrefs(); }
+        function toggleAccessibilityPopover(e) {
+            e.stopPropagation();
+            document.getElementById('accessibility-popover').classList.toggle('hidden');
+        }
+        document.addEventListener('click', (e) => {
+            const pop = document.getElementById('accessibility-popover');
+            if (!pop.classList.contains('hidden') && !pop.contains(e.target)) pop.classList.add('hidden');
+        });
+        loadPrefs();
+        applyPrefs();
+
+        // Logika 55info
+        let allArticles = [];
+
+        function getScoreBadge(score) {
+            if (score >= 8) return { label: 'WIARYGODNE', color: 'text-emerald-400 border-emerald-500/40 bg-emerald-500/10' };
+            if (score >= 4) return { label: 'MANIPULACJA / CLICKBAIT', color: 'text-amber-400 border-amber-500/40 bg-amber-500/10' };
+            return { label: 'FAŁSZ / DEZINFORMACJA', color: 'text-red-400 border-red-500/40 bg-red-500/10' };
+        }
+
+        async function loadArticles() {
+            try {
+                const res = await fetch('articles.json?v=' + Date.now());
+                allArticles = await res.json();
+                renderArticles(allArticles);
+            } catch (err) {
+                document.getElementById('articles-grid').innerHTML = `<div class="col-span-full p-6 border border-crimson-border bg-obsidian font-mono text-xs text-muted">Brak opublikowanych analiz w bazie.</div>`;
+            }
+        }
+
+        function renderArticles(list) {
+            const grid = document.getElementById('articles-grid');
+            if (!list.length) {
+                grid.innerHTML = `<div class="col-span-full p-6 border border-crimson-border bg-obsidian font-mono text-xs text-muted">Brak analiz w wybranej kategorii.</div>`;
+                return;
+            }
+            grid.innerHTML = list.map(art => {
+                const badge = getScoreBadge(art.score);
+                return `
+                <div onclick="openArticle('${art.id}')" class="article-card p-6 flex flex-col justify-between gap-4 cursor-pointer">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+                            <span class="px-2 py-0.5 border ${badge.color} font-bold">${art.score}/10 — ${badge.label}</span>
+                            <span class="text-muted">${art.date}</span>
+                        </div>
+                        <h2 class="font-serif text-2xl font-bold text-crimson-bright leading-snug">${art.title}</h2>
+                        <p class="text-xs sm:text-sm text-muted line-clamp-3">${art.summary}</p>
+                    </div>
+                    <div class="pt-3 border-t border-crimson-border flex items-center justify-between font-mono text-[11px]">
+                        <span class="text-muted truncate max-w-[70%]">Źródło: ${art.source_name}</span>
+                        <span class="text-crimson font-bold">Czytaj analizę →</span>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function filterArticles(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const active = btn.dataset.filter === category;
+                btn.classList.toggle('bg-crimson', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('border-crimson', active);
+                btn.classList.toggle('bg-obsidian', !active);
+                btn.classList.toggle('text-ink', !active);
+                btn.classList.toggle('border-crimson-border', !active);
+            });
+
+            if (category === 'ALL') return renderArticles(allArticles);
+            if (category === 'PRAWDA') return renderArticles(allArticles.filter(a => a.score >= 8));
+            if (category === 'MANIPULACJA') return renderArticles(allArticles.filter(a => a.score >= 4 && a.score <= 7));
+            if (category === 'FAŁSZ') return renderArticles(allArticles.filter(a => a.score <= 3));
+        }
+
+        function openArticle(id) {
+            const art = allArticles.find(a => a.id === id);
+            if (!art) return;
+            const badge = getScoreBadge(art.score);
+
+            document.getElementById('article-content').innerHTML = `
+                <div class="space-y-4 border-b border-crimson-border pb-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                        <span class="px-2.5 py-1 border ${badge.color} font-bold">Ocena wiarygodności: ${art.score}/10 (${badge.label})</span>
+                        <span class="text-muted">Opublikowano: ${art.date} | Zatwierdził: 55nowy</span>
+                    </div>
+                    <h1 class="font-serif text-3xl sm:text-4xl font-extrabold text-crimson-bright leading-tight">${art.title}</h1>
+                    <div class="p-3 bg-panel border border-crimson-border font-mono text-xs space-y-1">
+                        <div class="text-muted">Analizowany materiał (<span class="text-ink">${art.source_name}</span>):</div>
+                        <a href="${art.source_url}" target="_blank" rel="noopener noreferrer" class="text-crimson hover:underline break-all">${art.original_title} ↗</a>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-crimson font-bold mb-2">1. O czym pisze artykuł (Główne tezy)</h3>
+                        <p class="text-sm sm:text-base text-ink">${art.claims}</p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-crimson font-bold mb-2">2. Weryfikacja 55info (Fakty i kontekst)</h3>
+                        <div class="text-sm sm:text-base text-ink space-y-3">${art.analysis.split('\n').map(p => p.trim() ? `<p>${p}</p>` : '').join('')}</div>
+                    </div>
+
+                    <div class="p-4 bg-panel border-l-4 border-crimson">
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-crimson font-bold mb-1">Werdykt końcowy</h3>
+                        <p class="text-sm text-ink font-medium">${art.verdict}</p>
+                    </div>
+
+                    ${art.references && art.references.length ? `
+                    <div class="pt-4 border-t border-crimson-border">
+                        <h3 class="font-mono text-xs text-muted mb-2">Źródła weryfikacji:</h3>
+                        <ul class="list-disc list-inside font-mono text-xs text-crimson space-y-1">
+                            ${art.references.map(ref => `<li><a href="${ref}" target="_blank" rel="noopener noreferrer" class="hover:underline break-all">${ref}</a></li>`).join('')}
+                        </ul>
+                    </div>` : ''}
+                </div>
+            `;
+
+            document.getElementById('list-view').classList.add('hidden');
+            document.getElementById('detail-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeArticle() {
+            document.getElementById('detail-view').classList.add('hidden');
+            document.getElementById('list-view').classList.remove('hidden');
+        }
+
+        loadArticles();
+    </script>
+</body>
+</html>
+
