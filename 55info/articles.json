@@ -1,5 +1,21 @@
 [
   {
+    "id": "1b0767f0",
+    "date": "2026-12-02",
+    "score": 9,
+    "source_name": "Polsat News - Wiadomości - Polska",
+    "source_url": "https://www.polsatnews.pl/wiadomosc/2026-12-02/kara-dla-dominiki-chorosinskiej-poslanka-pis-szczekala-w-sejmie/",
+    "original_title": "Kara dla Dominiki Chorosińskiej. Posłanka PiS \"szczekała\" w Sejmie",
+    "title": "Analiza Faktu: Kara dla Dominiki Chorosińskiej za incydent w Sejmie",
+    "summary": "Artykuł Polsat News rzetelnie relacjonuje decyzję Komisji Etyki Poselskiej o ukaraniu posłanki PiS Dominiki Chorosińskiej upomnieniem za naśladowanie szczekania w Sejmie.",
+    "claims": "Artykuł twierdzi, że Komisja Etyki Poselskiej nałożyła karę upomnienia na posłankę PiS Dominikę Chorosińską za wydawanie odgłosów szczekania podczas wystąpienia wicepremiera Władysława Kosiniaka-Kamysza. Informuje również o umorzeniu wniosków ws. innych posłów PiS.",
+    "analysis": "Weryfikacja faktów w ogólnodostępnych źródłach medialnych potwierdza, że Komisja Etyki Poselskiej zajmowała się tą sprawą i podjęła decyzję o ukaraniu posłanki Chorosińskiej upomnieniem w związku z jej zachowaniem podczas posiedzenia Sejmu we wrześniu. Relacja przewodniczącej komisji Elżbiety Burkiewicz jest spójna i zgodna z faktami.\n\nTytuł oraz śródtytuły mają charakter lekko sensacyjny („szczekała” w cudzysłowie), jednak w tym przypadku cudzysłów jest w pełni uzasadniony, ponieważ odnosi się do naśladowania odgłosów zwierzęcych, co stanowiło istotę zarzutu etycznego. Tekst nie zawiera przekłamań merytorycznych ani manipulacji, a wszelkie cytaty i decyzje komisji zostały oddane wiernie.",
+    "verdict": "Informacja jest w pełni prawdziwa, oparta na oficjalnych komunikatach Komisji Etyki Poselskiej, a forma podania, choć chwytliwa, nie narusza zasad rzetelności dziennikarskiej.",
+    "references": [
+      "https://www.polsatnews.pl/wiadomosc/2026-12-02/kara-dla-dominiki-chorosinskiej-poslanka-pis-szczekala-w-sejmie/"
+    ]
+  },
+  {
     "id": "start-55info-01",
     "date": "2026-12-02",
     "score": 4,
