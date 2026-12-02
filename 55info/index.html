@@ -1,408 +1,434 @@
 <!DOCTYPE html>
-<html lang="pl" data-theme="crimson-55" style="--text-scale: 1; --prose-line-height: 1.75; --prose-letter-spacing: 0em;">
+<html lang="pl" data-theme="crimson-55">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>55info — Weryfikacja faktów i analiza mediów | my55.pl</title>
-    <meta name="description" content="55info: niezależna analiza popularnych artykułów, weryfikacja faktów i tropienie manipulacji prowadzona przez 55nowy.">
-    <link rel="icon" type="image/png" href="../my55.png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        void: 'var(--bg-void)',
-                        obsidian: 'var(--bg-obsidian)',
-                        panel: 'var(--bg-panel)',
-                        ink: 'var(--text-ink)',
-                        muted: 'var(--text-muted)',
-                        crimson: {
-                            DEFAULT: 'var(--accent)',
-                            bright: 'var(--accent-bright)',
-                            muted: 'var(--accent-muted)',
-                            dark: 'var(--accent-dark)',
-                            border: 'var(--border-subtle)'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                        mono: ['Space Mono', 'monospace']
-                    }
-                }
-            }
-        };
-    </script>
-    <style>
-        :root {
-            --bg-void: #050505;
-            --bg-obsidian: #0c0c0e;
-            --bg-panel: #141417;
-            --text-ink: #f4f4f5;
-            --text-muted: #a1a1aa;
-            --accent: #ef4444;
-            --accent-bright: #ffffff;
-            --accent-muted: #b91c1c;
-            --accent-dark: rgba(220, 38, 38, 0.16);
-            --border-subtle: rgba(239, 68, 68, 0.28);
-            --border-strong: rgba(239, 68, 68, 0.72);
-            --grid-line: rgba(239, 68, 68, 0.08);
-            --text-scale: 1;
-            --prose-line-height: 1.75;
-            --prose-letter-spacing: 0em;
-        }
-        html[data-theme="high-contrast-dark"] {
-            --bg-void: #000000;
-            --bg-obsidian: #070707;
-            --bg-panel: #111111;
-            --text-ink: #ffffff;
-            --text-muted: #e4e4e7;
-            --accent: #ff2a2a;
-            --accent-bright: #ffffff;
-            --accent-muted: #ff6b6b;
-            --accent-dark: rgba(255, 42, 42, 0.22);
-            --border-subtle: rgba(255, 255, 255, 0.34);
-            --border-strong: #ff2a2a;
-            --grid-line: rgba(255, 255, 255, 0.06);
-        }
-        html[data-theme="light-readable"] {
-            --bg-void: #f8f7f7;
-            --bg-obsidian: #ffffff;
-            --bg-panel: #f1efef;
-            --text-ink: #111113;
-            --text-muted: #52525b;
-            --accent: #c81e1e;
-            --accent-bright: #09090b;
-            --accent-muted: #991b1b;
-            --accent-dark: rgba(200, 30, 30, 0.1);
-            --border-subtle: rgba(24, 24, 27, 0.16);
-            --border-strong: #c81e1e;
-            --grid-line: rgba(200, 30, 30, 0.06);
-        }
-        html { font-size: calc(16px * var(--text-scale)); }
-        body { background-color: var(--bg-void); color: var(--text-ink); overflow-x: hidden; }
-        ::selection { background: var(--accent); color: #ffffff; }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: var(--bg-void); }
-        ::-webkit-scrollbar-thumb { background: var(--accent-muted); }
-        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>55info — weryfikacja faktów i analiza mediów | my55.pl</title>
+<meta name="description" content="55info: niezależna analiza popularnych artykułów, viralowych newsów i wypowiedzi polityków. Fakty, clickbait i wiarygodność w procentach.">
+<meta name="theme-color" content="#050505">
+<link rel="canonical" href="https://my55.pl/55info/">
+<link rel="alternate" type="application/rss+xml" title="55info — nowe analizy" href="feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="my55.pl">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="55info — sprawdzamy, co piszą w sieci">
+<meta property="og:description" content="Analizy newsów, viralów i wypowiedzi polityków. Wiarygodność w procentach, źródła i werdykt.">
+<meta property="og:url" content="https://my55.pl/55info/">
+<meta property="og:image" content="https://my55.pl/my55.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../my55.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>
+try{var p=JSON.parse(localStorage.getItem('my55_pl_prefs_v1')||'{}');
+if(['crimson-55','high-contrast-dark','light-readable'].indexOf(p.theme)>-1)document.documentElement.setAttribute('data-theme',p.theme);
+if(typeof p.scale==='number'&&p.scale>=.8&&p.scale<=1.4)document.documentElement.style.setProperty('--ts',p.scale)}catch(_){}
+</script>
+<style>
+:root{--bg:#050505;--ob:#0c0c0e;--pn:#141417;--pn2:#1c1c21;--ink:#f4f4f5;--mu:#a1a1aa;--ac:#ef4444;--hi:#fff;--ad:rgba(220,38,38,.16);--bd:rgba(239,68,68,.28);--bs:rgba(239,68,68,.72);--gl:rgba(239,68,68,.07);--ok:#4ade80;--wr:#fbbf24;--bad:#ff6b6b;--r:14px;--sf:"Playfair Display",Georgia,serif;--mo:"Space Mono",ui-monospace,monospace;--sa:Inter,system-ui,sans-serif;--ts:1;--pl:1.75;--ls:0em}
+html[data-theme=high-contrast-dark]{--bg:#000;--ob:#070707;--pn:#111;--pn2:#1a1a1a;--ink:#fff;--mu:#e4e4e7;--ac:#ff2a2a;--ad:rgba(255,42,42,.22);--bd:rgba(255,255,255,.34);--bs:#ff2a2a;--gl:rgba(255,255,255,.05)}
+html[data-theme=light-readable]{--bg:#f8f7f7;--ob:#fff;--pn:#fff;--pn2:#f1efef;--ink:#111113;--mu:#52525b;--ac:#c81e1e;--hi:#09090b;--ad:rgba(200,30,30,.1);--bd:rgba(24,24,27,.16);--bs:#c81e1e;--gl:rgba(200,30,30,.05);--ok:#15803d;--wr:#b45309;--bad:#c81e1e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{font-size:calc(16px*var(--ts))}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);font-family:var(--sa);-webkit-font-smoothing:antialiased;overflow-x:hidden;background-color:var(--bg);background-image:radial-gradient(60rem 26rem at 50% -9rem,var(--ad),transparent 70%),linear-gradient(to right,var(--gl) 1px,transparent 1px),linear-gradient(to bottom,var(--gl) 1px,transparent 1px);background-size:100% 100%,36px 36px,36px 36px}
+::selection{background:var(--ac);color:#fff}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.wrap{position:relative;z-index:2;width:100%;max-width:74rem;margin:0 auto;padding:0 1rem}
+.good{--c:var(--ok)}.mid{--c:var(--wr)}.bad{--c:var(--bad)}
 
-        .bg-archival-grid {
-            background-size: 36px 36px;
-            background-image:
-                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-        }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .prose-article p, .prose-article li { line-height: var(--prose-line-height); letter-spacing: var(--prose-letter-spacing); }
+/* nagłówek */
+.top{position:sticky;top:0;z-index:30;background:var(--ob);background:color-mix(in srgb,var(--ob) 84%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.65rem 0}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{height:2.8rem;display:block;animation:br 3s ease-in-out infinite}
+.logo b{font:italic 800 2rem/1 var(--sf);color:var(--ac)}
+@keyframes br{50%{transform:translateY(-3px);filter:drop-shadow(0 0 16px rgba(239,68,68,.7))}}
+.act{display:flex;gap:.5rem;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:2.5rem;padding:0 .95rem;border:1px solid var(--bd);border-radius:10px;background:var(--pn);color:var(--ink);font:700 .75rem var(--mo);text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.btn:hover{border-color:var(--ac)}
+.btn[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.dc{background:var(--ac);border-color:var(--ac);color:#fff;animation:pg 2.4s infinite}
+.btn i{font-style:normal;color:var(--ac);transition:transform .2s}.btn.home:hover i{transform:translateX(-3px)}
+#a11y b{font:800 1rem var(--sf)}
+@keyframes pg{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.5)}50%{box-shadow:0 0 0 7px transparent}}
+.pop{position:absolute;right:0;top:calc(100% + .35rem);width:min(21rem,calc(100vw - 2rem));display:flex;flex-direction:column;gap:.8rem;padding:1rem;background:var(--ob);border:1px solid var(--bs);border-radius:var(--r);box-shadow:0 16px 48px rgba(0,0,0,.45);z-index:40}
+.pop>b{font:700 .8rem var(--mo);color:var(--ac)}
+.pop label{display:flex;flex-direction:column;gap:.4rem;font:.8rem var(--mo);color:var(--mu)}
+.pop input[type=range]{accent-color:var(--ac);width:100%}
+.seg{display:grid;gap:.4rem}
 
-        @keyframes logo-breathe {
-            0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.35)); }
-            50% { transform: translateY(-2px); filter: drop-shadow(0 0 18px rgba(239, 68, 68, 0.65)); }
-        }
-        .logo-mark { animation: logo-breathe 3s ease-in-out infinite; }
+/* hero */
+main{position:relative;z-index:2;flex:1 0 auto;width:100%;max-width:74rem;margin:0 auto;padding:0 1rem 3rem}
+.hero{padding:2.4rem 0 1.4rem}
+.eb{display:flex;align-items:center;gap:.55rem;font:700 .75rem var(--mo);color:var(--ac)}
+.eb em{font-style:normal;font-weight:400;color:var(--mu)}
+.eb::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--ac);animation:pg 1.8s infinite}
+.hero h1{margin:.8rem 0 .7rem;font:800 clamp(2.3rem,7vw,4.4rem)/1.05 var(--sf);letter-spacing:-.02em;color:var(--hi);max-width:16ch}
+.hero h1 em{color:var(--ac)}
+.lead-p{max-width:40rem;margin:0 0 1.5rem;line-height:1.7;color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.75rem}
+.st{padding:.9rem 1.05rem;border:1px solid var(--bd);border-radius:var(--r);background:var(--pn)}
+.st small{display:block;font:700 .68rem var(--mo);text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+.st b{display:block;margin-top:.25rem;font:800 1.7rem/1.1 var(--sf);color:var(--hi)}
+.st.dist{grid-column:span 2}
+.dbar{display:flex;gap:3px;height:.7rem;margin:.6rem 0 .45rem;border-radius:99px;overflow:hidden;background:var(--bd)}
+.dbar i{display:block;min-width:0;background:var(--c);transition:flex .6s}
+.leg{display:flex;flex-wrap:wrap;gap:.3rem .9rem;font:.74rem var(--sa);color:var(--mu)}
+.leg span::before{content:"";display:inline-block;width:.55rem;height:.55rem;margin-right:.35rem;border-radius:50%;background:var(--c)}
+@media(max-width:520px){.st.dist{grid-column:1/-1}}
 
-        .article-card {
-            position: relative;
-            background: var(--bg-obsidian);
-            border: 1px solid var(--border-subtle);
-            transition: border-color .2s ease, background .2s ease, transform .2s ease;
-        }
-        .article-card:hover {
-            border-color: var(--accent);
-            background: var(--bg-panel);
-        }
-        .nav-pill { transition: background .15s ease, border-color .15s ease, color .15s ease; }
-        .nav-pill:hover { border-color: var(--accent); color: var(--accent-bright); }
-    </style>
+/* narzędzia listy */
+.tools{display:grid;gap:.6rem;margin:1.6rem 0 .8rem}
+.r1{display:flex;flex-wrap:wrap;gap:.5rem}
+.sw{position:relative;flex:1 1 16rem}
+.sw svg{position:absolute;left:1rem;top:50%;transform:translateY(-50%);width:1.1rem;height:1.1rem;fill:none;stroke:var(--mu);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.field{width:100%;height:3rem;padding:0 1rem;border:1px solid var(--bd);border-radius:12px;background:var(--ob);color:var(--ink);font:1rem var(--sa)}
+.sw .field{padding:0 2.8rem}
+.field:focus{border-color:var(--ac);outline:none;box-shadow:0 0 0 3px var(--ad)}
+.field::-webkit-search-cancel-button{display:none}
+.sel{flex:0 1 auto;width:auto;max-width:14rem;font-size:.9rem}
+.x{all:unset;position:absolute;right:.35rem;top:50%;transform:translateY(-50%);width:2.4rem;height:2.4rem;display:grid;place-items:center;cursor:pointer;color:var(--mu)}
+.x:hover{color:var(--ac)}.x:focus-visible{outline:2px solid var(--ac)}
+.chips{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.2rem;scrollbar-width:none}
+.ch{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;gap:.5rem;align-items:center;padding:.5rem .95rem;border:1px solid var(--bd);border-radius:99px;background:var(--pn);font:600 .85rem var(--sa);color:var(--ink);transition:border-color .15s,background .15s}
+.ch:hover{border-color:var(--ac)}
+.ch small{font:700 .72rem var(--mo);color:var(--mu)}
+.ch[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.ch[aria-pressed=true] small{color:#fff}
+.ch:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;min-height:2rem;margin:.2rem 0 .8rem;color:var(--mu);font:.85rem var(--sa)}
+.lnk{all:unset;cursor:pointer;color:var(--ac);font:600 .85rem var(--sa);text-decoration:underline}
+.lnk:focus-visible{outline:2px solid var(--ac)}
+
+/* wspólne elementy kart */
+.tag{padding:.2rem .5rem;border:1px solid var(--bd);border-radius:6px;font:700 .66rem var(--mo);text-transform:uppercase;letter-spacing:.04em;color:var(--mu)}
+.vb{padding:.2rem .6rem;border:1px solid var(--c);border-radius:99px;background:var(--ad);background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);font:700 .75rem var(--sa)}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.pc{display:flex;align-items:center;gap:.75rem}
+.pc b{min-width:3.4rem;text-align:right;font:800 1.15rem var(--mo);color:var(--c)}
+.pbar{flex:1;height:.55rem;border-radius:99px;background:var(--bd);overflow:hidden}
+.pbar i{display:block;height:100%;width:var(--p);border-radius:inherit;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 55%,#fff));animation:fill .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes fill{from{width:0}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:1rem}
+.card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:.85rem;padding:1.3rem;border:1px solid var(--bd);border-radius:var(--r);background:linear-gradient(180deg,var(--pn),var(--ob));color:inherit;text-decoration:none;transition:border-color .15s,transform .2s,box-shadow .2s}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
+.card:hover,.card:focus-visible{border-color:var(--c);transform:translateY(-3px);box-shadow:0 18px 36px -22px var(--c);outline:none}
+.card:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ct{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem .8rem}
+.ct time{color:var(--mu);font:.8rem var(--sa)}
+.card h2{margin:0;font:700 1.28rem/1.3 var(--sf);color:var(--hi)}
+.card p{margin:0;color:var(--mu);font-size:.93rem;line-height:1.6}
+.card .sm{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cf{margin-top:auto;display:flex;justify-content:space-between;gap:.8rem;padding-top:.8rem;border-top:1px solid var(--bd);font-size:.84rem;color:var(--mu)}
+.cf span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cf b{flex:none;color:var(--ac)}
+
+/* wyróżniona (najnowsza) analiza */
+.feat{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:1.6rem;align-items:center;margin-bottom:1rem;padding:clamp(1.3rem,3.5vw,2.2rem);border:1px solid var(--bd);border-radius:calc(var(--r) + 4px);background:radial-gradient(40rem 16rem at 100% 0,color-mix(in srgb,var(--c) 14%,transparent),transparent 70%),linear-gradient(180deg,var(--pn),var(--ob));color:inherit;text-decoration:none;transition:border-color .15s,transform .2s,box-shadow .2s}
+.feat:hover,.feat:focus-visible{border-color:var(--c);transform:translateY(-2px);box-shadow:0 22px 44px -26px var(--c);outline:none}
+.feat:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.feat .kick{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font:700 .72rem var(--mo);color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+.feat h2{margin:.7rem 0 .6rem;font:800 clamp(1.5rem,3.6vw,2.3rem)/1.18 var(--sf);color:var(--hi)}
+.feat p{margin:0 0 1rem;max-width:42rem;line-height:1.65;color:var(--mu)}
+.feat .by{font-size:.85rem;color:var(--mu)}.feat .by b{color:var(--ac)}
+.ring{--p:0;flex:none;width:8.6rem;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--bd) 0)}
+.ring::before{content:"";grid-area:1/1;width:81%;height:81%;border-radius:50%;background:var(--pn)}
+.ring span{grid-area:1/1;z-index:1;text-align:center;font:800 2.1rem/1 var(--sf);color:var(--c)}
+.ring span small{display:block;margin-top:.25rem;font:700 .6rem var(--mo);letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+@media(max-width:680px){.feat{grid-template-columns:1fr}.ring{width:6.8rem;order:-1}}
+
+.more{display:flex;justify-content:center;margin-top:1.4rem}
+.more .btn{height:3rem;padding:0 1.6rem}
+.emp{grid-column:1/-1;display:grid;gap:.6rem;justify-items:center;padding:2.6rem 1rem;border:1px dashed var(--bd);border-radius:var(--r);text-align:center}
+.emp h2{margin:0;font:700 1.3rem var(--sf);color:var(--hi)}.emp p{margin:0;color:var(--mu)}
+.sk{height:15rem;border-radius:var(--r);background:linear-gradient(100deg,var(--pn) 30%,var(--pn2) 50%,var(--pn) 70%);background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* widok analizy */
+.back{margin:1.6rem 0 1rem}
+.art{max-width:52rem;display:grid;gap:1.6rem;padding:clamp(1.2rem,4vw,2.4rem);border:1px solid var(--bd);border-radius:calc(var(--r) + 4px);background:linear-gradient(180deg,var(--pn),var(--ob));position:relative;overflow:hidden}
+.art::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.ah{display:grid;gap:.9rem}
+.ah .ct{justify-content:flex-start}
+.art h1{margin:0;font:800 clamp(1.7rem,5vw,2.6rem)/1.15 var(--sf);color:var(--hi)}
+.art h3{margin:0 0 .55rem;font:700 .72rem var(--mo);text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.art p{margin:0 0 .8rem;line-height:var(--pl);letter-spacing:var(--ls);max-width:44rem}
+.srcbox{display:grid;gap:.3rem;padding:.85rem 1rem;border:1px solid var(--bd);border-radius:12px;background:var(--ob);font-size:.88rem;color:var(--mu)}
+.srcbox a{color:var(--ac);overflow-wrap:anywhere}
+.score{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center;padding:1.2rem;border:1px solid var(--bd);border-radius:var(--r);background:var(--ob)}
+.score .ring{width:7.6rem}
+.sub{display:grid;gap:.75rem}
+.sub .lab{display:flex;justify-content:space-between;gap:.6rem;margin-bottom:.25rem;font-size:.82rem;color:var(--mu)}
+.sub .lab b{font:700 .78rem var(--mo);color:var(--ink)}
+.sub .pbar{height:.45rem}
+.sc1{display:grid;gap:.5rem}
+@media(max-width:560px){.score{grid-template-columns:1fr;justify-items:center}.sub,.sc1{width:100%}}
+.vd{padding:1rem 1.2rem;border-left:4px solid var(--c);border-radius:0 12px 12px 0;background:var(--ob)}
+.vd p{margin:0;color:var(--hi);font-weight:500}
+.refs ul{margin:0;padding:0;list-style:none;display:grid;gap:.45rem}
+.refs a{display:grid;gap:.1rem;padding:.6rem .85rem;border:1px solid var(--bd);border-radius:10px;background:var(--ob);text-decoration:none;transition:border-color .15s}
+.refs a:hover{border-color:var(--ac)}
+.refs a b{font:600 .88rem var(--sa);color:var(--hi);overflow-wrap:anywhere}
+.refs a span{font:.74rem var(--mo);color:var(--ac);overflow-wrap:anywhere}
+.note{font-size:.84rem;color:var(--mu);margin:0}
+.warn{padding:.7rem .9rem;border:1px solid var(--wr);border-radius:10px;font-size:.85rem;color:var(--wr)}
+.foot-art{display:grid;gap:.8rem;padding-top:1.2rem;border-top:1px solid var(--bd)}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem}
+.disc{padding:.85rem 1rem;border:1px solid var(--bd);border-radius:12px;background:var(--ob);font-size:.86rem;line-height:1.6;color:var(--mu)}
+.disc b{color:var(--hi)}
+.rep summary{cursor:pointer;font:600 .88rem var(--sa);color:var(--ac);padding:.3rem 0}
+.rep form{display:grid;gap:.6rem;margin-top:.6rem}
+.rep textarea.field{height:auto;min-height:6rem;padding:.7rem 1rem;resize:vertical}
+.rep .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.rep .st2{min-height:1.2rem;font-size:.85rem;color:var(--mu)}
+.rep .st2 a{color:var(--ac)}
+
+footer{position:relative;z-index:2;padding:1.1rem 1rem;border-top:1px solid var(--bd);background:var(--ob);font:.72rem var(--mo);color:var(--mu)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;justify-content:space-between;padding:0}
+footer nav{display:flex;flex-wrap:wrap;gap:1.1rem}
+footer a{text-decoration:none}footer a:hover{color:var(--ac)}
+
+@media(max-width:560px){#a11y span,.btn.dc span.t,.btn.home span.t{display:none}.sel{max-width:none;flex:1 1 8rem}.hero{padding-top:1.6rem}}
+@media(pointer:coarse){.btn,.ch{min-height:2.75rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
-<body class="min-h-screen flex flex-col bg-archival-grid antialiased">
+<body>
 
-    <!-- Nagłówek -->
-    <header class="border-b border-crimson-border bg-obsidian/95 sticky top-0 z-30 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between py-3 sm:py-4 gap-3">
-                <a href="/" class="flex items-center gap-3 sm:gap-4 shrink-0 group" title="my55.pl — strona główna">
-                    <img src="../my55.png" alt="my55" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="h-12 sm:h-16 md:h-[72px] w-auto object-contain logo-mark transition-transform duration-200 group-hover:scale-105">
-                    <span class="hidden font-serif italic font-extrabold text-3xl sm:text-5xl text-crimson tracking-tight logo-mark">my55</span>
-                </a>
+<header class="top"><div class="wrap">
+  <div class="row">
+    <a class="logo" href="/" title="my55.pl — strona główna"><img src="../my55.png" alt="my55" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><b hidden>my55</b></a>
+    <div class="act">
+      <a class="btn home" href="/" title="Strona główna my55.pl"><i>←</i><span class="t">Strona Główna</span></a>
+      <button class="btn" id="a11y" type="button" aria-haspopup="dialog" aria-expanded="false" title="Ustawienia czytelności"><b>Aa</b><span>Czytelność</span></button>
+      <a class="btn dc" href="https://discord.gg/sXFHZYu6Px" target="_blank" rel="noopener noreferrer"><span class="t">Discord</span> ↗</a>
+    </div>
+    <div class="pop" id="a11yp" hidden role="dialog" aria-label="Czytelność"><b>Czytelność</b>
+      <div class="seg" id="thm"><button class="btn" type="button" data-th="crimson-55">Ciemny (domyślny)</button><button class="btn" type="button" data-th="high-contrast-dark">Wysoki kontrast</button><button class="btn" type="button" data-th="light-readable">Jasny, czytelny</button></div>
+      <label>Rozmiar tekstu: <b id="scv">100%</b><input type="range" id="scr" min="80" max="140" step="5" value="100"></label>
+      <button class="btn" id="lo" type="button" aria-pressed="false">Luźniejsze odstępy w analizach</button>
+      <button class="btn" id="scrst" type="button">Przywróć domyślne</button>
+    </div>
+  </div>
+</div></header>
 
-                <div class="flex items-center gap-2 sm:gap-2.5 relative">
-                    <button id="accessibility-toggle-btn" type="button" onclick="toggleAccessibilityPopover(event)" aria-expanded="false" aria-controls="accessibility-popover" class="h-10 px-3 border border-crimson-border bg-panel hover:border-crimson text-ink font-mono text-xs flex items-center gap-2 transition-colors cursor-pointer" title="Ustawienia czytelności">
-                        <svg class="w-4 h-4 text-crimson shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M4 19L9.5 5h1L16 19" stroke-linecap="round" stroke-linejoin="round"></path>
-                            <path d="M5.8 14.5h8.4" stroke-linecap="round"></path>
-                            <circle cx="19" cy="7" r="2.2"></circle>
-                            <path d="M19 9.2V17" stroke-linecap="round"></path>
-                        </svg>
-                        <span class="hidden sm:inline font-bold">Czytelność</span>
-                    </button>
-                    <a href="https://discord.gg/sXFHZYu6Px" target="_blank" rel="noopener noreferrer" class="h-10 px-3 sm:px-4 bg-crimson text-white border border-crimson font-mono text-xs font-bold flex items-center gap-2 shrink-0 hover:brightness-110">
-                        <span class="hidden sm:inline">Discord</span>
-                        <span>↗</span>
-                    </a>
+<main>
+  <div id="list">
+    <section class="hero">
+      <div class="eb">my55.pl <em>/55info</em></div>
+      <h1>Sprawdzamy, co <em>piszą</em> w sieci</h1>
+      <p class="lead-p">Viralowe newsy i wypowiedzi polityków pod lupą. Analizę przygotowuje AI na podstawie wyszukiwania w Google, a człowiek zatwierdza ją przed publikacją. Oddzielamy fakty od clickbaitu.</p>
+      <div class="stats" id="stats" aria-live="polite"></div>
+    </section>
 
-                    <!-- Popover ustawień czytelności -->
-                    <div id="accessibility-popover" class="absolute right-0 top-12 w-80 max-w-[calc(100vw-2rem)] bg-obsidian border border-[var(--border-strong)] p-4 shadow-2xl z-40 space-y-4 font-mono text-xs hidden">
-                        <div class="flex items-center justify-between border-b border-crimson-border pb-2">
-                            <span class="font-bold text-crimson">Ustawienia czytelności</span>
-                            <button type="button" onclick="resetPrefs()" class="text-[10px] text-muted hover:text-crimson underline cursor-pointer">Domyślne</button>
-                        </div>
-                        <div class="space-y-1.5">
-                            <div class="text-[10px] text-muted">Motyw kolorystyczny</div>
-                            <div class="grid grid-cols-1 gap-1.5">
-                                <button type="button" data-theme-option="crimson-55" onclick="setThemeMode('crimson-55')" class="theme-opt-btn flex items-center justify-between px-3 py-2 border bg-panel hover:border-crimson text-left cursor-pointer border-crimson-border">
-                                    <span>Czarny-Czerwony 55</span>
-                                </button>
-                                <button type="button" data-theme-option="high-contrast-dark" onclick="setThemeMode('high-contrast-dark')" class="theme-opt-btn flex items-center justify-between px-3 py-2 border bg-panel hover:border-crimson text-left cursor-pointer border-crimson-border">
-                                    <span>Kontrastowy Ciemny</span>
-                                </button>
-                                <button type="button" data-theme-option="light-readable" onclick="setThemeMode('light-readable')" class="theme-opt-btn flex items-center justify-between px-3 py-2 border border-crimson-border bg-panel hover:border-crimson text-left cursor-pointer">
-                                    <span>Jasny Czytelny</span>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="space-y-1.5">
-                            <div class="flex items-center justify-between text-[10px] text-muted">
-                                <span>Skala tekstu</span>
-                                <span id="current-scale-label" class="text-crimson font-bold">100%</span>
-                            </div>
-                            <div class="grid grid-cols-4 gap-1.5">
-                                <button type="button" data-scale-option="0.9" onclick="setTextScale(0.9)" class="scale-opt-btn py-1.5 border border-crimson-border bg-panel hover:border-crimson text-center cursor-pointer">90%</button>
-                                <button type="button" data-scale-option="1" onclick="setTextScale(1)" class="scale-opt-btn py-1.5 border border-crimson-border bg-panel hover:border-crimson text-center cursor-pointer">100%</button>
-                                <button type="button" data-scale-option="1.15" onclick="setTextScale(1.15)" class="scale-opt-btn py-1.5 border border-crimson-border bg-panel hover:border-crimson text-center cursor-pointer">115%</button>
-                                <button type="button" data-scale-option="1.3" onclick="setTextScale(1.3)" class="scale-opt-btn py-1.5 border border-crimson-border bg-panel hover:border-crimson text-center cursor-pointer">130%</button>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between pt-1 border-t border-crimson-border">
-                            <div>
-                                <div class="text-xs font-bold text-crimson-bright">Luźniejsze odstępy</div>
-                                <div class="text-[10px] text-muted">Większa interlinia w tekstach</div>
-                            </div>
-                            <button id="btn-loose-spacing" type="button" onclick="toggleLooseSpacing()" class="px-3 py-1.5 border border-crimson-border bg-panel hover:border-crimson text-[11px] font-bold cursor-pointer">Wył.</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Nawigacja -->
-            <nav aria-label="Główne działy my55.pl" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 font-mono text-xs">
-                <a href="/55info" class="nav-pill px-4 py-2 bg-crimson text-white font-bold border border-crimson shrink-0">/55info</a>
-                <a href="/55tools" class="nav-pill px-4 py-2 border border-crimson-border text-ink shrink-0">/55tools</a>
-                <a href="/km" class="nav-pill px-4 py-2 border border-crimson-border text-ink shrink-0">/km</a>
-                <a href="/55bot" class="nav-pill px-4 py-2 border border-crimson-border text-ink shrink-0">/55bot</a>
-                <a href="/55nowy" class="nav-pill px-4 py-2 border border-crimson-border text-ink shrink-0">/55nowy</a>
-            </nav>
+    <div class="tools">
+      <div class="r1">
+        <div class="sw">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input class="field" id="q" type="search" placeholder="Szukaj: temat, tytuł, źródło… (naciśnij /)" autocomplete="off" aria-label="Szukaj w analizach">
+          <button class="x" id="qx" type="button" aria-label="Wyczyść wyszukiwanie" hidden>✕</button>
         </div>
-    </header>
+        <select class="field sel" id="tag" aria-label="Typ tematu"></select>
+        <select class="field sel" id="src" aria-label="Źródło"></select>
+        <select class="field sel" id="sort" aria-label="Sortowanie">
+          <option value="new">Najnowsze</option><option value="high">Wiarygodność ↓</option><option value="low">Wiarygodność ↑</option><option value="src">Źródło A–Z</option>
+        </select>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filtr wiarygodności"></div>
+    </div>
+    <div class="meta" aria-live="polite"><span id="meta">Ładuję analizy…</span><button class="lnk" id="clr" type="button" hidden>Wyczyść filtry</button></div>
+    <div id="feat"></div>
+    <div class="grid" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+    <div class="more" id="more" hidden><button class="btn" id="moreb" type="button"></button></div>
+  </div>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
-        <!-- Widok listy analiz -->
-        <div id="list-view" class="space-y-8">
-            <div class="space-y-3 border-b border-crimson-border pb-6">
-                <div class="flex items-center gap-2 font-mono text-xs text-crimson font-bold">
-                    <span class="w-2 h-2 rounded-full bg-crimson animate-pulse"></span>
-                    <span>my55.pl/55info</span>
-                    <span class="text-muted font-normal">— system weryfikacji informacji</span>
-                </div>
-                <h1 class="font-serif text-4xl sm:text-5xl font-extrabold text-crimson-bright tracking-tight">55info: Sprawdzamy, co piszą w sieci</h1>
-                <p class="text-sm sm:text-base text-muted max-w-3xl">Automatyczna analiza najpopularniejszych artykułów wspomagana przez AI, weryfikowana i zatwierdzana ręcznie przed publikacją. Oddzielamy fakty od clickbaitu.</p>
-            </div>
+  <div id="detail" hidden>
+    <a class="btn back" href="#"><i>←</i> Wszystkie analizy</a>
+    <article class="art" id="art"></article>
+  </div>
+</main>
 
-            <!-- Filtry -->
-            <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-                <button onclick="filterArticles('ALL')" data-filter="ALL" class="filter-btn px-3.5 py-2 border border-crimson bg-crimson text-white font-bold cursor-pointer">Wszystkie</button>
-                <button onclick="filterArticles('PRAWDA')" data-filter="PRAWDA" class="filter-btn px-3.5 py-2 border border-crimson-border bg-obsidian text-ink hover:border-crimson cursor-pointer">Wiarygodne (8-10)</button>
-                <button onclick="filterArticles('MANIPULACJA')" data-filter="MANIPULACJA" class="filter-btn px-3.5 py-2 border border-crimson-border bg-obsidian text-ink hover:border-crimson cursor-pointer">Manipulacja / Clickbait (4-7)</button>
-                <button onclick="filterArticles('FAŁSZ')" data-filter="FAŁSZ" class="filter-btn px-3.5 py-2 border border-crimson-border bg-obsidian text-ink hover:border-crimson cursor-pointer">Dezinformacja (1-3)</button>
-            </div>
+<footer><div class="wrap">
+  <span>my55.pl/55info — prowadzone przez 55nowy · analizy AI zatwierdzane przez człowieka</span>
+  <nav><a href="/">Strona główna</a><a href="feed.xml">RSS</a><a href="https://discord.gg/sXFHZYu6Px" target="_blank" rel="noopener noreferrer">Discord</a></nav>
+</div></footer>
 
-            <!-- Kontener kart -->
-            <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="col-span-full py-12 text-center font-mono text-xs text-muted">Ładowanie bazy analiz 55info...</div>
-            </div>
-        </div>
+<script>
+const $=s=>document.querySelector(s),T0=document.title;
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fold=s=>String(s||"").toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:"";
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(_){return u}};
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const fmt=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(d||"");return m?new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString("pl",{day:"numeric",month:"long",year:"numeric"}):(d||"")};
+const plu=(n,a,b,c)=>n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c;
 
-        <!-- Widok pojedynczej analizy -->
-        <div id="detail-view" class="hidden space-y-6 max-w-4xl">
-            <button onclick="closeArticle()" class="px-4 py-2 border border-crimson-border bg-obsidian hover:border-crimson font-mono text-xs text-ink inline-flex items-center gap-2 cursor-pointer">
-                <span>←</span> Wróć do listy analiz 55info
-            </button>
-            <article id="article-content" class="bg-obsidian border border-crimson-border p-6 sm:p-10 space-y-6 prose-article"></article>
-        </div>
-    </main>
+/* ===== konfiguracja ===== */
+const SITE="https://my55.pl/55info/";
+const DISCORD="https://discord.gg/sXFHZYu6Px";
+// Formularz poprawek: wklej adres endpointu (np. Formspree: "https://formspree.io/f/xxxxxxx").
+// Puste = zgłoszenie jest kopiowane do schowka i otwiera się Discord.
+const FORM_ENDPOINT="";
+const PAGE=12;
+const CATS={good:"Wiarygodne",mid:"Manipulacja / clickbait",bad:"Dezinformacja"};
+const TAGS={polityka:"Polityka","wypowiedź":"Wypowiedź polityka",viral:"Viral"};
+const catOf=p=>p>=75?"good":p>=40?"mid":"bad";
 
-    <footer class="border-t border-crimson-border bg-obsidian py-4 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-muted">
-            <div>my55.pl/55info — prowadzone przez 55nowy</div>
-            <div class="flex items-center gap-4">
-                <a href="/" class="hover:text-crimson transition-colors">Strona główna</a>
-                <a href="/55tools" class="hover:text-crimson transition-colors">/55tools</a>
-                <a href="/km" class="hover:text-crimson transition-colors">/km</a>
-                <a href="/55bot" class="hover:text-crimson transition-colors">/55bot</a>
-            </div>
-        </div>
-    </footer>
+/* ===== czytelność (wspólne ustawienia my55_pl_prefs_v1) ===== */
+const PK="my55_pl_prefs_v1",pg=()=>{try{return JSON.parse(localStorage.getItem(PK)||"{}")}catch(_){return{}}},ps=o=>{try{localStorage.setItem(PK,JSON.stringify({...pg(),...o}))}catch(_){}};
+function aApply(){const p=pg(),th=["crimson-55","high-contrast-dark","light-readable"].includes(p.theme)?p.theme:"crimson-55",sc=typeof p.scale==="number"&&p.scale>=.8&&p.scale<=1.4?p.scale:1,lo=!!p.looseSpacing,r=document.documentElement;
+  r.setAttribute("data-theme",th);r.style.setProperty("--ts",sc);r.style.setProperty("--pl",lo?2:1.75);r.style.setProperty("--ls",lo?".02em":"0em");
+  document.querySelectorAll("#thm button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.th===th)));
+  $("#scr").value=Math.round(sc*100);$("#scv").textContent=Math.round(sc*100)+"%";$("#lo").setAttribute("aria-pressed",String(lo))}
+document.querySelectorAll("#thm button").forEach(b=>b.onclick=()=>{ps({theme:b.dataset.th});aApply()});
+$("#scr").oninput=e=>{ps({scale:e.target.value/100});aApply()};
+$("#lo").onclick=()=>{ps({looseSpacing:!pg().looseSpacing});aApply()};
+$("#scrst").onclick=()=>{ps({theme:"crimson-55",scale:1,looseSpacing:false});aApply()};
+$("#a11y").onclick=e=>{e.stopPropagation();const o=$("#a11yp");o.hidden=!o.hidden;$("#a11y").setAttribute("aria-expanded",String(!o.hidden))};
+document.addEventListener("click",e=>{if(!$("#a11yp").hidden&&!e.target.closest("#a11yp")){$("#a11yp").hidden=true;$("#a11y").setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#a11yp").hidden){$("#a11yp").hidden=true;$("#a11y").setAttribute("aria-expanded","false");$("#a11y").focus()}});
+aApply();
 
-    <script>
-        // Wspólne ustawienia czytelności
-        const PREFS_KEY = 'my55_pl_prefs_v1';
-        let prefs = { theme: 'crimson-55', scale: 1, looseSpacing: false };
+/* ===== dane ===== */
+let DATA=[],S={q:"",cat:"ALL",src:"",tag:"",sort:"new",n:PAGE};
 
-        function loadPrefs() {
-            try {
-                const raw = localStorage.getItem(PREFS_KEY);
-                if (raw) prefs = { ...prefs, ...JSON.parse(raw) };
-            } catch (_) {}
-        }
-        function savePrefs() { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (_) {} }
-        function applyPrefs() {
-            const root = document.documentElement;
-            root.setAttribute('data-theme', prefs.theme);
-            root.style.setProperty('--text-scale', prefs.scale);
-            root.style.setProperty('--prose-line-height', prefs.looseSpacing ? '2' : '1.75');
-            root.style.setProperty('--prose-letter-spacing', prefs.looseSpacing ? '0.02em' : '0em');
-            document.getElementById('current-scale-label').textContent = Math.round(prefs.scale * 100) + '%';
-            document.getElementById('btn-loose-spacing').textContent = prefs.looseSpacing ? 'Wł.' : 'Wył.';
-        }
-        function setThemeMode(t) { prefs.theme = t; savePrefs(); applyPrefs(); }
-        function setTextScale(s) { prefs.scale = s; savePrefs(); applyPrefs(); }
-        function toggleLooseSpacing() { prefs.looseSpacing = !prefs.looseSpacing; savePrefs(); applyPrefs(); }
-        function resetPrefs() { prefs = { theme: 'crimson-55', scale: 1, looseSpacing: false }; savePrefs(); applyPrefs(); }
-        function toggleAccessibilityPopover(e) {
-            e.stopPropagation();
-            document.getElementById('accessibility-popover').classList.toggle('hidden');
-        }
-        document.addEventListener('click', (e) => {
-            const pop = document.getElementById('accessibility-popover');
-            if (!pop.classList.contains('hidden') && !pop.contains(e.target)) pop.classList.add('hidden');
-        });
-        loadPrefs();
-        applyPrefs();
+function norm(a,i){
+  const raw=Number.isFinite(+a.percent)&&a.percent!==null&&a.percent!==""?+a.percent:(+a.score||0)*10;
+  const pct=clamp(Math.round(raw),0,100);
+  const refs=(Array.isArray(a.references)?a.references:[]).map(r=>typeof r==="string"?{url:r,title:host(r)}:{url:r&&r.url,title:(r&&r.title)||host(r&&r.url)}).filter(r=>safeUrl(r.url));
+  const sc=a.scores&&typeof a.scores==="object"?a.scores:null;
+  const o={...a,_i:i,id:String(a.id==null?"x"+i:a.id),percent:pct,cat:catOf(pct),refs,
+    tags:(Array.isArray(a.tags)?a.tags:[]).filter(t=>TAGS[t]),
+    source_name:String(a.source_name||"Nieznane źródło"),title:String(a.title||"Bez tytułu"),
+    summary:String(a.summary||""),original_title:String(a.original_title||""),
+    _d:String(a.analyzed_at||a.date||""),
+    sc:sc?[["Zgodność z faktami",sc.facts],["Rzetelność nagłówka (brak clickbaitu)",sc.headline],["Jakość źródeł",sc.sources]].filter(x=>Number.isFinite(+x[1])).map(x=>[x[0],clamp(Math.round(+x[1]),1,10)]):[]};
+  o._h=fold([o.title,o.summary,o.original_title,o.source_name,o.claims,o.tags.map(t=>TAGS[t]).join(" ")].join(" "));
+  return o}
 
-        // Logika 55info
-        let allArticles = [];
+const SORTS={new:(x,y)=>y._d.localeCompare(x._d)||x._i-y._i,high:(x,y)=>y.percent-x.percent||SORTS.new(x,y),low:(x,y)=>x.percent-y.percent||SORTS.new(x,y),src:(x,y)=>x.source_name.localeCompare(y.source_name,"pl")||SORTS.new(x,y)};
 
-        function getScoreBadge(score) {
-            if (score >= 8) return { label: 'WIARYGODNE', color: 'text-emerald-400 border-emerald-500/40 bg-emerald-500/10' };
-            if (score >= 4) return { label: 'MANIPULACJA / CLICKBAIT', color: 'text-amber-400 border-amber-500/40 bg-amber-500/10' };
-            return { label: 'FAŁSZ / DEZINFORMACJA', color: 'text-red-400 border-red-500/40 bg-red-500/10' };
-        }
+const pbar=(p,cls)=>'<div class="pbar" role="img" aria-label="Wiarygodność '+p+' procent"><i style="--p:'+p+'%"></i></div>';
+const tagsHtml=a=>a.tags.map(t=>'<span class="tag">'+esc(TAGS[t])+'</span>').join("");
 
-        async function loadArticles() {
-            try {
-                const res = await fetch('articles.json?v=' + Date.now());
-                allArticles = await res.json();
-                renderArticles(allArticles);
-            } catch (err) {
-                document.getElementById('articles-grid').innerHTML = `<div class="col-span-full p-6 border border-crimson-border bg-obsidian font-mono text-xs text-muted">Brak opublikowanych analiz w bazie.</div>`;
-            }
-        }
+function card(a){
+  return '<a class="card '+a.cat+'" href="#a-'+esc(a.id)+'"><div class="ct"><span class="vb">'+CATS[a.cat]+'</span><time>'+esc(fmt(a.date))+'</time></div>'+
+  (a.tags.length?'<div class="tags">'+tagsHtml(a)+'</div>':'')+
+  '<h2>'+esc(a.title)+'</h2><p class="sm">'+esc(a.summary)+'</p>'+
+  '<div class="pc">'+pbar(a.percent)+'<b>'+a.percent+'%</b></div>'+
+  '<div class="cf"><span>'+esc(a.source_name)+'</span><b>Czytaj analizę →</b></div></a>'}
 
-        function renderArticles(list) {
-            const grid = document.getElementById('articles-grid');
-            if (!list.length) {
-                grid.innerHTML = `<div class="col-span-full p-6 border border-crimson-border bg-obsidian font-mono text-xs text-muted">Brak analiz w wybranej kategorii.</div>`;
-                return;
-            }
-            grid.innerHTML = list.map(art => {
-                const badge = getScoreBadge(art.score);
-                return `
-                <div onclick="openArticle('${art.id}')" class="article-card p-6 flex flex-col justify-between gap-4 cursor-pointer">
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
-                            <span class="px-2 py-0.5 border ${badge.color} font-bold">${art.score}/10 — ${badge.label}</span>
-                            <span class="text-muted">${art.date}</span>
-                        </div>
-                        <h2 class="font-serif text-2xl font-bold text-crimson-bright leading-snug">${art.title}</h2>
-                        <p class="text-xs sm:text-sm text-muted line-clamp-3">${art.summary}</p>
-                    </div>
-                    <div class="pt-3 border-t border-crimson-border flex items-center justify-between font-mono text-[11px]">
-                        <span class="text-muted truncate max-w-[70%]">Źródło: ${art.source_name}</span>
-                        <span class="text-crimson font-bold">Czytaj analizę →</span>
-                    </div>
-                </div>`;
-            }).join('');
-        }
+function featCard(a){
+  return '<a class="feat '+a.cat+'" href="#a-'+esc(a.id)+'"><div><div class="kick"><span>Najnowsza analiza</span><span class="vb">'+CATS[a.cat]+'</span>'+tagsHtml(a)+'</div>'+
+  '<h2>'+esc(a.title)+'</h2><p>'+esc(a.summary)+'</p><div class="by">'+esc(a.source_name)+' · '+esc(fmt(a.date))+' · <b>Czytaj analizę →</b></div></div>'+
+  '<div class="ring" style="--p:'+a.percent+'" role="img" aria-label="Wiarygodność '+a.percent+' procent"><span>'+a.percent+'%<small>wiarygodność</small></span></div></a>'}
 
-        function filterArticles(category) {
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                const active = btn.dataset.filter === category;
-                btn.classList.toggle('bg-crimson', active);
-                btn.classList.toggle('text-white', active);
-                btn.classList.toggle('border-crimson', active);
-                btn.classList.toggle('bg-obsidian', !active);
-                btn.classList.toggle('text-ink', !active);
-                btn.classList.toggle('border-crimson-border', !active);
-            });
+function filtered(skipCat){
+  const terms=fold(S.q).split(/\s+/).filter(Boolean);
+  return DATA.filter(a=>(skipCat||S.cat==="ALL"||a.cat===S.cat)&&(!S.src||a.source_name===S.src)&&(!S.tag||a.tags.includes(S.tag))&&terms.every(w=>a._h.includes(w)))}
 
-            if (category === 'ALL') return renderArticles(allArticles);
-            if (category === 'PRAWDA') return renderArticles(allArticles.filter(a => a.score >= 8));
-            if (category === 'MANIPULACJA') return renderArticles(allArticles.filter(a => a.score >= 4 && a.score <= 7));
-            if (category === 'FAŁSZ') return renderArticles(allArticles.filter(a => a.score <= 3));
-        }
+function stats(){
+  const n=DATA.length;if(!n){$("#stats").innerHTML="";return}
+  const avg=Math.round(DATA.reduce((s,a)=>s+a.percent,0)/n),c={good:0,mid:0,bad:0};DATA.forEach(a=>c[a.cat]++);
+  const srcs=new Set(DATA.map(a=>a.source_name)).size,last=[...DATA].sort(SORTS.new)[0];
+  $("#stats").innerHTML=
+   '<div class="st"><small>Analiz</small><b>'+n+'</b></div>'+
+   '<div class="st"><small>Śr. wiarygodność</small><b>'+avg+'%</b></div>'+
+   '<div class="st"><small>Źródeł</small><b>'+srcs+'</b></div>'+
+   '<div class="st dist"><small>Rozkład ocen</small><div class="dbar" role="img" aria-label="Rozkład ocen">'+
+   ["good","mid","bad"].map(k=>c[k]?'<i class="'+k+'" style="flex:'+c[k]+'"></i>':"").join("")+'</div><div class="leg">'+
+   ["good","mid","bad"].map(k=>'<span class="'+k+'">'+CATS[k]+' · '+c[k]+'</span>').join("")+'</div></div>'}
 
-        function openArticle(id) {
-            const art = allArticles.find(a => a.id === id);
-            if (!art) return;
-            const badge = getScoreBadge(art.score);
+function controls(){
+  const tags=[...new Set(DATA.flatMap(a=>a.tags))],srcs=[...new Set(DATA.map(a=>a.source_name))].sort((x,y)=>x.localeCompare(y,"pl"));
+  $("#tag").innerHTML='<option value="">Wszystkie tematy</option>'+tags.map(t=>'<option value="'+esc(t)+'">'+esc(TAGS[t])+'</option>').join("");
+  $("#src").innerHTML='<option value="">Wszystkie źródła</option>'+srcs.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join("");
+  $("#tag").hidden=!tags.length;$("#tag").value=S.tag;$("#src").value=S.src}
 
-            document.getElementById('article-content').innerHTML = `
-                <div class="space-y-4 border-b border-crimson-border pb-6">
-                    <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                        <span class="px-2.5 py-1 border ${badge.color} font-bold">Ocena wiarygodności: ${art.score}/10 (${badge.label})</span>
-                        <span class="text-muted">Opublikowano: ${art.date} | Zatwierdził: 55nowy</span>
-                    </div>
-                    <h1 class="font-serif text-3xl sm:text-4xl font-extrabold text-crimson-bright leading-tight">${art.title}</h1>
-                    <div class="p-3 bg-panel border border-crimson-border font-mono text-xs space-y-1">
-                        <div class="text-muted">Analizowany materiał (<span class="text-ink">${art.source_name}</span>):</div>
-                        <a href="${art.source_url}" target="_blank" rel="noopener noreferrer" class="text-crimson hover:underline break-all">${art.original_title} ↗</a>
-                    </div>
-                </div>
+function render(){
+  const base=filtered(true),cnt={ALL:base.length,good:0,mid:0,bad:0};base.forEach(a=>cnt[a.cat]++);
+  $("#chips").innerHTML=[["ALL","Wszystkie"],["good",CATS.good],["mid",CATS.mid],["bad",CATS.bad]].map(([k,t])=>'<button class="ch" type="button" data-c="'+k+'" aria-pressed="'+(S.cat===k)+'">'+t+' <small>'+cnt[k]+'</small></button>').join("");
+  const L=filtered(false).sort(SORTS[S.sort]||SORTS.new),active=!!(S.q||S.cat!=="ALL"||S.src||S.tag||S.sort!=="new");
+  $("#clr").hidden=!active;$("#qx").hidden=!S.q;
+  $("#meta").textContent=!DATA.length?"Brak opublikowanych analiz.":L.length+" "+plu(L.length,"analiza","analizy","analiz")+(active?" po filtrach":"");
+  const lead=!active&&L.length>1?L[0]:null,rest=lead?L.slice(1):L,shown=rest.slice(0,S.n);
+  $("#feat").innerHTML=lead?featCard(lead):"";
+  $("#grid").innerHTML=shown.length?shown.map(card).join(""):(lead?"":'<div class="emp"><h2>'+(DATA.length?"Nic nie pasuje":"Jeszcze pusto")+'</h2><p>'+(DATA.length?"Zmień frazę lub wyczyść filtry.":"Pierwsze analizy pojawią się po zatwierdzeniu.")+'</p></div>');
+  const left=rest.length-shown.length;$("#more").hidden=left<=0;$("#moreb").textContent="Pokaż więcej ("+left+")"}
 
-                <div class="space-y-6">
-                    <div>
-                        <h3 class="font-mono text-xs uppercase tracking-wider text-crimson font-bold mb-2">1. O czym pisze artykuł (Główne tezy)</h3>
-                        <p class="text-sm sm:text-base text-ink">${art.claims}</p>
-                    </div>
+function setS(o){Object.assign(S,o,{n:PAGE});render()}
+$("#q").oninput=e=>setS({q:e.target.value});
+$("#qx").onclick=()=>{$("#q").value="";setS({q:""});$("#q").focus()};
+$("#tag").onchange=e=>setS({tag:e.target.value});$("#src").onchange=e=>setS({src:e.target.value});$("#sort").onchange=e=>setS({sort:e.target.value});
+$("#chips").onclick=e=>{const b=e.target.closest(".ch");if(b)setS({cat:b.dataset.c})};
+$("#clr").onclick=()=>{$("#q").value="";$("#tag").value="";$("#src").value="";$("#sort").value="new";setS({q:"",cat:"ALL",src:"",tag:"",sort:"new"})};
+$("#moreb").onclick=()=>{S.n+=PAGE;render()};
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!$("#list").hidden){e.preventDefault();$("#q").focus()}});
 
-                    <div>
-                        <h3 class="font-mono text-xs uppercase tracking-wider text-crimson font-bold mb-2">2. Weryfikacja 55info (Fakty i kontekst)</h3>
-                        <div class="text-sm sm:text-base text-ink space-y-3">${art.analysis.split('\n').map(p => p.trim() ? `<p>${p}</p>` : '').join('')}</div>
-                    </div>
+/* ===== widok analizy ===== */
+function paras(t){return String(t||"").split(/\n+/).map(s=>s.trim()).filter(Boolean).map(p=>"<p>"+esc(p)+"</p>").join("")}
+function sub(a){
+  if(!a.sc.length)return"";
+  return '<div class="sub">'+a.sc.map(([l,v])=>'<div><div class="lab"><span>'+esc(l)+'</span><b>'+v+'/10</b></div>'+pbar(v*10)+'</div>').join("")+'</div>'}
 
-                    <div class="p-4 bg-panel border-l-4 border-crimson">
-                        <h3 class="font-mono text-xs uppercase tracking-wider text-crimson font-bold mb-1">Werdykt końcowy</h3>
-                        <p class="text-sm text-ink font-medium">${art.verdict}</p>
-                    </div>
+function detail(a){
+  const meta=[];
+  if(a.model)meta.push("model: "+esc(a.model));
+  if(a.analyzed_at){const d=new Date(a.analyzed_at);if(!isNaN(d))meta.push("wygenerowano: "+esc(d.toLocaleString("pl",{dateStyle:"long",timeStyle:"short"})))}
+  const shareUrl=SITE+"a/"+encodeURIComponent(a.id)+"/";
+  const orig=safeUrl(a.source_url);
+  return '<div class="ah"><div class="ct"><span class="vb">'+CATS[a.cat]+'</span>'+tagsHtml(a)+'<time>'+esc(fmt(a.date))+'</time></div><h1>'+esc(a.title)+'</h1>'+
+   '<div class="srcbox"><span>Analizowany materiał ('+esc(a.source_name)+'):</span>'+(orig?'<a href="'+esc(orig)+'" target="_blank" rel="noopener noreferrer">'+esc(a.original_title||orig)+' ↗</a>':'<span>'+esc(a.original_title)+'</span>')+'</div></div>'+
+   '<div class="score"><div class="ring" style="--p:'+a.percent+'" role="img" aria-label="Wiarygodność '+a.percent+' procent"><span>'+a.percent+'%<small>wiarygodność</small></span></div>'+
+   (a.sc.length?sub(a):'<div class="sc1"><div class="pc">'+pbar(a.percent)+'<b>'+a.percent+'%</b></div><p class="note">Ocena łączna wiarygodności materiału.</p></div>')+'</div>'+
+   (a.grounded===false?'<div class="warn">Ta analiza powstała bez wyszukiwania Google (limity API), więc ocena źródeł jest ograniczona. Potraktuj ją ostrożniej.</div>':'')+
+   (a.claims?'<section><h3>1. O czym pisze artykuł</h3>'+paras(a.claims)+'</section>':'')+
+   '<section><h3>2. Weryfikacja 55info</h3>'+paras(a.analysis)+'</section>'+
+   '<div class="vd"><h3>Werdykt</h3><p>'+esc(a.verdict)+'</p></div>'+
+   (a.refs.length?'<section class="refs"><h3>Źródła weryfikacji</h3><ul>'+a.refs.map(r=>'<li><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer"><b>'+esc(r.title)+'</b><span>'+esc(r.url)+'</span></a></li>').join("")+'</ul></section>':'')+
+   '<div class="foot-art"><div class="acts"><button class="btn" id="cp" type="button" data-u="'+esc(shareUrl)+'">Kopiuj link do analizy</button></div>'+
+   '<div class="disc"><b>Analiza wygenerowana przez AI, zatwierdzona przez człowieka — może zawierać błędy.</b>'+(meta.length?'<br>'+meta.join(" · "):'')+'</div>'+
+   '<details class="rep"><summary>Znalazłeś błąd? Zgłoś poprawkę</summary><form id="rf" novalidate><label class="note" for="rm">Co jest nieprawdziwe lub brakuje?</label><textarea class="field" id="rm" name="msg" maxlength="2000" placeholder="Opisz błąd i, jeśli możesz, podaj źródło potwierdzające."></textarea><input class="field" id="rl" name="link" type="url" placeholder="Link do źródła (opcjonalnie)" maxlength="500"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="acts"><button class="btn" type="submit">Wyślij zgłoszenie</button></div><div class="st2" id="rs" aria-live="polite"></div></form></details></div>'}
 
-                    ${art.references && art.references.length ? `
-                    <div class="pt-4 border-t border-crimson-border">
-                        <h3 class="font-mono text-xs text-muted mb-2">Źródła weryfikacji:</h3>
-                        <ul class="list-disc list-inside font-mono text-xs text-crimson space-y-1">
-                            ${art.references.map(ref => `<li><a href="${ref}" target="_blank" rel="noopener noreferrer" class="hover:underline break-all">${ref}</a></li>`).join('')}
-                        </ul>
-                    </div>` : ''}
-                </div>
-            `;
+function wireDetail(a){
+  const cp=$("#cp");
+  cp.onclick=async()=>{const u=cp.dataset.u;try{await navigator.clipboard.writeText(u);cp.textContent="Skopiowano ✓"}catch(_){window.prompt("Skopiuj link:",u)}setTimeout(()=>{cp.textContent="Kopiuj link do analizy"},2000)};
+  $("#rf").onsubmit=async e=>{
+    e.preventDefault();const f=e.target,st=$("#rs"),msg=f.msg.value.trim(),link=f.link.value.trim();
+    if(f.website.value)return;
+    if(msg.length<10){st.textContent="Opisz błąd w kilku słowach (min. 10 znaków).";return}
+    const text="Zgłoszenie poprawki do analizy 55info\nAnaliza: "+SITE+"a/"+a.id+"/\nTytuł: "+a.title+"\n\n"+msg+(link?"\n\nŹródło: "+link:"");
+    if(FORM_ENDPOINT){
+      try{const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({analysis_id:a.id,title:a.title,message:msg,source:link})});
+        if(r.ok){st.textContent="Dziękujemy! Zgłoszenie zostało wysłane.";f.reset();return}}catch(_){}
+      st.innerHTML='Nie udało się wysłać. Napisz do nas na <a href="'+DISCORD+'" target="_blank" rel="noopener noreferrer">Discordzie</a>.';return}
+    try{navigator.clipboard&&navigator.clipboard.writeText(text).catch(()=>{})}catch(_){}
+    window.open(DISCORD,"_blank","noopener");
+    st.innerHTML='Treść zgłoszenia skopiowana do schowka. Wklej ją na <a href="'+DISCORD+'" target="_blank" rel="noopener noreferrer">naszym Discordzie</a>.'}}
 
-            document.getElementById('list-view').classList.add('hidden');
-            document.getElementById('detail-view').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+function route(){
+  const m=/^#a-([\w-]+)$/.exec(location.hash),a=m&&DATA.find(x=>x.id===m[1]);
+  if(a){
+    $("#art").className="art "+a.cat;$("#art").innerHTML=detail(a);wireDetail(a);
+    $("#list").hidden=true;$("#detail").hidden=false;document.title=a.title+" — 55info | my55.pl";window.scrollTo(0,0)}
+  else{$("#detail").hidden=true;$("#list").hidden=false;document.title=T0}}
+addEventListener("hashchange",route);
 
-        function closeArticle() {
-            document.getElementById('detail-view').classList.add('hidden');
-            document.getElementById('list-view').classList.remove('hidden');
-        }
-
-        loadArticles();
-    </script>
+/* ===== start ===== */
+async function load(){
+  try{
+    const r=await fetch("articles.json",{cache:"no-cache"});
+    if(!r.ok)throw new Error(r.status);
+    const j=await r.json();if(!Array.isArray(j))throw new Error("format");
+    DATA=j.filter(a=>a&&typeof a==="object").map(norm);
+    controls();stats();render();route()
+  }catch(_){
+    $("#meta").textContent="";
+    $("#grid").innerHTML='<div class="emp"><h2>Nie udało się wczytać analiz</h2><p>Sprawdź połączenie i spróbuj ponownie.</p><button class="btn" type="button" id="retry">Spróbuj ponownie</button></div>';
+    $("#retry").onclick=()=>{$("#grid").innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';load()}}}
+load();
+</script>
 </body>
 </html>
-
