@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>55info — analizy i weryfikacja faktów</title>
+    <link>https://my55.pl/55info/</link>
+    <atom:link href="https://my55.pl/55info/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Najnowsze analizy 55info: fakty, clickbait i wypowiedzi polityków pod lupą.</description>
+    <language>pl</language>
+    <lastBuildDate>Wed, 02 Dec 2026 20:47:09 +0000</lastBuildDate>
+    <item>
+      <title>[90%] Analiza Faktu: Kara dla Dominiki Chorosińskiej za incydent w Sejmie</title>
+      <link>https://my55.pl/55info/a/1b0767f0/</link>
+      <guid isPermaLink="true">https://my55.pl/55info/a/1b0767f0/</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 +0100</pubDate>
+      <description>Artykuł Polsat News rzetelnie relacjonuje decyzję Komisji Etyki Poselskiej o ukaraniu posłanki PiS Dominiki Chorosińskiej upomnieniem za naśladowanie szczekania w Sejmie.</description>
+    </item>
+  </channel>
+</rss>
