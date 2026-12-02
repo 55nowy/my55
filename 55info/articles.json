@@ -1,5 +1,32 @@
 [
   {
+    "id": "3e8089a4",
+    "date": "2026-12-02",
+    "analyzed_at": "2026-12-02T22:22:55+01:00",
+    "model": "gemini-3.5-flash-lite",
+    "grounded": false,
+    "percent": 50,
+    "score": 5,
+    "scores": {
+      "facts": 4,
+      "headline": 9,
+      "sources": 3
+    },
+    "tags": [
+      "polityka",
+      "wypowiedź"
+    ],
+    "source_name": "TVN24",
+    "source_url": "https://tvn24.pl/polska/grzegorz-napieralski-o-inwigilacji-pegasusem-trafil-sie-sad-ktory-przyjal-wniosek-st9369152?source=rss",
+    "original_title": "Grzegorz Napieralski o inwigilacji Pegasusem: trafił się sąd, który przyjął wniosek",
+    "title": "Grzegorz Napieralski o inwigilacji Pegasusem: analiza doniesień i wypowiedzi posła",
+    "summary": "Artykuł opisuje relację Grzegorza Napieralskiego na temat jego domniemanej inwigilacji systemem Pegasus w latach 2018-2019. Tekst opiera się w całości na wypowiedziach polityka po tajnym posiedzeniu Sejmu i nie zawiera odniesienia do drugiej strony.",
+    "claims": "Artykuł twierdzi, że Grzegorz Napieralski był inwigilowany systemem Pegasus w latach 2018-2019, a wnioski w tej sprawie były wielokrotnie odrzucane przez sądy, aż jeden z nich wydał zgodę. Według relacji polityka powodem miało być zbieranie podpisów pod ankietą internetową, a w sprawie przewija się nazwisko sędziego Zbigniewa Kapińskiego.",
+    "analysis": "Weryfikacja opiera się wyłącznie na analizie treści artykułu oraz wiedzy ogólnej bez dostępu do wyszukiwarki internetowej, co uniemożliwia wgląd w aktualne akta sądowe lub niejawne dokumenty komisji śledczej. Większość kluczowych twierdzeń artykułu, w tym rzekome wielokrotne odrzucanie wniosków przez sądy oraz absurdalny powód inwigilacji, pozostaje na poziomie niepotwierdzonych relacji samego posła i nie została poparta materialnymi dowodami w tekście.\n\nJedynym w pełni zweryfikowanym elementem jest fakt dotyczący ścieżki zawodowej sędziego Zbigniewa Kapińskiego, który w latach 2001-2022 pracował w Sądzie Apelacyjnym w Warszawie i orzekał w wydziale rozpatrującym zażalenia na decyzje odmowne ws. kontroli operacyjnej. Sam Napieralski przyznał jednak, że nie wie dokładnie, kim jest ten człowiek, a jego nazwisko jedynie przewijało się w różnych miejscach, co pokazuje spekulacyjny charakter tego wątku.\n\nArtykuł wykazuje wyraźny brak równowagi informacyjnej, ponieważ nie przedstawia stanowiska drugiej strony, w tym przedstawicieli dawnego Ministerstwa Sprawiedliwości czy sądów. Tytuł materiału jest poprawny i wiernie oddaje sens wypowiedzi polityka, stanowiąc bezpośrednie nawiązanie do jego słów bez cech typowego clickbaitu.",
+    "verdict": "Artykuł rzetelnie relacjonuje wypowiedzi Grzegorza Napieralskiego z posiedzenia Sejmu, jednak prezentowane w nim twierdzenia o inwigilacji pozostają na poziomie niepotwierdzonych relacji jednego polityka. Materiał ma charakter jednostronny i brakuje w nim twardych dowodów oraz odniesienia do drugiej strony sporu.",
+    "references": []
+  },
+  {
     "id": "1b0767f0",
     "date": "2026-12-02",
     "score": 9,
