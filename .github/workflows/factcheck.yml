@@ -26,7 +26,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      SUMMARY_FILE: ${{ runner.temp }}/55info_summary.json
+      SUMMARY_FILE: /tmp/55info_summary.json
     steps:
       - name: Pobierz repozytorium
         uses: actions/checkout@v4
