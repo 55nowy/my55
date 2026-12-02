@@ -6,7 +6,7 @@ import feedparser
 import requests
 import trafilatura
 from google import genai
-from google.genai import types
+from google.genai import errors, types
 
 RSS_FEEDS = [
     "https://wiadomosci.gazeta.pl/pub/rss/wiadomosci_kraj.htm",
@@ -17,12 +17,21 @@ RSS_FEEDS = [
 
 ARTICLES_FILE = "55info/articles.json"
 
+# Kolejność od najlżejszych / najbardziej oszczędnych modeli
+CANDIDATE_MODELS = [
+    "gemini-2.5-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-3-flash-preview",
+]
 
-def get_latest_article():
+
+def get_latest_article(existing_urls):
     for feed_url in RSS_FEEDS:
         feed = feedparser.parse(feed_url)
-        if feed.entries:
-            entry = feed.entries[0]
+        for entry in feed.entries[:3]:
+            if entry.link in existing_urls:
+                continue
             downloaded = trafilatura.fetch_url(entry.link)
             text = trafilatura.extract(downloaded)
             if text and len(text) > 400:
@@ -30,7 +39,7 @@ def get_latest_article():
                     "source_name": feed.feed.get("title", "Portal informacyjny"),
                     "source_url": entry.link,
                     "original_title": entry.title,
-                    "content": text[:6000],
+                    "content": text[:3000],  # mniejszy wsad = mniej tokenów TPM
                 }
     return None
 
@@ -38,58 +47,69 @@ def get_latest_article():
 def analyze_with_gemini(article_data):
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
-    prompt = f"""
-    Jesteś niezależnym analitykiem fact-checkingowym serwisu 55info (my55.pl/55info).
-    Przeanalizuj poniższy artykuł pod kątem rzetelności, clickbaitu, manipulacji oraz zgodności z faktami.
-    Użyj wyszukiwarki Google, aby zweryfikować podane w nim informacje w innych źródłach.
+    prompt = f"""Jesteś analitykiem fact-checkingowym serwisu 55info (my55.pl/55info).
+Oceń rzetelność, clickbait i zgodność z faktami poniższego artykułu. Zweryfikuj fakty w Google.
 
-    Tytuł oryginału: {article_data['original_title']}
-    Źródło: {article_data['source_name']} ({article_data['source_url']})
-    Treść artykułu:
-    {article_data['content']}
+Tytuł: {article_data['original_title']}
+Źródło: {article_data['source_name']} ({article_data['source_url']})
+Treść:
+{article_data['content']}
 
-    Zwróć odpowiedź WYŁĄCZNIE jako czysty obiekt JSON (bez znaczników ```json) o dokładnie takiej strukturze:
-    {{
-        "score": <liczba całkowita od 1 do 10, gdzie 1 to całkowity fałsz/fake news, 5 to silny clickbait/manipulacja, 10 to w pełni rzetelny artykuł>,
-        "title": "<Twój 55info analizy bezstronny i na rzeczowy stronę tytuł własny,>",
-        "summary": "<Krótkie 1-2 analizy karcie na streszczenie widoczne zdania>",
-        "claims": "<Co 2-3 analizowany artykuł dokładnie twierdzi zdania —>",
-        "analysis": "<Szczegółowa Rozdziel \\n akapity brakującego clickbaitu, faktów, kontekstu. lub manipulacji weryfikacja wskazanie znakiem>",
-        "verdict": "<Krótkie / 1-2 końcowe podsumowanie w werdykt zdaniach>",
-        "references": ["<link1>", "<link2>"]
-    }}
-    """
+Zwróć WYŁĄCZNIE czysty JSON (bez ```json) o strukturze:
+{{
+  "score": <int 1-10>,
+  "title": "<rzeczowy tytuł analizy 55info>",
+  "summary": "<1-2 zdania streszczenia na kartę>",
+  "claims": "<2 zdania: co twierdzi artykuł>",
+  "analysis": "<krótka weryfikacja faktów i clickbaitu, akapity oddzielone \\n>",
+  "verdict": "<1-2 zdania końcowego werdyktu>",
+  "references": ["<link1>"]
+}}"""
 
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            tools=[{"google_search": {}}],
-            temperature=0.2,
-        ),
-    )
+    for model_name in CANDIDATE_MODELS:
+        for use_search in (True, False):
+            try:
+                print(f"Próba analizy modelem: {model_name} (search={use_search})...")
+                tools = [{"google_search": {}}] if use_search else None
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        tools=tools,
+                        temperature=0.2,
+                        max_output_tokens=1024,
+                    ),
+                )
+                raw_text = response.text.strip()
+                if raw_text.startswith("```"):
+                    raw_text = raw_text.strip("`").replace("json\n", "", 1).strip()
+                return json.loads(raw_text)
+            except errors.ClientError as e:
+                print(f"Model {model_name} (search={use_search}) odrzucony: {e.code} {e.message}")
+                if e.code == 404:
+                    break  # model nie istnieje dla tego konta, przejdź do kolejnego
+                continue
+            except Exception as e:
+                print(f"Błąd parsowania/połączenia dla {model_name}: {e}")
+                continue
 
-    raw_text = response.text.strip()
-    if raw_text.startswith("```"):
-        raw_text = raw_text.strip("`").replace("json\n", "", 1).strip()
-
-    return json.loads(raw_text)
+    return None
 
 
 def main():
     with open(ARTICLES_FILE, "r", encoding="utf-8") as f:
         articles = json.load(f)
 
-    article_data = get_latest_article()
+    existing_urls = {a["source_url"] for a in articles}
+    article_data = get_latest_article(existing_urls)
     if not article_data:
-        print("Nie udało się pobrać żadnego nowego artykułu.")
-        return
-
-    if any(a["source_url"] == article_data["source_url"] for a in articles):
-        print("Artykuł był już analizowany.")
+        print("Brak nowych artykułów do analizy.")
         return
 
     result = analyze_with_gemini(article_data)
+    if not result:
+        print("Wyczerpano darmowe limity API dla wszystkich modeli — pomijam ten cykl bez błędu.")
+        return
 
     new_entry = {
         "id": str(uuid.uuid4())[:8],
