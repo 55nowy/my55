@@ -1,381 +1,328 @@
 <!DOCTYPE html>
-<html lang="pl" data-theme="crimson-55" style="--text-scale: 1; --prose-line-height: 1.75; --prose-letter-spacing: 0em;">
+<html lang="pl" data-theme="crimson-55">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>my55.pl — 55tools, archiwum KM-55, 55bot i 55nowy</title>
-    <meta name="description" content="my55.pl: praktyczne narzędzia, archiwum Kolektywu Miłośników 55, 55bot oraz biolink 55nowy.">
-    <link rel="icon" type="image/png" href="my55.png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        void: 'var(--bg-void)',
-                        obsidian: 'var(--bg-obsidian)',
-                        panel: 'var(--bg-panel)',
-                        ink: 'var(--text-ink)',
-                        muted: 'var(--text-muted)',
-                        crimson: {
-                            DEFAULT: 'var(--accent)',
-                            bright: 'var(--accent-bright)',
-                            muted: 'var(--accent-muted)',
-                            dark: 'var(--accent-dark)',
-                            border: 'var(--border-subtle)'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                        mono: ['Space Mono', 'monospace']
-                    }
-                }
-            }
-        };
-    </script>
-    <style>
-        :root {
-            --bg-void: #050505;
-            --bg-obsidian: #0c0c0e;
-            --bg-panel: #141417;
-            --text-ink: #f4f4f5;
-            --text-muted: #a1a1aa;
-            --accent: #ef4444;
-            --accent-bright: #ffffff;
-            --accent-muted: #b91c1c;
-            --accent-dark: rgba(220, 38, 38, 0.16);
-            --border-subtle: rgba(239, 68, 68, 0.28);
-            --border-strong: rgba(239, 68, 68, 0.72);
-            --grid-line: rgba(239, 68, 68, 0.08);
-            --text-scale: 1;
-            --prose-line-height: 1.75;
-            --prose-letter-spacing: 0em;
-        }
-        html[data-theme="high-contrast-dark"] {
-            --bg-void: #000000;
-            --bg-obsidian: #070707;
-            --bg-panel: #111111;
-            --text-ink: #ffffff;
-            --text-muted: #e4e4e7;
-            --accent: #ff2a2a;
-            --accent-bright: #ffffff;
-            --accent-muted: #ff6b6b;
-            --accent-dark: rgba(255, 42, 42, 0.22);
-            --border-subtle: rgba(255, 255, 255, 0.34);
-            --border-strong: #ff2a2a;
-            --grid-line: rgba(255, 255, 255, 0.06);
-        }
-        html[data-theme="light-readable"] {
-            --bg-void: #f8f7f7;
-            --bg-obsidian: #ffffff;
-            --bg-panel: #f1efef;
-            --text-ink: #111113;
-            --text-muted: #52525b;
-            --accent: #c81e1e;
-            --accent-bright: #09090b;
-            --accent-muted: #991b1b;
-            --accent-dark: rgba(200, 30, 30, 0.1);
-            --border-subtle: rgba(24, 24, 27, 0.16);
-            --border-strong: #c81e1e;
-            --grid-line: rgba(200, 30, 30, 0.06);
-        }
-        html { font-size: calc(16px * var(--text-scale)); }
-        body { background-color: var(--bg-void); color: var(--text-ink); overflow-x: hidden; }
-        ::selection { background: var(--accent); color: #ffffff; }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: var(--bg-void); }
-        ::-webkit-scrollbar-thumb { background: var(--accent-muted); }
-        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
-        a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>my55.pl — 55info, 55tools, archiwum KM-55, 55bot i 55nowy</title>
+<meta name="description" content="my55.pl: weryfikacja faktów 55info, praktyczne narzędzia 55tools, archiwum Kolektywu Miłośników 55, 55bot oraz biolink 55nowy.">
+<meta name="theme-color" content="#050505">
+<link rel="canonical" href="https://my55.pl/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="my55.pl">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="my55.pl — narzędzia, fact-check i społeczność">
+<meta property="og:description" content="55info (weryfikacja faktów), 55tools, archiwum KM-55, 55bot i 55nowy w jednym miejscu.">
+<meta property="og:url" content="https://my55.pl/">
+<meta property="og:image" content="https://my55.pl/my55.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="my55.png">
+<link rel="alternate" type="application/rss+xml" title="55info — nowe analizy" href="55info/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>
+try{var p=JSON.parse(localStorage.getItem('my55_pl_prefs_v1')||'{}');
+if(['crimson-55','high-contrast-dark','light-readable'].indexOf(p.theme)>-1)document.documentElement.setAttribute('data-theme',p.theme);
+if(typeof p.scale==='number'&&p.scale>=.8&&p.scale<=1.4)document.documentElement.style.setProperty('--ts',p.scale)}catch(_){}
+</script>
+<style>
+:root{--bg:#050505;--ob:#0c0c0e;--pn:#141417;--pn2:#1c1c21;--ink:#f4f4f5;--mu:#a1a1aa;--ac:#ef4444;--hi:#fff;--ad:rgba(220,38,38,.16);--bd:rgba(239,68,68,.28);--bs:rgba(239,68,68,.72);--gl:rgba(239,68,68,.07);--ok:#4ade80;--wr:#fbbf24;--bad:#ff6b6b;--r:14px;--sf:"Playfair Display",Georgia,serif;--mo:"Space Mono",ui-monospace,monospace;--sa:Inter,system-ui,sans-serif;--ts:1;--pl:1.75;--ls:0em}
+html[data-theme=high-contrast-dark]{--bg:#000;--ob:#070707;--pn:#111;--pn2:#1a1a1a;--ink:#fff;--mu:#e4e4e7;--ac:#ff2a2a;--ad:rgba(255,42,42,.22);--bd:rgba(255,255,255,.34);--bs:#ff2a2a;--gl:rgba(255,255,255,.05)}
+html[data-theme=light-readable]{--bg:#f8f7f7;--ob:#fff;--pn:#fff;--pn2:#f1efef;--ink:#111113;--mu:#52525b;--ac:#c81e1e;--hi:#09090b;--ad:rgba(200,30,30,.1);--bd:rgba(24,24,27,.16);--bs:#c81e1e;--gl:rgba(200,30,30,.05);--ok:#15803d;--wr:#b45309;--bad:#c81e1e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{font-size:calc(16px*var(--ts))}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);font-family:var(--sa);-webkit-font-smoothing:antialiased;overflow-x:hidden;background-color:var(--bg);background-image:radial-gradient(60rem 26rem at 50% -9rem,var(--ad),transparent 70%),linear-gradient(to right,var(--gl) 1px,transparent 1px),linear-gradient(to bottom,var(--gl) 1px,transparent 1px);background-size:100% 100%,36px 36px,36px 36px}
+::selection{background:var(--ac);color:#fff}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.wrap{position:relative;z-index:2;width:100%;max-width:74rem;margin:0 auto;padding:0 1rem}
+.good{--c:var(--ok)}.mid{--c:var(--wr)}.bad{--c:var(--bad)}
 
-        .bg-archival-grid {
-            background-size: 36px 36px;
-            background-image:
-                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-        }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+/* nagłówek */
+.top{position:sticky;top:0;z-index:30;background:var(--ob);background:color-mix(in srgb,var(--ob) 84%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.65rem 0}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{height:2.8rem;display:block;animation:br 3s ease-in-out infinite}
+.logo b{font:italic 800 2rem/1 var(--sf);color:var(--ac)}
+@keyframes br{50%{transform:translateY(-3px);filter:drop-shadow(0 0 16px rgba(239,68,68,.7))}}
+.act{display:flex;gap:.5rem;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:2.5rem;padding:0 .95rem;border:1px solid var(--bd);border-radius:10px;background:var(--pn);color:var(--ink);font:700 .75rem var(--mo);text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s,transform .15s,filter .15s}
+.btn:hover{border-color:var(--ac)}
+.btn[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.dc{background:var(--ac);border-color:var(--ac);color:#fff;animation:pg 2.4s infinite}
+.btn.big{height:3.2rem;padding:0 1.5rem;font-size:.85rem}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.pri:hover{filter:brightness(1.1)}
+#a11y b{font:800 1rem var(--sf)}
+@keyframes pg{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.5)}50%{box-shadow:0 0 0 7px transparent}}
+.pop{position:absolute;right:0;top:calc(100% + .35rem);width:min(21rem,calc(100vw - 2rem));display:flex;flex-direction:column;gap:.8rem;padding:1rem;background:var(--ob);border:1px solid var(--bs);border-radius:var(--r);box-shadow:0 16px 48px rgba(0,0,0,.45);z-index:40}
+.pop>b{font:700 .8rem var(--mo);color:var(--ac)}
+.pop label{display:flex;flex-direction:column;gap:.4rem;font:.8rem var(--mo);color:var(--mu)}
+.pop input[type=range]{accent-color:var(--ac);width:100%}
+.seg{display:grid;gap:.4rem}
+.nav{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.7rem;font:.75rem var(--mo);scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;padding:.5rem 1rem;border:1px solid var(--bd);border-radius:99px;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
+.nav a:hover{border-color:var(--ac)}
+.nav a.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+.nav a.p:hover{filter:brightness(1.1)}
 
-        .prose-home p { line-height: var(--prose-line-height); letter-spacing: var(--prose-letter-spacing); color: var(--text-ink); }
+main{position:relative;z-index:2;flex:1 0 auto;width:100%;max-width:74rem;margin:0 auto;padding:0 1rem 3rem}
 
-        @keyframes logo-breathe {
-            0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.35)); }
-            50% { transform: translateY(-2px); filter: drop-shadow(0 0 18px rgba(239, 68, 68, 0.65)); }
-        }
-        .logo-mark { animation: logo-breathe 3s ease-in-out infinite; }
+/* hero: tekst + najnowsza analiza */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem;align-items:center;padding:2.6rem 0 1.8rem}
+.eb{display:flex;align-items:center;gap:.55rem;font:700 .75rem var(--mo);color:var(--ac)}
+.eb em{font-style:normal;font-weight:400;color:var(--mu)}
+.eb::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--ac);animation:pg 1.8s infinite}
+.hero h1{margin:.8rem 0 .9rem;font:800 clamp(2.5rem,6.4vw,4.6rem)/1.04 var(--sf);letter-spacing:-.02em;color:var(--hi)}
+.hero h1 em{color:var(--ac)}
+.hero .lead-p{max-width:34rem;margin:0 0 1.5rem;line-height:var(--pl);letter-spacing:var(--ls);color:var(--mu)}
+.ctas{display:flex;flex-wrap:wrap;gap:.6rem}
+.rise>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.rise>*:nth-child(2){animation-delay:.1s}.rise>*:nth-child(3){animation-delay:.2s}.rise>*:nth-child(4){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
-        @keyframes discord-pulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
-            50% { box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); }
-        }
-        .discord-cta { background-color: var(--accent); color: #ffffff; border: 1px solid var(--accent); animation: discord-pulse 2s infinite; }
-        .discord-cta:hover { filter: brightness(1.08); }
+/* karta najnowszej analizy */
+.live{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:1rem;padding:1.4rem;border:1px solid var(--bd);border-radius:calc(var(--r) + 4px);background:radial-gradient(28rem 14rem at 100% 0,color-mix(in srgb,var(--c,var(--ac)) 16%,transparent),transparent 70%),linear-gradient(180deg,var(--pn),var(--ob));color:inherit;text-decoration:none;transition:border-color .15s,transform .2s,box-shadow .2s;min-height:20rem}
+a.live:hover,a.live:focus-visible{border-color:var(--c,var(--ac));transform:translateY(-3px);box-shadow:0 22px 44px -26px var(--c,var(--ac));outline:none}
+a.live:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.live .kick{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font:700 .7rem var(--mo);text-transform:uppercase;letter-spacing:.05em;color:var(--ac)}
+.live .dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--ac);animation:pg 1.8s infinite}
+.vb{padding:.2rem .6rem;border:1px solid var(--c);border-radius:99px;background:var(--ad);background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);font:700 .72rem var(--sa);text-transform:none;letter-spacing:0}
+.live h2{margin:0;font:800 clamp(1.3rem,2.6vw,1.75rem)/1.22 var(--sf);color:var(--hi)}
+.live p{margin:0;color:var(--mu);font-size:.93rem;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lrow{display:flex;align-items:center;gap:1.1rem}
+.ring{--p:0;flex:none;width:6.2rem;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--bd) 0)}
+.ring::before{content:"";grid-area:1/1;width:81%;height:81%;border-radius:50%;background:var(--pn)}
+.ring span{grid-area:1/1;z-index:1;text-align:center;font:800 1.55rem/1 var(--sf);color:var(--c)}
+.ring span small{display:block;margin-top:.2rem;font:700 .5rem var(--mo);letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.subs{flex:1;display:grid;gap:.55rem}
+.sb .lab{display:flex;justify-content:space-between;margin-bottom:.2rem;font-size:.72rem;color:var(--mu)}
+.sb .lab b{font:700 .7rem var(--mo);color:var(--ink)}
+.pbar{height:.4rem;border-radius:99px;background:var(--bd);overflow:hidden}
+.pbar i{display:block;height:100%;width:var(--p);border-radius:inherit;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 55%,#fff));animation:fill .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes fill{from{width:0}}
+.lfoot{margin-top:auto;display:flex;justify-content:space-between;gap:.8rem;padding-top:.8rem;border-top:1px solid var(--bd);font-size:.82rem;color:var(--mu)}
+.lfoot b{flex:none;color:var(--ac)}
+.lfoot span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk{border-radius:var(--r);background:linear-gradient(100deg,var(--pn) 30%,var(--pn2) 50%,var(--pn) 70%);background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.live.empty{justify-content:center;gap:.8rem}
 
-        @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-        .hero-seq > * { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
-        .hero-seq > *:nth-child(2) { animation-delay: .12s; }
-        .hero-seq > *:nth-child(3) { animation-delay: .24s; }
-        @keyframes popIn { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
-        #accessibility-popover:not(.hidden) { animation: popIn .2s ease; }
+/* taśma na żywo */
+.ticker{position:relative;display:flex;align-items:center;gap:0;overflow:hidden;border:1px solid var(--bd);border-radius:12px;background:var(--ob)}
+.ticker .tl{flex:none;display:flex;align-items:center;gap:.5rem;padding:.7rem 1rem;background:var(--ac);color:#fff;font:700 .72rem var(--mo);text-transform:uppercase;letter-spacing:.05em}
+.ticker .tl::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:#fff;animation:pg 1.6s infinite}
+.tk{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.tk div{display:flex;width:max-content;animation:mq 45s linear infinite}
+.tk:hover div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.ti{display:inline-flex;align-items:center;gap:.6rem;padding:.7rem 1.6rem;white-space:nowrap;text-decoration:none;font-size:.9rem;color:var(--ink)}
+.ti:hover{color:var(--ac)}
+.ti b{font:700 .78rem var(--mo);color:var(--c)}
+.ti::after{content:"•";margin-left:1.6rem;color:var(--bd)}
 
-        /* Kafelki (KM i bot) */
-        .home-tile { position: relative; display: flex; flex-direction: column; gap: .3rem; text-align: left; padding: 1.15rem 1.25rem; background: var(--bg-obsidian); border: 1px solid var(--border-subtle); overflow: hidden; transition: border-color .2s ease, background .2s ease; }
-        .home-tile::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
-        .home-tile:hover { border-color: var(--accent); background: var(--bg-panel); }
-        .home-tile:hover::after { transform: scaleX(1); }
-        .home-tile .tile-arrow { position: absolute; top: 1rem; right: 1.1rem; color: var(--accent); transition: transform .3s ease; }
-        .home-tile:hover .tile-arrow { transform: translateX(4px); }
+/* statystyki */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.75rem;margin-top:1rem}
+.st{padding:.9rem 1.05rem;border:1px solid var(--bd);border-radius:var(--r);background:var(--pn)}
+.st small{display:block;font:700 .66rem var(--mo);text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+.st b{display:block;margin-top:.25rem;font:800 1.7rem/1.1 var(--sf);color:var(--hi)}
 
-        /* Wyróżniony panel /tools */
-        .tools-feature { position: relative; display: block; overflow: hidden; background: linear-gradient(135deg, var(--accent-dark), transparent 70%), var(--bg-obsidian); border: 1px solid var(--border-strong); transition: background .2s ease, box-shadow .25s ease; }
-        .tools-feature::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent); }
-        .tools-feature:hover { box-shadow: 0 0 0 1px var(--accent), 0 10px 40px -12px var(--accent); }
-        .tools-feature .tools-go { transition: transform .25s ease; }
-        .tools-feature:hover .tools-go { transform: translateX(6px); }
-        .tools-ghost { position: absolute; right: -1rem; bottom: -2.2rem; font-family: 'Space Mono', monospace; font-weight: 700; font-size: clamp(7rem, 20vw, 15rem); line-height: 1; letter-spacing: -0.08em; color: var(--accent-dark); pointer-events: none; user-select: none; }
+/* sekcje */
+.sec{display:flex;align-items:center;gap:.8rem;margin:2.4rem 0 1rem;font:700 .75rem var(--mo);text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.sec::after{content:"";flex:1;height:1px;background:var(--bd)}
+.recent{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.9rem}
+.rc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:.7rem;padding:1.15rem 1.2rem;border:1px solid var(--bd);border-radius:var(--r);background:linear-gradient(180deg,var(--pn),var(--ob));text-decoration:none;transition:border-color .15s,transform .2s,box-shadow .2s}
+.rc::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
+.rc:hover{border-color:var(--c);transform:translateY(-3px);box-shadow:0 18px 36px -22px var(--c)}
+.rc h3{margin:0;font:700 1.08rem/1.3 var(--sf);color:var(--hi)}
+.rc .pc{display:flex;align-items:center;gap:.7rem;margin-top:auto}
+.rc .pc .pbar{flex:1}
+.rc .pc b{min-width:3rem;text-align:right;font:800 1rem var(--mo);color:var(--c)}
+.rc small{color:var(--mu);font-size:.78rem}
 
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.feature .chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.feature .chips i{font:700 .68rem var(--mo);font-style:normal;padding:.25rem .55rem;border:1px solid var(--bd);border-radius:6px;color:var(--mu)}
+.feature{position:relative;display:block;overflow:hidden;padding:clamp(1.4rem,4vw,2.4rem);border:1px solid var(--bs);border-radius:calc(var(--r) + 4px);background:linear-gradient(135deg,var(--ad),transparent 70%),var(--ob);text-decoration:none;transition:box-shadow .25s}
+.feature::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac)}
+.feature:hover{box-shadow:0 0 0 1px var(--ac),0 10px 40px -14px var(--ac)}
+.ghost{position:absolute;right:-1rem;bottom:-2.2rem;font:700 clamp(6rem,18vw,13rem)/1 var(--mo);letter-spacing:-.08em;color:var(--ad);pointer-events:none;user-select:none}
+.feature .in{position:relative;max-width:40rem;display:grid;gap:.7rem}
+.feature .badge{justify-self:start;padding:.2rem .55rem;border-radius:6px;background:var(--ac);color:#fff;font:700 .68rem var(--mo)}
+.feature h2{margin:0;font:800 clamp(1.4rem,2.8vw,1.9rem)/1.18 var(--sf);color:var(--hi)}
+.feature p{margin:0;color:var(--mu);line-height:1.65}
+.feature .go{font:700 .85rem var(--mo);color:var(--ac);transition:transform .25s;display:inline-block}
+.feature:hover .go{transform:translateX(6px)}
 
-        /* Animacja nazw kart: podkreślenie rośnie, tytuł lekko się przesuwa i zmienia kolor */
-        .card-title { display: inline-block; align-self: flex-start; padding-bottom: 2px; background-image: linear-gradient(var(--accent), var(--accent)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 2px; transition: background-size .45s cubic-bezier(.2,.7,.2,1), transform .35s cubic-bezier(.2,.7,.2,1), color .25s ease; }
-        .home-tile:hover .card-title, .home-tile:focus-visible .card-title,
-        .tools-feature:hover .card-title, .tools-feature:focus-visible .card-title { background-size: 100% 2px; transform: translateX(6px); color: var(--accent); }
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.9rem}
+.tile{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:.35rem;padding:1.25rem 1.3rem;border:1px solid var(--bd);border-radius:var(--r);background:var(--ob);text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
+.tile::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.tile:hover{border-color:var(--ac);background:var(--pn);transform:translateY(-2px)}
+.tile:hover::after{transform:scaleX(1)}
+.tile .ar{position:absolute;top:1.1rem;right:1.2rem;color:var(--ac);transition:transform .3s}
+.tile:hover .ar{transform:translateX(4px)}
+.tile h3{margin:0;font:700 1.3rem var(--sf);color:var(--hi)}
+.tile p{margin:0;font-size:.85rem;line-height:1.5;color:var(--mu)}
+.tile code{margin-top:.5rem;font:700 .7rem var(--mo);color:var(--ac)}
 
-        .nav-pill { transition: background .15s ease, border-color .15s ease, color .15s ease; }
-        .nav-pill:hover { border-color: var(--accent); color: var(--accent-bright); }
+footer{position:relative;z-index:2;padding:1.1rem 1rem;border-top:1px solid var(--bd);background:var(--ob);font:.72rem var(--mo);color:var(--mu)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;justify-content:space-between;padding:0}
+footer nav{display:flex;flex-wrap:wrap;gap:1.1rem}
+footer a{text-decoration:none}footer a:hover{color:var(--ac)}
 
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
-        }
-    </style>
+@media(max-width:860px){.duo{grid-template-columns:1fr}.hero{grid-template-columns:1fr;gap:1.6rem;padding-top:1.8rem}}
+@media(max-width:560px){#a11y span,.btn.dc span.t{display:none}.lrow{flex-direction:column;align-items:stretch}.ring{align-self:center}.ticker .tl{padding:.7rem .75rem}}
+@media(pointer:coarse){.btn{min-height:2.75rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.tk{overflow-x:auto}}
+</style>
 </head>
-<body class="min-h-screen flex flex-col bg-archival-grid antialiased">
+<body>
 
-    <!-- Nagłówek -->
-    <header class="border-b border-crimson-border bg-obsidian/95 sticky top-0 z-30 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between py-3 sm:py-4 gap-3">
-                <a href="/" class="flex items-center gap-3 sm:gap-4 shrink-0 group" title="my55.pl — strona główna">
-                    <img src="my55.png" alt="my55" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="h-12 sm:h-16 md:h-[72px] w-auto object-contain logo-mark transition-transform duration-200 group-hover:scale-105">
-                    <span class="hidden font-serif italic font-extrabold text-3xl sm:text-5xl text-crimson tracking-tight logo-mark">my55</span>
-                </a>
+<header class="top"><div class="wrap">
+  <div class="row">
+    <a class="logo" href="/" title="my55.pl — strona główna"><img src="my55.png" alt="my55" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><b hidden>my55</b></a>
+    <div class="act">
+      <button class="btn" id="a11y" type="button" aria-haspopup="dialog" aria-expanded="false" title="Ustawienia czytelności"><b>Aa</b><span>Czytelność</span></button>
+      <a class="btn dc" href="https://discord.gg/sXFHZYu6Px" target="_blank" rel="noopener noreferrer"><span class="t">Discord</span> ↗</a>
+    </div>
+    <div class="pop" id="a11yp" hidden role="dialog" aria-label="Czytelność"><b>Czytelność</b>
+      <div class="seg" id="thm"><button class="btn" type="button" data-th="crimson-55">Ciemny (domyślny)</button><button class="btn" type="button" data-th="high-contrast-dark">Wysoki kontrast</button><button class="btn" type="button" data-th="light-readable">Jasny, czytelny</button></div>
+      <label>Rozmiar tekstu: <b id="scv">100%</b><input type="range" id="scr" min="80" max="140" step="5" value="100"></label>
+      <button class="btn" id="lo" type="button" aria-pressed="false">Luźniejsze odstępy w tekstach</button>
+      <button class="btn" id="scrst" type="button">Przywróć domyślne</button>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Działy my55.pl"><a class="p" href="/55info">/55info</a><a class="p" href="/55tools">/55tools</a><a href="/km">/km</a><a href="/55bot">/55bot</a><a href="/55nowy">/55nowy</a></nav>
+</div></header>
 
-                <div class="flex items-center gap-2 sm:gap-2.5 relative">
-                    <button id="accessibility-toggle-btn" type="button" onclick="toggleAccessibilityPopover(event)" aria-expanded="false" aria-controls="accessibility-popover" class="h-10 px-3 border border-crimson-border bg-panel hover:border-crimson text-ink font-mono text-xs flex items-center gap-2 transition-colors cursor-pointer" title="Ustawienia czytelności">
-                        <svg class="w-4 h-4 text-crimson shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <path d="M4 19L9.5 5h1L16 19" stroke-linecap="round" stroke-linejoin="round"></path>
-                            <path d="M5.8 14.5h8.4" stroke-linecap="round"></path>
-                            <circle cx="19" cy="7" r="2.2"></circle>
-                            <path d="M19 9.2V17" stroke-linecap="round"></path>
-                        </svg>
-                        <span class="hidden sm:inline font-bold">Czytelność</span>
-                    </button>
-                    <a href="https://discord.gg/sXFHZYu6Px" target="_blank" rel="noopener noreferrer" class="discord-cta h-10 px-3 sm:px-4 font-mono text-xs font-bold flex items-center gap-2 shrink-0">
-                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-                        </svg>
-                        <span class="hidden sm:inline">Discord</span>
-                        <span aria-hidden="true">↗</span>
-                    </a>
+<main>
+  <section class="hero">
+    <div class="rise">
+      <div class="eb">my55.pl <em>prowadzone przez 55nowy</em></div>
+      <h1>Narzędzia, fakty i <em>społeczność</em></h1>
+      <p class="lead-p">Projekty, które usprawniają pracę i budują społeczność z charakterem. Sprawdzamy newsy i wypowiedzi polityków w 55info, a praktyczne narzędzia znajdziesz w 55tools. Wszystko pod jednym adresem.</p>
+      <div class="ctas">
+        <a class="btn big pri" href="/55tools">55tools — narzędzia →</a>
+        <a class="btn big pri" href="/55info">55info — fact-check →</a>
+      </div>
+    </div>
 
-                    <!-- Popover ustawień czytelności -->
-                    <div id="accessibility-popover" class="absolute right-0 top-12 w-80 max-w-[calc(100vw-2rem)] bg-obsidian border border-[var(--border-strong)] p-4 shadow-2xl z-40 space-y-4 font-mono text-xs hidden">
-                        <div class="flex items-center justify-between border-b border-crimson-border pb-2">
-                            <span class="font-bold text-crimson">Ustawienia czytelności</span>
-                            <button type="button" onclick="resetPrefs()" class="text-[10px] text-muted hover:text-crimson underline cursor-pointer">Domyślne</button>
-                        </div>
-                        <div class="space-y-1.5">
-                            <div class="text-[10px] text-muted">Motyw kolorystyczny</div>
-                            <div class="grid grid-cols-1 gap-1.5">
-                                <button type="button" data-theme-option="crimson-55" onclick="setThemeMode('crimson-55')" class="theme-opt-btn flex items-center justify-between px-3 py-2 border bg-panel hover:border-crimson text-left cursor-pointer border-crimson-border">
-                                    <span>Czarny-Czerwony 55</span>
-                                    <span class="inline-flex items-center gap-1"><span class="w-3 h-3 bg-[#050505] border border-white/30"></span><span class="w-3 h-3 bg-[#ef4444]"></span></span>
-                                </button>
-                                <button type="button" data-theme-option="high-contrast-dark" onclick="setThemeMode('high-contrast-dark')" class="theme-opt-btn flex items-center justify-between px-3 py-2 border bg-panel hover:border-crimson text-left cursor-pointer border-crimson-border">
-                                    <span>Kontrastowy Ciemny</span>
-                                    <span class="inline-flex items-center gap-1"><span class="w-3 h-3 bg-black border border-white"></span><span class="w-3 h-3 bg-white"></span></span>
-                                </button>
-                                <button type="button" data-theme-option="light-readable" onclick="setThemeMode('light-readable')" class="theme-opt-btn flex items-center justify-between px-3 py-2 border border-crimson-border bg-panel hover:border-crimson text-left cursor-pointer">
-                                    <span>Jasny Czytelny</span>
-                                    <span class="inline-flex items-center gap-1"><span class="w-3 h-3 bg-white border border-black/40"></span><span class="w-3 h-3 bg-[#c81e1e]"></span></span>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="space-y-1.5">
-                            <div class="flex items-center justify-between text-[10px] text-muted">
-                                <span>Skala tekstu</span>
-                                <span id="current-scale-label" class="text-crimson font-bold">100%</span>
-                            </div>
-                            <div class="grid grid-cols-4 gap-1.5">
-                                <button type="button" data-scale-option="0.9" onclick="setTextScale(0.9)" class="scale-opt-btn py-1.5 border border-crimson-border bg-panel hover:border-crimson text-center cursor-pointer">90%</button>
-                                <button type="button" data-scale-option="1" onclick="setTextScale(1)" class="scale-opt-btn py-1.5 border border-crimson-border bg-panel hover:border-crimson text-center cursor-pointer">100%</button>
-                                <button type="button" data-scale-option="1.15" onclick="setTextScale(1.15)" class="scale-opt-btn py-1.5 border border-crimson-border bg-panel hover:border-crimson text-center cursor-pointer">115%</button>
-                                <button type="button" data-scale-option="1.3" onclick="setTextScale(1.3)" class="scale-opt-btn py-1.5 border border-crimson-border bg-panel hover:border-crimson text-center cursor-pointer">130%</button>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between pt-1 border-t border-crimson-border">
-                            <div>
-                                <div class="text-xs font-bold text-crimson-bright">Luźniejsze odstępy</div>
-                                <div class="text-[10px] text-muted">Większa interlinia w tekstach</div>
-                            </div>
-                            <button id="btn-loose-spacing" type="button" onclick="toggleLooseSpacing()" class="px-3 py-1.5 border border-crimson-border bg-panel hover:border-crimson text-[11px] font-bold cursor-pointer">Wył.</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <div id="live" aria-live="polite"><div class="sk" style="min-height:20rem"></div></div>
+  </section>
 
-            <!-- Nawigacja -->
-            <nav aria-label="Główne działy my55.pl" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 font-mono text-xs">
-                <a href="/55tools" class="nav-pill px-4 py-2 bg-crimson text-white font-bold border border-crimson shrink-0">/55tools</a>
-                <a href="/km" class="nav-pill px-4 py-2 border border-crimson-border text-ink shrink-0">/km</a>
-                <a href="/55bot" class="nav-pill px-4 py-2 border border-crimson-border text-ink shrink-0">/55bot</a>
-                <a href="/55nowy" class="nav-pill px-4 py-2 border border-crimson-border text-ink shrink-0">/55nowy</a>
-            </nav>
-        </div>
-    </header>
+  <div class="ticker" id="ticker" hidden><span class="tl">55info live</span><div class="tk"><div id="tk"></div></div></div>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <div class="space-y-10">
+  <div class="stats" id="stats"></div>
 
-            <div class="flex items-center gap-2 font-mono text-xs text-crimson font-bold">
-                <span class="w-2 h-2 rounded-full bg-crimson animate-pulse"></span>
-                <span>my55.pl</span>
-                <span class="text-muted font-normal">prowadzone przez 55nowy</span>
-            </div>
+  <div id="recentSec" hidden>
+    <div class="sec">Ostatnio sprawdziliśmy</div>
+    <div class="recent" id="recent"></div>
+  </div>
 
-            <!-- Hero -->
-            <div class="hero-seq max-w-4xl space-y-6 py-2 sm:py-8">
-                <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-extrabold text-crimson-bright leading-[1.05] tracking-tight">Witaj na my55.pl</h1>
-                <div class="prose-home text-base sm:text-lg max-w-2xl">
-                    <p>Poznaj moje projekty powstające po to, by usprawniać pracę innym i budować społeczność z charakterem. Praktyczne narzędzia, autorskie inicjatywy i wszystko pod jednym adresem. - 55nowy</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
-                    <a href="/55tools" class="px-7 py-4 bg-crimson text-white font-bold inline-flex items-center gap-2.5 text-sm hover:brightness-110 transition">
-                        <span>55tools</span><span aria-hidden="true">→</span>
-                    </a>
-                    <a href="/km" class="px-5 py-4 border border-crimson-border text-ink hover:border-crimson transition-colors">Archiwum KM-55</a>
-                    <a href="/55bot" class="px-5 py-4 border border-crimson-border text-ink hover:border-crimson transition-colors">55bot</a>
-                    <a href="/55nowy" class="px-5 py-4 border border-crimson-border text-ink hover:border-crimson transition-colors">55nowy</a>
-                </div>
-            </div>
+  <div class="sec">Dwa główne działy</div>
+  <div class="duo">
+    <a class="feature" href="/55tools" aria-label="Przejdź do 55tools">
+      <span class="ghost" aria-hidden="true">/55tools</span>
+      <div class="in">
+        <span class="badge">Narzędzia</span>
+        <h2>55tools: wszystkie narzędzia w jednym miejscu</h2>
+        <p>Praktyczne narzędzia rozwijane na bieżąco. Wszystko, co nowe, pojawia się najpierw tutaj.</p>
+        <span class="chips"><i>Symbole</i><i>Czcionki</i><i>Emoji</i></span>
+        <span class="go">my55.pl/55tools →</span>
+      </div>
+    </a>
+    <a class="feature" href="/55info" aria-label="Przejdź do 55info">
+      <span class="ghost" aria-hidden="true">/55info</span>
+      <div class="in">
+        <span class="badge">Fact-check AI</span>
+        <h2>55info: sprawdzamy, co piszą w sieci</h2>
+        <p>Analizy newsów, viralów i wypowiedzi polityków z oceną wiarygodności w procentach, źródłami i werdyktem.</p>
+        <span class="chips"><i>Newsy</i><i>Viral</i><i>Politycy</i></span>
+        <span class="go">my55.pl/55info →</span>
+      </div>
+    </a>
+  </div>
 
-            <!-- Wyróżniony panel: narzędzia -->
-            <a href="/55tools" class="tools-feature p-6 sm:p-10" aria-label="Przejdź do 55tools">
-                <span class="tools-ghost" aria-hidden="true">/55tools</span>
-                <div class="relative max-w-2xl space-y-3">
-                    <span class="inline-block px-2 py-0.5 bg-crimson text-white font-mono text-[11px] font-bold">Najczęściej wybierane</span>
-                    <h2 class="card-title font-serif text-3xl sm:text-4xl font-extrabold text-crimson-bright leading-tight">55tools: wszystkie narzędzia w jednym miejscu</h2>
-                    <p class="text-sm sm:text-base text-muted leading-relaxed">Najważniejsza część my55.pl. Narzędzia są rozwijane na bieżąco, a wszystko, co nowe, pojawia się najpierw tutaj.</p>
-                    <span class="tools-go inline-flex items-center gap-2 pt-2 font-mono text-sm font-bold text-crimson">my55.pl/55tools <span aria-hidden="true">→</span></span>
-                </div>
-            </a>
+  <div class="sec">Pozostałe działy</div>
+  <div class="tiles">
+    <a class="tile" href="/km"><span class="ar" aria-hidden="true">→</span><h3>Archiwum KM-55</h3><p>Ogłoszenia, encyklopedia i dokumenty Kolektywu Miłośników 55.</p><code>my55.pl/km</code></a>
+    <a class="tile" href="/55bot"><span class="ar" aria-hidden="true">→</span><h3>55bot</h3><p>Informacje o bocie i jak z niego korzystać.</p><code>my55.pl/55bot</code></a>
+    <a class="tile" href="/55nowy"><span class="ar" aria-hidden="true">→</span><h3>55nowy</h3><p>Biolink: wszystkie moje strony i profile w jednym miejscu.</p><code>my55.pl/55nowy</code></a>
+  </div>
+</main>
 
-            <!-- Pozostałe działy -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <a href="/km" class="home-tile">
-                    <span class="tile-arrow" aria-hidden="true">→</span>
-                    <span class="card-title font-serif text-xl font-bold text-crimson-bright">Archiwum KM-55</span>
-                    <span class="text-xs text-muted">Ogłoszenia, encyklopedia i dokumenty Kolektywu Miłośników 55.</span>
-                    <span class="font-mono text-[11px] text-crimson mt-2">my55.pl/km</span>
-                </a>
-                <a href="/55bot" class="home-tile">
-                    <span class="tile-arrow" aria-hidden="true">→</span>
-                    <span class="card-title font-serif text-xl font-bold text-crimson-bright">55bot</span>
-                    <span class="text-xs text-muted">Informacje o bocie i jak z niego korzystać.</span>
-                    <span class="font-mono text-[11px] text-crimson mt-2">my55.pl/55bot</span>
-                </a>
-                <a href="/55nowy" class="home-tile">
-                    <span class="tile-arrow" aria-hidden="true">→</span>
-                    <span class="card-title font-serif text-xl font-bold text-crimson-bright">55nowy</span>
-                    <span class="text-xs text-muted">Biolink: wszystkie moje strony i profile w jednym miejscu.</span>
-                    <span class="font-mono text-[11px] text-crimson mt-2">my55.pl/55nowy</span>
-                </a>
-            </div>
-        </div>
-    </main>
+<footer><div class="wrap">
+  <span>my55.pl — prowadzone przez 55nowy</span>
+  <nav><a href="/55info">/55info</a><a href="/55tools">/55tools</a><a href="/km">/km</a><a href="/55bot">/55bot</a><a href="/55nowy">/55nowy</a><a href="55info/feed.xml">RSS</a></nav>
+</div></footer>
 
-    <footer class="border-t border-crimson-border bg-obsidian py-4 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-muted">
-            <div>my55.pl — prowadzone przez 55nowy</div>
-            <div class="flex items-center gap-4">
-                <a href="/55tools" class="hover:text-crimson transition-colors">/55tools</a>
-                <a href="/km" class="hover:text-crimson transition-colors">/km</a>
-                <a href="/55bot" class="hover:text-crimson transition-colors">/55bot</a>
-                <a href="/55nowy" class="hover:text-crimson transition-colors">/55nowy</a>
-            </div>
-        </div>
-    </footer>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const fmt=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(d||"");return m?new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString("pl",{day:"numeric",month:"long",year:"numeric"}):(d||"")};
+const CATS={good:"Wiarygodne",mid:"Manipulacja / clickbait",bad:"Dezinformacja"};
+const catOf=p=>p>=75?"good":p>=40?"mid":"bad";
 
-    <script>
-        // Te same ustawienia czytelności co na podstronach (wspólny klucz w localStorage)
-        const PREFS_KEY = 'my55_pl_prefs_v1';
-        let prefs = { theme: 'crimson-55', scale: 1, looseSpacing: false };
+/* czytelność (wspólny klucz my55_pl_prefs_v1 jak na podstronach) */
+const PK="my55_pl_prefs_v1",pg=()=>{try{return JSON.parse(localStorage.getItem(PK)||"{}")}catch(_){return{}}},ps=o=>{try{localStorage.setItem(PK,JSON.stringify({...pg(),...o}))}catch(_){}};
+function aApply(){const p=pg(),th=["crimson-55","high-contrast-dark","light-readable"].includes(p.theme)?p.theme:"crimson-55",sc=typeof p.scale==="number"&&p.scale>=.8&&p.scale<=1.4?p.scale:1,lo=!!p.looseSpacing,r=document.documentElement;
+  r.setAttribute("data-theme",th);r.style.setProperty("--ts",sc);r.style.setProperty("--pl",lo?2:1.75);r.style.setProperty("--ls",lo?".02em":"0em");
+  document.querySelectorAll("#thm button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.th===th)));
+  $("#scr").value=Math.round(sc*100);$("#scv").textContent=Math.round(sc*100)+"%";$("#lo").setAttribute("aria-pressed",String(lo))}
+document.querySelectorAll("#thm button").forEach(b=>b.onclick=()=>{ps({theme:b.dataset.th});aApply()});
+$("#scr").oninput=e=>{ps({scale:e.target.value/100});aApply()};
+$("#lo").onclick=()=>{ps({looseSpacing:!pg().looseSpacing});aApply()};
+$("#scrst").onclick=()=>{ps({theme:"crimson-55",scale:1,looseSpacing:false});aApply()};
+$("#a11y").onclick=e=>{e.stopPropagation();const o=$("#a11yp");o.hidden=!o.hidden;$("#a11y").setAttribute("aria-expanded",String(!o.hidden))};
+document.addEventListener("click",e=>{if(!$("#a11yp").hidden&&!e.target.closest("#a11yp")){$("#a11yp").hidden=true;$("#a11y").setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#a11yp").hidden){$("#a11yp").hidden=true;$("#a11y").setAttribute("aria-expanded","false");$("#a11y").focus()}});
+aApply();
 
-        function loadPrefs() {
-            try {
-                const raw = localStorage.getItem(PREFS_KEY);
-                if (raw) prefs = { ...prefs, ...JSON.parse(raw) };
-            } catch (_) {}
-        }
-        function savePrefs() {
-            try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (_) {}
-        }
-        function applyPrefs() {
-            const root = document.documentElement;
-            root.setAttribute('data-theme', prefs.theme);
-            root.style.setProperty('--text-scale', prefs.scale);
-            root.style.setProperty('--prose-line-height', prefs.looseSpacing ? '2' : '1.75');
-            root.style.setProperty('--prose-letter-spacing', prefs.looseSpacing ? '0.02em' : '0em');
+/* najnowsze analizy 55info */
+function norm(a,i){
+  const raw=a.percent!=null&&a.percent!==""&&Number.isFinite(+a.percent)?+a.percent:(+a.score||0)*10,p=clamp(Math.round(raw),0,100),sc=a.scores&&typeof a.scores==="object"?a.scores:null;
+  return {id:String(a.id==null?"x"+i:a.id),i,p,cat:catOf(p),date:a.date||"",d:String(a.analyzed_at||a.date||""),title:String(a.title||"Bez tytułu"),summary:String(a.summary||""),src:String(a.source_name||""),
+    sc:sc?[["Fakty",sc.facts],["Nagłówek",sc.headline],["Źródła",sc.sources]].filter(x=>Number.isFinite(+x[1])).map(x=>[x[0],clamp(Math.round(+x[1]),1,10)]):[]}}
+const link=a=>"/55info/#a-"+encodeURIComponent(a.id);
 
-            document.querySelectorAll('.theme-opt-btn').forEach(b => {
-                const on = b.dataset.themeOption === prefs.theme;
-                b.classList.toggle('border-crimson', on);
-                b.classList.toggle('bg-crimson-dark', on);
-                b.classList.toggle('font-bold', on);
-                b.classList.toggle('border-crimson-border', !on);
-            });
-            document.querySelectorAll('.scale-opt-btn').forEach(b => {
-                const on = parseFloat(b.dataset.scaleOption) === Number(prefs.scale);
-                b.classList.toggle('border-crimson', on);
-                b.classList.toggle('bg-crimson-dark', on);
-                b.classList.toggle('font-bold', on);
-                b.classList.toggle('border-crimson-border', !on);
-            });
-            document.getElementById('current-scale-label').textContent = Math.round(prefs.scale * 100) + '%';
-            document.getElementById('btn-loose-spacing').textContent = prefs.looseSpacing ? 'Wł.' : 'Wył.';
-        }
-        function setThemeMode(t) { prefs.theme = t; savePrefs(); applyPrefs(); }
-        function setTextScale(s) { prefs.scale = s; savePrefs(); applyPrefs(); }
-        function toggleLooseSpacing() { prefs.looseSpacing = !prefs.looseSpacing; savePrefs(); applyPrefs(); }
-        function resetPrefs() { prefs = { theme: 'crimson-55', scale: 1, looseSpacing: false }; savePrefs(); applyPrefs(); }
+function liveCard(a){
+  return '<a class="live '+a.cat+'" href="'+esc(link(a))+'"><div class="kick"><span class="dot"></span><span>Najnowsza analiza 55info</span><span class="vb">'+CATS[a.cat]+'</span></div>'+
+  '<h2>'+esc(a.title)+'</h2><p>'+esc(a.summary)+'</p>'+
+  '<div class="lrow"><div class="ring" style="--p:'+a.p+'" role="img" aria-label="Wiarygodność '+a.p+' procent"><span>'+a.p+'%<small>wiarygodność</small></span></div>'+
+  (a.sc.length?'<div class="subs">'+a.sc.map(([l,v])=>'<div class="sb"><div class="lab"><span>'+l+'</span><b>'+v+'/10</b></div><div class="pbar"><i style="--p:'+v*10+'%"></i></div></div>').join("")+'</div>':'')+'</div>'+
+  '<div class="lfoot"><span>'+esc(a.src)+(a.date?' · '+esc(fmt(a.date)):'')+'</span><b>Czytaj analizę →</b></div></a>'}
 
-        function toggleAccessibilityPopover(e) {
-            e.stopPropagation();
-            const pop = document.getElementById('accessibility-popover');
-            const btn = document.getElementById('accessibility-toggle-btn');
-            const open = pop.classList.toggle('hidden') === false;
-            btn.setAttribute('aria-expanded', String(open));
-        }
-        document.addEventListener('click', (e) => {
-            const pop = document.getElementById('accessibility-popover');
-            if (!pop.classList.contains('hidden') && !pop.contains(e.target)) {
-                pop.classList.add('hidden');
-                document.getElementById('accessibility-toggle-btn').setAttribute('aria-expanded', 'false');
-            }
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                document.getElementById('accessibility-popover').classList.add('hidden');
-                document.getElementById('accessibility-toggle-btn').setAttribute('aria-expanded', 'false');
-            }
-        });
+function emptyCard(){
+  return '<div class="live empty"><div class="kick"><span class="dot"></span><span>55info</span></div><h2>Sprawdzamy, co piszą w sieci</h2><p>Analizy viralowych newsów i wypowiedzi polityków z oceną wiarygodności w procentach.</p><div class="ctas"><a class="btn pri" href="/55info">Przejdź do 55info →</a></div></div>'}
 
-        loadPrefs();
-        applyPrefs();
-    </script>
+function countUp(el,to,suf){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=to+suf;return}
+  const t0=performance.now(),D=900;
+  (function f(t){const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+
+function build(D){
+  D.sort((x,y)=>y.d.localeCompare(x.d)||x.i-y.i);
+  const a=D[0];
+  $("#live").innerHTML=a?liveCard(a):emptyCard();
+  if(!a)return;
+  $("#tk").innerHTML=[0,1].map(()=>D.slice(0,8).map(x=>'<a class="ti '+x.cat+'" href="'+esc(link(x))+'"><b>'+x.p+'%</b>'+esc(x.title)+'</a>').join("")).join("");
+  $("#ticker").hidden=false;
+  const avg=Math.round(D.reduce((s,x)=>s+x.p,0)/D.length),good=D.filter(x=>x.cat==="good").length,srcs=new Set(D.map(x=>x.src)).size;
+  $("#stats").innerHTML='<div class="st"><small>Przeanalizowanych artykułów</small><b data-n="'+D.length+'">0</b></div><div class="st"><small>Średnia wiarygodność</small><b data-n="'+avg+'" data-s="%">0</b></div><div class="st"><small>Wiarygodnych</small><b data-n="'+Math.round(good/D.length*100)+'" data-s="%">0</b></div><div class="st"><small>Źródeł</small><b data-n="'+srcs+'">0</b></div>';
+  document.querySelectorAll("#stats b").forEach(b=>countUp(b,+b.dataset.n,b.dataset.s||""));
+  const rest=D.slice(1,4);
+  if(rest.length){$("#recent").innerHTML=rest.map(x=>'<a class="rc '+x.cat+'" href="'+esc(link(x))+'"><small>'+esc(x.src)+(x.date?' · '+esc(fmt(x.date)):'')+'</small><h3>'+esc(x.title)+'</h3><div class="pc"><div class="pbar"><i style="--p:'+x.p+'%"></i></div><b>'+x.p+'%</b></div></a>').join("");$("#recentSec").hidden=false}}
+
+(async()=>{
+  try{
+    const r=await fetch("55info/articles.json",{cache:"no-cache"});
+    if(!r.ok)throw new Error(r.status);
+    const j=await r.json();if(!Array.isArray(j))throw new Error("format");
+    build(j.filter(a=>a&&typeof a==="object").map(norm))
+  }catch(_){$("#live").innerHTML=emptyCard()}
+})();
+</script>
 </body>
 </html>
