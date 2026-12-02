@@ -1,0 +1,18 @@
+[
+  {
+    "id": "start-55info-01",
+    "date": "2026-12-02",
+    "score": 4,
+    "source_name": "Przykładowy Portal Newsowy",
+    "source_url": "https://my55.pl",
+    "original_title": "SZOK! Od jutra wszyscy kierowcy zapłacą gigantyczny podatek? Sprawdź!",
+    "title": "Clickbait o nowym podatku dla kierowców — co faktycznie się zmienia?",
+    "summary": "Nagłówek sugeruje natychmiastową opłatę dla każdego kierowcy w Polsce. W rzeczywistości chodzi o projekt unijnej dyrektywy planowanej najwcześniej za kilka lat.",
+    "claims": "Artykuł twierdzi, że od najbliższego dnia każdy posiadacz samochodu osobowego w Polsce zostanie objęty nową, wysoką opłatą ekologiczną.",
+    "analysis": "Analiza treści wykazała klasyczny mechanizm clickbaitu. W pierwszym akapicie autor buduje panikę, jednak dopiero na samym dole tekstu drobnym drukiem wyjaśnia, że przepisy są dopiero na etapie wstępnych konsultacji w Parlamencie Europejskim.\n\nCo więcej, projekt dotyczy wyłącznie nowych pojazdów rejestrowanych po 2030 roku i nie obejmuje obecnych właścicieli aut spalinowych.",
+    "verdict": "Tytuł wprowadza w błąd i celowo wywołuje strach dla kliknięć. Treść artykułu przeczy jego własnemu nagłówkowi.",
+    "references": [
+      "https://www.gov.pl/web/infrastruktura"
+    ]
+  }
+]
