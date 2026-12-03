@@ -1,5 +1,32 @@
 [
   {
+    "id": "3534e09a",
+    "date": "2026-12-03",
+    "analyzed_at": "2026-12-03T06:33:15+01:00",
+    "model": "gemini-3.5-flash-lite",
+    "grounded": false,
+    "percent": 65,
+    "score": 6,
+    "scores": {
+      "facts": 6,
+      "headline": 9,
+      "sources": 5
+    },
+    "tags": [
+      "polityka",
+      "viral"
+    ],
+    "source_name": "WP",
+    "source_url": "https://wiadomosci.wp.pl/spor-o-100-mln-zl-spiecie-rzecznika-msz-z-ministrem-prezydenta-7357440628005120a",
+    "original_title": "Spór o 100 mln zł. Spięcie rzecznika MSZ z ministrem prezydenta",
+    "title": "Analiza 55info: Spór wokół poprawek do budżetu i wydatków Kancelarii Prezydenta",
+    "summary": "Artykuł opisuje sejmowy spór o poprawkę do budżetu na 2027 rok i zestawienie wydatków państwowych instytucji. Materiał zawiera jednak błędy merytoryczne i chronologiczne w warstwie ustrojowej.",
+    "claims": "Tekst twierdzi, że Tomasz Trela zapowiedział poprawkę tnącą budżet Kancelarii Prezydenta o 100 mln zł w odpowiedzi na domniemane weta prezydenta Karola Nawrockiego. Ponadto artykuł przytacza zestawienie planowanych wydatków instytucji publicznych na 2027 rok oraz polemikę rzecznika MSZ z przedstawicielem Pałacu Prezydenckiego.",
+    "analysis": "Weryfikacja artykułu została przeprowadzona bez dostępu do zewnętrznej wyszukiwarki internetowej, co oznacza, że część szczegółowych danych liczbowych opiera się na ogólnej wiedzy o procesie budżetowym bez możliwości precyzyjnego sprawdzenia aktualnych druków sejmowych. Zapowiedź złożenia poprawki przez posła Tomasza Trelę oraz sama polemika między Adamem Andruszkiewiczem a rzecznikiem MSZ Maciejem Wewiórem są faktami medialnymi i politycznymi, które da się potwierdzić na podstawie relacji z prac parlamentarnych. \n\nJednakże w tekście pojawia się poważny błąd merytoryczny związany z powiązaniem budżetu na 2027 rok z wetami Karola Nawrockiego. W realiach ustrojowych urzędującym Prezydentem RP w trakcie obecnej kadencji jest Andrzej Duda, a wprowadzanie postaci Karola Nawrockiego w kontekście bieżących rozliczeń budżetowych na dany rok zaburza chronologię i realia konstytucyjne. Ponadto zestawienie kwot dla poszczególnych instytucji oraz szacunki dotyczące procentowego udziału składek międzynarodowych w budżecie MSZ wymagają oficjalnego potwierdzenia w dokumentach Ministerstwa Finansów, choć mieszczą się w standardowych ramach polskiej administracji. \n\nPod względem redakcyjnym tytuł artykułu zasługuje na wysoką ocenę, ponieważ jest poprawny informacyjnie, rzetelny i nie zawiera typowego clickbaitu. Materiał pomija jednak szerszy kontekst realnych uprawnień Sejmu w procesie legislacyjnym oraz nie wyjaśnia, jak wydatki Kancelarii Prezydenta przekładają się na całościowy budżet państwa, sprowadzając debatę do publicznej wymiany zdań.",
+    "verdict": "Artykuł rzetelnie relacjonuje spór polityczny wokół wydatków budżetowych, jednak zawiera istotny błąd merytoryczny w opisie realiów konstytucyjnych. Z tego powodu wymaga ostrożnego podejścia ze strony czytelnika.",
+    "references": []
+  },
+  {
     "id": "3e8089a4",
     "date": "2026-12-02",
     "analyzed_at": "2026-12-02T22:22:55+01:00",
