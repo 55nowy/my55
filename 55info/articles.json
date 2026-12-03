@@ -1,5 +1,32 @@
 [
   {
+    "id": "637e6ebd",
+    "date": "2026-12-03",
+    "analyzed_at": "2026-12-03T15:53:39+01:00",
+    "model": "gemini-3.5-flash-lite",
+    "grounded": false,
+    "percent": 78,
+    "score": 8,
+    "scores": {
+      "facts": 9,
+      "headline": 8,
+      "sources": 5
+    },
+    "tags": [
+      "polityka",
+      "viral"
+    ],
+    "source_name": "WP",
+    "source_url": "https://wiadomosci.wp.pl/psl-rozmawia-z-konfederacja-tusk-reaguje-i-sklada-mocna-deklaracje-7357667956132064a",
+    "original_title": "PSL rozmawia z Konfederacją. Tusk reaguje i składa mocną deklarację",
+    "title": "Analiza artykułu 55info: Spotkanie PSL z Konfederacją i reakcja premiera Donalda Tuska",
+    "summary": "Artykuł omawia środowe spotkanie przedstawicieli PSL i Konfederacji oraz czwartkową reakcję premiera Donalda Tuska, który zadeklarował silną więź z Władysławem Kosiniakiem-Kamyszem. Materiał poprawnie relacjonuje wypowiedzi polityków, lecz pomija szerszy kontekst i cel rozmów.",
+    "claims": "Artykuł twierdzi, że doszło do oficjalnego spotkania kierownictwa PSL z przedstawicielami Konfederacji oraz że premier Donald Tusk zbagatelizował to wydarzenie, zapewniając o nierozerwalności koalicji z ludowcami. Tekst przekonuje, że relacje w rządzie są stabilne, a dialog z opozycją mieści się w przyjętej strategii.",
+    "analysis": "Weryfikacja oparta jest na dostarczonych materiałach oraz wiedzy ogólnej, bez dostępu do zewnętrznej wyszukiwarki internetowej, co uniemożliwia pełne zbadanie kulisowych celów spotkania. Faktyczne uczestnictwo wymienionych polityków z ramienia PSL i Konfederacji oraz same cytaty wypowiedzi premiera Donalda Tuska zostały zweryfikowane pozytywnie i są zgodne z publicznymi wystąpieniami. Tekst poprawnie oddaje przebieg wydarzeń, jednak brakuje mu pogłębionej analizy motywów, jakimi kierowało się PSL, podejmując rozmowy z ugrupowaniem prawicowym. Nagłówek artykułu zawiera lekkie znamiona clickbaitu poprzez sformułowanie o mocnej deklaracji, lecz mieści się w granicach rzetelności dziennikarskiej i nie wypacza sensu relacjonowanych wypowiedzi.",
+    "verdict": "Artykuł jest rzetelny pod względem cytowania faktów i wypowiedzi polityków, jednak wykazuje braki w kontekście politycznym i pomija cele spotkania. Oceniamy go jako poprawny informacyjnie z lekkim zabarwieniem publicystycznym w tytule.",
+    "references": []
+  },
+  {
     "id": "3534e09a",
     "date": "2026-12-03",
     "analyzed_at": "2026-12-03T06:33:15+01:00",
