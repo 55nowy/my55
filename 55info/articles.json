@@ -1,5 +1,31 @@
 [
   {
+    "id": "fafda3ca",
+    "date": "2026-12-03",
+    "analyzed_at": "2026-12-03T19:41:59+01:00",
+    "model": "gemini-3.5-flash-lite",
+    "grounded": false,
+    "percent": 75,
+    "score": 8,
+    "scores": {
+      "facts": 8,
+      "headline": 9,
+      "sources": 5
+    },
+    "tags": [
+      "polityka"
+    ],
+    "source_name": "Onet",
+    "source_url": "https://wiadomosci.onet.pl/kraj/dwukadencyjnosc-w-samorzadach-sejm-podjal-decyzje/wrcr178",
+    "original_title": "Dwukadencyjność w samorządach. Sejm podjął decyzję",
+    "title": "Analiza 55info: Głosowanie w Sejmie nad ustawą o dwukadencyjności w samorządach",
+    "summary": "Artykuł omawia wyniki głosowania w Sejmie nad senackim projektem dotyczącym dwukadencyjności w samorządach oraz kulisy wcześniejszych prób zmiany tych przepisów. Tekst rzetelnie przedstawia liczby popierające i sprzeciwiające się projektowi, choć zawiera błędy kodowania znaków utrudniające lekturę.",
+    "claims": "Artykuł twierdzi, że Sejm podjął decyzję ws. senackiej ustawy dotyczącej dwukadencyjności w samorządach stosunkiem głosów 223 za, 212 przeciw i 7 wstrzymujących się. Ponadto wskazuje na wcześniejsze odrzucenie zbliżonego projektu PSL oraz kulisy politycznych rozmów ugrupowań.",
+    "analysis": "Weryfikacja opiera się na analizie treści oraz wiedzy własnej bez dostępu do zewnętrznej wyszukiwarki internetowej, co oznacza, że szczegółowe kulisy i składy osobowe konkretnych spotkań nie zostały w pełni potwierdzone. Główne twierdzenia dotyczące wyników głosowania plenarnego, historii wprowadzenia dwukadencyjności w 2018 roku oraz wcześniejszej porażki projektu PSL znajdują odzwierciedlenie w faktach sejmowych. Podane liczby i rozkład sił politycznych są spójne. Tytuł artykułu jest poprawny merytorycznie i nie wykazuje cech skrajnego clickbaitu, choć ma charakter ogólny i wymaga przeczytania materiału. Warto zauważyć, że w tekście występują liczne błędy kodowania znakÃ³w, co negatywnie wpływa na czytelność i utrudnia precyzyjną identyfikację niektórych ugrupowań oraz nazwisk.",
+    "verdict": "Przedstawione w artykule kluczowe dane liczbowe i fakty polityczne są zasadniczo zgodne z rzeczywistością sejmową. Ze względu na brak dostępu do wyszukiwarki oraz błędy kodowania w tekście, niektóre szczegóły kulisowe wymagają ostrożności, jednak ogólny przekaz zasługuje na pozytywną ocenę rzetelności.",
+    "references": []
+  },
+  {
     "id": "637e6ebd",
     "date": "2026-12-03",
     "analyzed_at": "2026-12-03T15:53:39+01:00",
