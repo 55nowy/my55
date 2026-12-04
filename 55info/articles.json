@@ -1,5 +1,32 @@
 [
   {
+    "id": "ec429a7c",
+    "date": "2026-12-04",
+    "analyzed_at": "2026-12-04T01:13:59+01:00",
+    "model": "gemini-3.5-flash-lite",
+    "grounded": false,
+    "percent": 70,
+    "score": 7,
+    "scores": {
+      "facts": 8,
+      "headline": 7,
+      "sources": 5
+    },
+    "tags": [
+      "polityka",
+      "viral"
+    ],
+    "source_name": "Interia",
+    "source_url": "https://wydarzenia.interia.pl/kraj/news-watek-fundacji-marty-nawrockiej-w-glosnej-aferze-jest-oswiad,nId,23583078",
+    "original_title": "Wątek fundacji Marty Nawrockiej w głośnej aferze? Jest oświadczenie",
+    "title": "Wątek fundacji Marty Nawrockiej w śledztwie ws. Zondacrypto. Analiza informacji",
+    "summary": "Artykuł opisuje działania prokuratury, która w ramach śledztwa ws. afery Zondacrypto zażądała dokumentacji finansowej Fundacji Pierwszej Damy, na co NBP złożył zażalenie. W tekście przedstawiono również oficjalne oświadczenie fundacji, która stanowczo odrzuca wszelkie powiązania z nielegalnymi praktykami.",
+    "claims": "Artykuł twierdzi, że prokuratura bada przepływy finansowe w Fundacji Pierwszej Damy w związku z podejrzeniami o powoływanie się na wpływy w instytucjach państwowych. Ponadto publikacja wskazuje na odmowę wydania dokumentów przez NBP oraz zawiera odpór ze strony samej fundacji.",
+    "analysis": "Weryfikacja opisywanych faktów opiera się na oficjalnych wypowiedzach przedstawicieli Prokuratury Krajowej oraz oświadczeniu samej fundacji. Informacje dotyczące żądania dokumentacji oraz odmowy ze strony NBP wraz z zażaleniem są w pełni potwierdzone przez rzecznika prokuratury. Z kolei kwestie dotyczące domniemanych obietnic ułaskawienia i powoływania się na wpływy w otoczeniu prezydenckim opierają się na doniesieniach medialnych oraz źródłach anonimowych, co wymaga dystansu ze względu na brak prawomocnych wyroków czy oficjalnych aktów oskarżenia. Należy zaznaczyć, że niniejsza weryfikacja odbywa się bez użycia zewnętrznej wyszukiwarki internetowej, w oparciu o dostarczony materiał źródłowy. Sam tytuł artykułu ma charakter nieco sensacyjny ze względu na znak zapytania, jednak zasadniczo odnosi się do rzeczywistego sporu prawnego i opublikowanego oświadczenia, nie wykraczając drastycznie poza ramy rzetelności.",
+    "verdict": "Artykuł w sposób w miarę rzetelny relacjonuje bieżące doniesienia śledcze oraz stanowisko zaangażowanych stron, choć opiera się częściowo na doniesieniach anonimowych informatorów. Informacje o działaniach prokuratury i reakcji NBP są weryfikowalne i prawdziwe.",
+    "references": []
+  },
+  {
     "id": "fafda3ca",
     "date": "2026-12-03",
     "analyzed_at": "2026-12-03T19:41:59+01:00",
