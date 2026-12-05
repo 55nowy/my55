@@ -1,5 +1,32 @@
 [
   {
+    "id": "42987fdf",
+    "date": "2026-12-05",
+    "analyzed_at": "2026-12-05T16:20:12+01:00",
+    "model": "gemini-3.5-flash-lite",
+    "grounded": false,
+    "percent": 72,
+    "score": 7,
+    "scores": {
+      "facts": 8,
+      "headline": 8,
+      "sources": 5
+    },
+    "tags": [
+      "polityka",
+      "viral"
+    ],
+    "source_name": "Onet",
+    "source_url": "https://wiadomosci.onet.pl/trojmiasto/zmarl-pan-jerzy-z-gdanska-prezydent-nawrocki-zorganizuje-jego-pogrzeb/qmk1nfn",
+    "original_title": "Zmarł pan Jerzy z Gdańska. Prezydent Nawrocki zorganizuje jego pogrzeb",
+    "title": "Analiza 55info: Śmierć pana Jerzego z Gdańska i organizacja pogrzebu przez Karola Nawrockiego",
+    "summary": "Analiza artykułu dotyczącego śmierci pana Jerzego z Gdańska oraz decyzji prezydenta Karola Nawrockiego o organizacji jego pogrzebu w kontekście trwającego śledztwa prokuratorskiego.",
+    "claims": "Artykuł twierdzi, że zmarł pan Jerzy z Gdańska, a prezydent Karol Nawrocki organizuje jego pogrzeb. Ponadto wskazuje na trwające od ponad roku postępowanie prokuratorskie w sprawie umowy przedwstępnej na sprzedaż kawalerki z 2012 roku.",
+    "analysis": "Weryfikacja opiera się na informacjach przekazanych przez rzecznika prezydenta oraz ustaleniach medialnych. Z uwagi na brak dostępu do wyszukiwarki Google oraz pełnych akt sądowych, weryfikację przeprowadzono wyłącznie na podstawie udostępnionych materiałów źródłowych, co wymaga zachowania ostrożności przy ocenie szczegółów prawnych.\n\nFakt śmierci pana Jerzego oraz przejęcia organizacji pogrzebu przez Karola Nawrockiego został oficjalnie potwierdzony przez rzecznika prezydenta, Rafała Leśkiewicza. Informacje dotyczące prowadzonego przez Prokuraturę Rejonową Gdańsk-Śródmieście śledztwa z art. 286 Kodeksu karnego oraz przesłuchań świadków są spójne z wcześniejszymi doniesieniami prasowymi.\n\nTytuł artykułu ma charakter lekko sensacyjny, jednak pozostaje w zgodzie z głównymi faktami przedstawionymi w tekście, nie zawierając fałszywych informacji. Artykuł pomija jednak szczegółowe stanowisko obrony lub pełne wyjaśnienia Karola Nawrockiego dotyczące okoliczności zawarcia umowy w 2012 roku, co wpływa na stopień kompletności kontekstu polityczno-prawnego.",
+    "verdict": "Informacje o śmierci pana Jerzego i organizacji pogrzebu przez Karola Nawrockiego są prawdziwe i potwierdzone przez oficjalne źródła. Kwestie prawne dotyczące mieszkania pozostają przedmiotem toczącego się śledztwa prokuratorskiego.",
+    "references": []
+  },
+  {
     "id": "34fe152d",
     "date": "2026-12-05",
     "analyzed_at": "2026-12-05T01:44:09+01:00",
