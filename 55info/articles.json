@@ -1,5 +1,31 @@
 [
   {
+    "id": "34fe152d",
+    "date": "2026-12-05",
+    "analyzed_at": "2026-12-05T01:44:09+01:00",
+    "model": "gemini-3.5-flash-lite",
+    "grounded": false,
+    "percent": 82,
+    "score": 8,
+    "scores": {
+      "facts": 9,
+      "headline": 10,
+      "sources": 5
+    },
+    "tags": [
+      "polityka"
+    ],
+    "source_name": "Interia",
+    "source_url": "https://wydarzenia.interia.pl/kraj/news-bosak-reaguje-na-spotkanie-psl-i-nowej-nadziei-dla-wiernosci,nId,23583618",
+    "original_title": "Bosak reaguje na spotkanie PSL i Nowej Nadziei. \"Dla wierności prawdzie\"",
+    "title": "Analiza serwisu 55info: Reakcja Krzysztofa Bosaka na spotkanie PSL i Nowej Nadziei",
+    "summary": "Artykuł relacjonuje komentarz Krzysztofa Bosaka do spotkania polityków PSL i Nowej Nadziei oraz odnosi się do publicznych wypowiedzi uczestników i premiera. Materiał opiera się na sprawdzonych wpisach w mediach społecznościowych, lecz z uwagi na brak zewnętrznej wyszukiwarki nie weryfikuje nieoficjalnych kulisów rozmów.",
+    "claims": "Artykuł twierdzi, że doszło do roboczego spotkania przedstawicieli PSL i Nowej Nadziei, co wywołało wewnętrzne sprostowanie Krzysztofa Bosaka dotyczące reprezentacji Konfederacji. Ponadto materiał przytacza publiczne komentarze premiera Donalda Tuska oraz odpowiedź Sławomira Mentzena w mediach społecznościowych.",
+    "analysis": "Weryfikacja oparta na udostępnionych notatkach z researchu potwierdza, że cytaty Krzysztofa Bosaka, składy obu delegacji oraz wypowiedzi Donalda Tuska i Sławomira Mentzena zostały zacytowane poprawnie i są zgodne z realnymi wpisami polityków. Warto jednak zaznaczyć, że niniejsza analiza została przeprowadzona bez dostępu do wyszukiwarki Google, w oparciu wyłącznie o dostarczone materiały źródłowe i wiedzę ogólną.\n\nTekst poprawnie rozróżnia spotkanie jednego ze skrzydeł Konfederacji (Nowej Nadziei) od oficjalnego stanowiska całego klubu, co było głównym wątkiem korekty wicemarszałka Sejmu Bosaka. Brakuje tu jednak szerszego kontekstu relacji wewnątrzkoalicyjnych oraz celu spotkania, który pozostaje w sferze spekulacji politycznych.\n\nTytuł artykułu jest rzetelny, wolny od sensacyjnych dopowiedzeń i dokładnie oddaje treść materiału, co oznacza brak cech typowego clickbaitu. Jakość źródeł opiera się na oficjalnych profilach polityków w mediach społecznościowych, co w tym przypadku stanowi wiarygodny materiał dowodowy dla bieżących wydarzeń.",
+    "verdict": "Informacje przedstawione w artykule są w pełni zgodne z faktami dotyczącymi wypowiedzi publicznych. Należy jednak pamiętać, że rzeczywisty cel i kulisy spotkania PSL z Nową Nadzieją nie zostały w pełni wyjaśnione i pozostają w sferze domysłów.",
+    "references": []
+  },
+  {
     "id": "ec429a7c",
     "date": "2026-12-04",
     "analyzed_at": "2026-12-04T01:13:59+01:00",
