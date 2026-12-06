@@ -1,5 +1,32 @@
 [
   {
+    "id": "d29e9c2c",
+    "date": "2026-12-06",
+    "analyzed_at": "2026-12-06T17:30:16+01:00",
+    "model": "gemini-3.5-flash-lite",
+    "grounded": false,
+    "percent": 60,
+    "score": 6,
+    "scores": {
+      "facts": 7,
+      "headline": 5,
+      "sources": 5
+    },
+    "tags": [
+      "polityka",
+      "wypowiedź"
+    ],
+    "source_name": "Polsat News",
+    "source_url": "https://www.polsatnews.pl/wiadomosc/2026-12-05/morawiecki-o-pozycji-polski-w-ue-pod-rzadami-tuska-wspomnial-o-wiedniu/",
+    "original_title": "\"Wiedeń ma więcej do powiedzenia od Warszawy\". Mateusz Morawiecki grzmi",
+    "title": "Analiza 55info: Wypowiedź Mateusza Morawieckiego o pozycji Polski w Unii Europejskiej",
+    "summary": "Artykuł omawia wywiad z byłym premierem Mateuszem Morawieckim, który skrytykował politykę unijną rządu Donalda Tuska oraz odniósł się do przyszłych koalicji politycznych.",
+    "claims": "Artykuł twierdzi, że pozycja międzynarodowa Polski uległa osłabieniu, a Wiedeń ma obecnie większe przebicie w Unii Europejskiej niż Warszawa. Były premier zarzuca obecnemu szefowi rządu uległość w relacjach z Brukselą i nawiązuje do dawnych incydentów dyplomatycznych.",
+    "analysis": "Weryfikacja oparta jest na bieżących notatkach i wiadomościach bez dostępu do wyszukiwarki internetowej Google, co wymaga ostrożności w ocenie danych. Powołane w tekście fakty dotyczące wprowadzenia embarga na ukraińskie zboże przez rząd Mateusza Morawieckiego w 2023 roku oraz incydentu logistycznego z maja 2025 roku podczas podróży do Ukrainy są potwierdzone w powszechnie dostępnych doniesieniach medialnych. Deklaracje dotyczące warunków współpracy politycznej i braku akcesu dla wybranych polityków są wiernym cytatem opinii samego rozmówcy. Teza o tym, że Wiedeń ma większą siłę przebicia niż Warszawa, stanowi natomiast publicystyczną opinię i ocenę polityczną, której nie da się jednoznacznie zweryfikować obiektywnymi wskaźnikami, gdyż siła państw w UE zależy od wielu zmieniających się czynników.\n\nTytuł artykułu opiera się na wyrazistej wypowiedzi polityka i zawiera elementy publicystycznego uproszczenia charakterystyczne dla clickbaitu, choć poprawnie oddaje główny wątek wywiadu. Warto zauważyć, że materiał pomija szerszy kontekst instytucjonalny relacji unijnych oraz nie przedstawia kontrofert ani stanowiska strony rządowej wobec stawianych zarzutów, co nadaje mu jednostronny charakter.",
+    "verdict": "Artykuł poprawnie cytuje wypowiedzi polityka oraz odnosi się do prawdziwych wydarzeń z przeszłości, jednak prezentuje wybiórczą perspektywę bez kontrapunktu ze strony rządu. Główna teza o wyższości pozycji Austrii nad Polską pozostaje publicystyczną opinią.",
+    "references": []
+  },
+  {
     "id": "42987fdf",
     "date": "2026-12-05",
     "analyzed_at": "2026-12-05T16:20:12+01:00",
