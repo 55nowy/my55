@@ -1,5 +1,32 @@
 [
   {
+    "id": "593dad1c",
+    "date": "2026-12-06",
+    "analyzed_at": "2026-12-06T20:59:38+01:00",
+    "model": "gemini-3.5-flash-lite",
+    "grounded": false,
+    "percent": 68,
+    "score": 7,
+    "scores": {
+      "facts": 7,
+      "headline": 8,
+      "sources": 5
+    },
+    "tags": [
+      "polityka",
+      "wypowiedź"
+    ],
+    "source_name": "TVN24",
+    "source_url": "https://tvn24.pl/swiat/wojna-w-ukrainie-wolodymyr-zelenski-o-donaldzie-trumpie-i-wladimirze-putinie-st9375056?source=rss",
+    "original_title": "Wołodymyr Zełenski ma \"propozycję\" dla Donalda Trumpa. \"Powinien zdecydować\"",
+    "title": "Analiza wypowiedzi Wołodymyr Zełenskiego dla Newsmax i doniesień o polityce USA",
+    "summary": "Analiza materiału serwisu TVN24 dotyczącego wywiadu Wołodymyra Zełenskiego dla Newsmax, w którym ukraiński prezydent apeluje o zmianę taktyki USA wobec Rosji.",
+    "claims": "Artykuł twierdzi, że Wołodymyr Zełenski zaproponował Donaldowi Trumpowi zmianę taktyki wobec Władimira Putina i zmuszenie go do negocjacji. Tekst odnosi się także do kwestii szczytu G20 oraz wypowiedzi amerykańskich urzędników na temat roli USA jako mediatora.",
+    "analysis": "Materiał poprawnie oddaje sens wypowiedzi ukraińskiego prezydenta udzielonej stacji Newsmax oraz jego postulaty dotyczące zwiększenia presji sankcyjnej i dostaw obrony powietrznej. Jednocześnie w artykule pojawiają się nieścisłości kontekstowe i merytoryczne, takie jak przypisanie przyszłemu doradcy ds. bezpieczeństwa narodowego Mike'owi Waltzowi roli rzecznika prasowego Białego Domu, a także wzmianka o udziale prezydenta Polski w szczycie G20, co wymagałoby doprecyzowania oficjalnego statusu. Szacunki dotyczące ponad 60 tysięcy strat rosyjskich w listopadzie opierają się wyłącznie na danych strony ukraińskiej i nie zostały niezależnie zweryfikowane.\n\nTytuł artykułu jest poprawny i nie ma charakteru skrajnego clickbaitu, choć stanowi uproszczenie dyplomatycznych wypowiedzi przywódcy Ukrainy. Ze względu na brak dostępu do zewnętrznej wyszukiwarki w trakcie tej weryfikacji, ocena opiera się na analizie wewnętrznej spójności tekstu oraz ogólnej wiedzy o opisywanych wydarzeniach geopolitycznych.",
+    "verdict": "Artykuł w sposób rzetelny relacjonuje wywiad Wołodymyra Zełenskiego, jednak zawiera drobne błędy i nieścisłości w opisie funkcji amerykańskich urzędników oraz kontekstu dyplomatycznego.",
+    "references": []
+  },
+  {
     "id": "d29e9c2c",
     "date": "2026-12-06",
     "analyzed_at": "2026-12-06T17:30:16+01:00",
