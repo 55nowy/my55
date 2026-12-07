@@ -1,5 +1,33 @@
 [
   {
+    "id": "57b21cae",
+    "date": "2026-12-07",
+    "analyzed_at": "2026-12-07T07:50:55+01:00",
+    "model": "gemini-3.5-flash-lite",
+    "grounded": false,
+    "percent": 62,
+    "score": 6,
+    "scores": {
+      "facts": 7,
+      "headline": 6,
+      "sources": 5
+    },
+    "tags": [
+      "polityka",
+      "wypowiedź",
+      "viral"
+    ],
+    "source_name": "Polsat News",
+    "source_url": "https://www.polsatnews.pl/wiadomosc/2026-12-07/trzeba-doprowadzic-do-sukcesu-kaczynski-o-mozliwej-koalicji-z-braunem/",
+    "original_title": "Kaczyński o koalicji z Braunem. Padła jasna deklaracja",
+    "title": "Analiza wypowiedzi Jarosława Kaczyńskiego o potencjalnej koalicji z Grzegorzem Braunem",
+    "summary": "Artykuł omawia wywiad Jarosława Kaczyńskiego, w którym lider PiS nie wykluczył współpracy z Grzegorzem Braunem w celu zmiany władzy, podkreślając jednak pragmatyzm tej decyzji. W tekście poruszono również kwestię prezydenckich wet Karola Nawrockiego.",
+    "claims": "Artykuł twierdzi, że Jarosław Kaczyński dopuszcza koalicję z każdym, kto pomoże odsunąć obecną władzę od rządów, w tym ze stronnictwem Grzegorza Brauna. Ponadto tekst powołuje się na statystyki dotyczące wet prezydenckich oraz sondażowe perspektywy wzrostu poparcia dla Konfederacji Korony Polskiej.",
+    "analysis": "Weryfikacja opiera się wyłącznie na analizie treści artykułu oraz wiedzy redakcyjnej bez dostępu do bieżącej wyszukiwarki internetowej, co oznacza, że niektóre dane szczegółowe i statystyki nie mogły zostać w pełni niezależnie potwierdzone w czasie rzeczywistym. Główne twierdzenie o wypowiedzi Jarosława Kaczyńskiego zostało zacytowane poprawnie i oddaje sens jego słów o priorytecie zmiany władzy, choć sam nagłówek nosi znamiona lekkiego clickbaitu, sugerując jednoznaczną deklarację sojuszu politycznego zamiast pragmatycznego warunku. Warto zauważyć, że artykuł powołuje się na ogólne sondaże bez podania konkretnych instytutów badawczych czy dat, co obniża jego precyzję informacyjną. Ponadto kwestie liczby posłów koła czy dokładnych statystyk wet prezydenckich wymagają weryfikacji w oficjalnych rejestrach sejmowych, których aktualny stan nie został w tym trybie sprawdzony.",
+    "verdict": "Artykuł rzetelnie relacjonuje wypowiedzi polityczne lidera PiS, jednak zastosowany nagłówek upraszcza jego słowa do formy jednoznacznej deklaracji koalicyjnej. Z braku zewnętrznej wyszukiwarki szczegółowe statystyki oraz sondaże przytoczone w tekście pozostają bez niezależnego potwierdzenia.",
+    "references": []
+  },
+  {
     "id": "593dad1c",
     "date": "2026-12-06",
     "analyzed_at": "2026-12-06T20:59:38+01:00",
