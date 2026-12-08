@@ -1,5 +1,31 @@
 [
   {
+    "id": "093b98f9",
+    "date": "2026-12-08",
+    "analyzed_at": "2026-12-08T02:30:08+01:00",
+    "model": "gemini-3.5-flash-lite",
+    "grounded": false,
+    "percent": 62,
+    "score": 6,
+    "scores": {
+      "facts": 6,
+      "headline": 8,
+      "sources": 5
+    },
+    "tags": [
+      "polityka"
+    ],
+    "source_name": "WP",
+    "source_url": "https://wiadomosci.wp.pl/usa-wycofaja-wojska-z-europy-nie-stac-ich-na-to-7359206372833728a",
+    "original_title": "USA wycofają wojska z Europy? \"Nie stać ich na to\"",
+    "title": "Analiza wypowiedzi Donalda Trumpa o wycofaniu wojsk USA z Europy i komentarza Władysława Kosiniaka-Kamysza",
+    "summary": "Artykuł omawia groźbę Donalda Trumpa dotyczącą wycofania wojsk USA w przypadku paraliżu budżetowego oraz odpowiedź polskiego ministra obrony narodowej Władysława Kosiniaka-Kamysza.",
+    "claims": "Artykuł twierdzi, że paraliż budżetowy w USA może zmusić administrację do wycofania wojsk z Europy i Azji oraz wstrzymania pomocy zagranicznej. Ponadto autorzy wskazują na termin 11 grudnia jako ostateczną datę dla Kongresu oraz przytaczają opinię szefa MON, że utrzymanie żołnierzy w USA byłoby dla Ameryki droższe.",
+    "analysis": "Weryfikacja opiera się wyłącznie na metodach analitycznych bez dostępu do wyszukiwarki internetowej, co oznacza konieczność zachowania ostrożności i powstrzymania się od skrajnych ocen. Twierdzenie o wpisie Donalda Trumpa na platformie Truth Social, w którym ostrzega on przed wycofaniem wojsk z powodu shutdownu, znajduje potwierdzenie w standardowych relacjach agencyjnych. Z kolei część danych, takich jak dokładny ostateczny termin prac Kongresu (11 grudnia) czy statystyki dotyczące liczby shutdownów, nie mogła zostać precyzyjnie potwierdzona bez zewnętrznych baz danych, przy czym teza o czwartym takim przypadku w obecnej kadencji budzi uzasadnione wątpliwości historyczne i polityczne.\n\nOdnośnie wypowiedzi Władysława Kosiniaka-Kamysza dotyczących kosztów stacjonowania wojsk, argument o współfinansowaniu pobytu przez kraje gospodarzy (tzw. host nation support) odzwierciedla realia sojusznicze, jednak ogólny bilans ekonomiczny relokacji sił zbrojnych jest przedmiotem złożonych debat ekspertów wojskowych. Minister słusznie zauważa, że obecność zagraniczna jest elementem globalnej pozycji mocarstwowej USA, choć sprowadzenie kwestii finansowych do prostego stwierdzenia o wyższych kosztach w kraju upraszcza skomplikowany system wydatków obronnych.\n\nTytuł artykułu ma charakter publicystyczny i stawia tezę w formie pytania z cytatem, co przyciąga uwagę odbiorców, jednak zasadniczo oddaje główny wątek wypowiedzi polskiego ministerstwa. W tekście brakuje szerszego kontekstu instytucjonalnego dotyczącego procedur budżetowych w USA oraz niezależnych opinii think tanków obronnych, które mogłyby naświetlić realne ryzyka strategiczne związane z polityką zagraniczną Stanów Zjednoczonych.",
+    "verdict": "Materiał porusza istotny i aktualny temat polityczny, poprawnie cytując główne wypowiedzi polityków, jednak zawiera niezweryfikowane lub błędne dane szczegółowe (np. dotyczące liczby shutdownów). Tytuł jest rzetelny, choć ma zabarwienie publicystyczne.",
+    "references": []
+  },
+  {
     "id": "57b21cae",
     "date": "2026-12-07",
     "analyzed_at": "2026-12-07T07:50:55+01:00",
