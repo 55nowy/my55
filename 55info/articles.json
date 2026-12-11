@@ -1,5 +1,32 @@
 [
   {
+    "id": "5c628af2",
+    "date": "2026-12-11",
+    "analyzed_at": "2026-12-11T09:58:34+01:00",
+    "model": "gemini-3.5-flash-lite",
+    "grounded": false,
+    "percent": 80,
+    "score": 8,
+    "scores": {
+      "facts": 9,
+      "headline": 9,
+      "sources": 5
+    },
+    "tags": [
+      "polityka",
+      "wypowiedź"
+    ],
+    "source_name": "Onet",
+    "source_url": "https://wiadomosci.onet.pl/kraj/w-konfederacji-dojdzie-do-rozlamu-po-wyborach-krzysztof-bosak-nie-wyklucza/vegqpsv",
+    "original_title": "W Konfederacji dojdzie do rozłamu po wyborach? Krzysztof Bosak nie wyklucza",
+    "title": "Analiza wypowiedzi Krzysztofa Bosaka o przyszłości i relacjach w Konfederacji",
+    "summary": "Artykuł omawia relacje w Konfederacji i potencjalne scenariusze powyborcze na podstawie wypowiedzi Krzysztofa Bosaka dla Radia ZET. Polityk nie wykluczył rozłamu ugrupowania, choć wskazał na wspólny cel uformowania rządu spoza głównego nurtu.",
+    "claims": "Artykuł twierdzi, że w Konfederacji doszło do zgrzytu z powodu nieuprzedzenia o spotkaniu Sławomira Mentzena z liderem PSL oraz że Krzysztof Bosak nie wyklucza pęknięcia koalicji i pójścia jej części w różne strony po wyborach.",
+    "analysis": "Weryfikacja faktów opiera się na udostępnionych notatkach z researchu, przy braku bezpośredniego dostępu do żywej wyszukiwarki Google, co ogranicza możliwość szerszego kontekstualizowania innych wypowiedzi z tego okresu. Twierdzenia o strukturze Konfederacji składającej się z Nowej Nadziei i Ruchu Narodowego oraz o samej wypowiedzi Krzysztofa Bosaka dla Radia ZET są w pełni potwierdzone w materiałach źródłowych. Polityk faktycznie przyznał, że nie został uprzedzony o rozmowach koalicjanta z PSL oraz stwierdził, że w polityce nie można niczego całkowicie wykluczyć, zachowując uczciwość wobec wyborców. Jednocześnie artykuł nie zawiera szerszego kontekstu dotyczącego mechanizmów decyzyjnych wewnątrz Rady Liderów Konfederacji oraz pomija kwestię innych frakcji wchodzących w skład koalicji. Tytuł artykułu jest rzetelny, oparty na bezpośrednim cytacie i nie nosi znamion silnego clickbaitu, ponieważ odzwierciedla ostrożną wypowiedź polityka, a nie ostateczną zapowiedź rozłamu.",
+    "verdict": "Informacje przedstawione w artykule są zgodne z faktami i stanowią rzetelne omówienie wywiadu radiowego. Tytuł poprawnie oddaje sens wypowiedzi Krzysztofa Bosaka bez stosowania manipulacji.",
+    "references": []
+  },
+  {
     "id": "093b98f9",
     "date": "2026-12-08",
     "analyzed_at": "2026-12-08T02:30:08+01:00",
