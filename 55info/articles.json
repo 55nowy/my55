@@ -1,5 +1,75 @@
 [
   {
+    "id": "f7f56ccf",
+    "date": "2026-12-13",
+    "analyzed_at": "2026-12-13T00:02:46+01:00",
+    "model": "gemini-3.5-flash-lite + recenzja: qwen/qwen3.8-27b",
+    "grounded": true,
+    "percent": 68,
+    "score": 7,
+    "scores": {
+      "facts": 6,
+      "headline": 8,
+      "sources": 7
+    },
+    "tags": [
+      "polityka",
+      "wypowiedź",
+      "świat"
+    ],
+    "source_name": "Interia",
+    "source_url": "https://wydarzenia.interia.pl/zagranica/news-slowa-brauna-i-berkowicza-dotarly-az-za-ocean-reaguje-wyslan,nId,23587242",
+    "original_title": "Słowa Brauna i Berkowicza dotarły aż za ocean. Reaguje wysłannik USA",
+    "title": "Analiza doniesień o reakcji amerykańskiego wysłannika na wypowiedzi polskich polityków",
+    "summary": "Artykuł omawia oświadczenie amerykańskiego wysłannika ds. antysemityzmu potępiające wypowiedzi Grzegorza Brauna i Konrada Berkowicza. Materiał poprawnie relacjonuje te wydarzenia, lecz powiela błędne informacje dotyczące daty powołania urzędnika.",
+    "claims": "Artykuł twierdzi, że specjalny wysłannik Departamentu Stanu USA Yehuda Kaploun został powołany w 2025 roku przez prezydenta Donalda Trumpa i publicznie potępił wypowiedzi Grzegorza Brauna oraz Konrada Berkowicza dotyczące Chanuki. Ponadto przytacza fakty związane ze zgaszeniem świec chanukowych w Sejmie oraz wnioskami o uchylenie immunitetu.",
+    "analysis": "Analizowany materiał poprawnie odnotowuje fakt wydania oświadczenia przez Yehudę Kaplouna oraz przytacza kontrowersyjne wypowiedzi i działania polskich polityków, takie jak użycie gaśnicy w Sejmie przez Grzegorza Brauna czy wpisy w mediach społecznościowych Konrad Berkowicza. Informacje te znajdują potwierdzenie w relacjach medialnych oraz oficjalnych komunikatach. W artykule zastosowano jednak selektywne przedstawienie faktów oraz powielono nieprawdziwe informacje chronologiczne i urzędowe. Twierdzenie, że Kaploun został powołany w 2025 roku przez Donalda Trumpa, jest fałszywe, ponieważ stanowisko to obsadzono w innym trybie i czasie. Dodatkowo tekst pomija szerszy kontekst proceduralny wniosków o uchylenie immunitetu, co sprawia, że narracja staje się wybiórcza. Tytuł artykułu jest stosunkowo rzetelny i bezpośrednio nawiązuje do treści oświadczenia amerykańskiego dyplomaty, nie wykazując znamion typowego clickbaitu, choć wymaga skorygowania pod kątem podanych dat.",
+    "verdict": "Artykuł w sposób ogólnie poprawny informuje o reakcji amerykańskiego urzędnika na wypowiedzi polskich polityków, jednak zawiera poważny błąd faktyczny w opisie daty i okoliczności powołania wysłannika USA oraz pomija istotny kontekst prawny.",
+    "references": [
+      {
+        "title": "state.gov",
+        "url": "https://www.state.gov/biographies/yehuda-kaploun"
+      },
+      {
+        "title": "state.gov",
+        "url": "https://www.state.gov/bureaus-offices/under-secretary-for-foreign-assistance-humanitarian-affairs-and-religious-freedom/bureau-of-democracy-human-rights-and-labor/office-of-the-special-envoy-to-monitor-and-combat-antisemitism/"
+      },
+      {
+        "title": "state.gov",
+        "url": "https://www.state.gov/briefings-foreign-press-centers/combating-global-antisemitism"
+      },
+      {
+        "title": "jta.org",
+        "url": "https://www.jta.org/2025/12/19/politics/yehuda-kaploun-confirmed-by-senate-as-trumps-antisemitism-envoy"
+      },
+      {
+        "title": "state.gov",
+        "url": "https://www.state.gov/releases/office-of-the-special-envoy-to-monitor-and-combat-anti-semitism/2026/12/ambassador-rabbi-kaplouns-remarks-at-the-embassy-of-australias-remembrance-and-candle-lighting-ceremony/"
+      },
+      {
+        "title": "congress.gov",
+        "url": "https://www.congress.gov/nomination/119th-congress/345/10"
+      }
+    ],
+    "wiki": [
+      {
+        "name": "Grzegorz Braun",
+        "url": "https://pl.wikipedia.org/wiki/Grzegorz_Braun",
+        "image": "img/737675.jpg",
+        "image_page": "https://commons.wikimedia.org/wiki/File:Grzegorz_Braun_MEP_(2024).jpg",
+        "credit": "© European Union 2024 - Source : EP, European Parliament (Wikimedia Commons)"
+      },
+      {
+        "name": "Konrad Berkowicz",
+        "url": "https://pl.wikipedia.org/wiki/Konrad_Berkowicz",
+        "image": "img/4640765.jpg",
+        "image_page": "https://commons.wikimedia.org/wiki/File:KonradBerkowicz2018_portrait.jpg",
+        "credit": "Edyta Szalacha, [1], CC BY-SA 4.0 (Wikimedia Commons)"
+      }
+    ],
+    "image": "img/737675.jpg"
+  },
+  {
     "id": "b79058a2",
     "date": "2026-12-12",
     "analyzed_at": "2026-12-12T22:45:03+01:00",
