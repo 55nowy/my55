@@ -19,7 +19,7 @@
 <link rel="icon" type="image/png" href="../my55.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,800&family=Lora:ital,wght@0,700;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script>
 try{var p=JSON.parse(localStorage.getItem('my55_pl_prefs_v1')||'{}');
 if(['crimson-55','high-contrast-dark','light-readable'].indexOf(p.theme)>-1)document.documentElement.setAttribute('data-theme',p.theme);
@@ -199,7 +199,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ac)}
 .win div.hit{color:var(--ac);animation:pop .5s cubic-bezier(.3,2,.5,1)}
 @keyframes pop{50%{transform:scale(1.14)}}
 .art.in{animation:land .55s cubic-bezier(.2,1.4,.4,1)}@keyframes land{from{opacity:0;transform:scale(.94) translateY(14px)}}
-.wk{display:flex;flex-wrap:wrap;gap:1rem}.wk figure{margin:0;width:min(15rem,100%)}.wk img{width:100%;height:13rem;object-fit:cover;border-radius:12px}.wk figcaption{font-size:.75rem;color:var(--mu);margin-top:.35rem}.wk figcaption>a:first-child{display:block;font-size:.95rem;color:var(--ac)}
+.wk{display:flex;flex-wrap:wrap;gap:1rem}.wk figure{margin:0;width:min(15rem,100%)}.wk img{width:100%;height:13rem;object-fit:cover;object-position:center 20%;border-radius:12px}.wk figcaption{font-size:.75rem;color:var(--mu);margin-top:.35rem}.wk figcaption>a:first-child{display:block;font-size:.95rem;color:var(--ac)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .pn{display:flex;justify-content:space-between;gap:.6rem;margin-top:1rem}
 .pn .btn{height:auto;min-height:2.75rem;padding:.6rem 1rem}.pn .nx{margin-left:auto}
@@ -465,31 +465,60 @@ function countUp(a){
   const r=$("#art .ring"),t=r&&r.querySelector("span");if(!t||calm)return;
   const t0=performance.now(),step=now=>{const k=Math.min(1,(now-t0)/900),v=Math.round(a.percent*(1-Math.pow(1-k,3)));r.style.setProperty("--p",v);t.firstChild.textContent=v+"%";if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 
-function wrapText(c,text,x,y,w,lh,max){
-  const words=String(text||"").split(/\s+/);let line="",n=0;
-  for(let i=0;i<words.length;i++){
-    const t=line?line+" "+words[i]:words[i];
-    if(c.measureText(t).width>w&&line){
-      if(++n===max){c.fillText(line+"…",x,y);return y+lh}
-      c.fillText(line,x,y);y+=lh;line=words[i]}else line=t}
-  c.fillText(line,x,y);return y+lh}
+function lines(c,text,w,max){
+  const out=[];let line="";
+  for(const word of String(text||"").split(/\s+/)){
+    const t=line?line+" "+word:word;
+    if(line&&c.measureText(t).width>w){out.push(line);line=word}else line=t}
+  out.push(line);
+  if(out.length>max){out.length=max;out[max-1]=out[max-1].replace(/[\s,.;:]+\S*$/,"")+"…"}
+  return out}
 
 async function graphic(a,img){
-  await document.fonts.ready;
+  await Promise.all(["700 60px Lora","italic 700 60px Lora","700 30px Inter","400 30px Inter","700 30px 'Space Mono'"].map(f=>document.fonts.load(f,"ąęłśż").catch(()=>{})));
   const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;const c=cv.getContext("2d");
-  const col={good:"#4ade80",mid:"#fbbf24",bad:"#ff6b6b"}[a.cat];
-  c.fillStyle="#0c0c0e";c.fillRect(0,0,1080,1350);
-  const top=img?560:120;
-  if(img){const s=Math.max(1080/img.width,520/img.height);c.save();c.beginPath();c.rect(0,0,1080,520);c.clip();c.drawImage(img,(1080-img.width*s)/2,0,img.width*s,img.height*s);c.restore();
-    const w=(a.wiki||[]).find(x=>x.image===a.image);c.fillStyle="rgba(0,0,0,.7)";c.fillRect(0,480,1080,40);c.fillStyle="#fff";c.font="20px Inter,sans-serif";c.fillText("Zdjęcie: "+((w&&w.credit)||"Wikimedia Commons"),30,507,1020)}
-  c.fillStyle=col;c.font="800 150px 'Playfair Display',serif";c.fillText(a.percent+"%",70,top+110);
-  c.font="700 38px Inter,sans-serif";c.fillText(CATS[a.cat],74,top+175);
-  c.fillRect(70,top+205,940*a.percent/100,14);
-  c.fillStyle="#fff";c.font="800 60px 'Playfair Display',serif";
-  const y=wrapText(c,a.title,70,top+310,940,74,4);
-  c.fillStyle="#c4c4cc";c.font="34px Inter,sans-serif";wrapText(c,a.verdict,70,y+20,940,48,img?3:8);
-  c.fillStyle="#ef4444";c.font="700 36px 'Space Mono',monospace";c.fillText("my55.pl/55info",70,1290);
-  c.fillStyle="#a1a1aa";c.font="26px Inter,sans-serif";c.textAlign="right";c.fillText("Ocena przygotowana przez AI",1010,1290);
+  const RED="#ef4444",INK="#f4f4f5",MU="#a1a1aa",LINE="rgba(239,68,68,.3)",COL={good:"#4ade80",mid:"#fbbf24",bad:"#ff6b6b"},col=COL[a.cat];
+  const serif=(n,it)=>(it?"italic ":"")+"700 "+n+"px Lora,Georgia,serif",sans=(n,w)=>(w||400)+" "+n+"px Inter,sans-serif",mono=n=>"700 "+n+"px 'Space Mono',monospace";
+  const txt=(t,x,y,font,color,max)=>{c.font=font;c.fillStyle=color;c.fillText(t,x,y,max)};
+  const box=(x,y,w,h,r,fill,stroke)=>{c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke()}};
+  const pill=(t,x,y,font,color,fill,stroke,h)=>{c.font=font;const w=c.measureText(t).width+44;box(x,y,w,h,h/2,fill,stroke);c.textBaseline="middle";txt(t,x+22,y+h/2+1,font,color);c.textBaseline="alphabetic";return w};
+  // tło: czerń, siatka, czerwona poświata
+  c.fillStyle="#060505";c.fillRect(0,0,1080,1350);
+  const g=c.createRadialGradient(540,-80,0,540,-80,760);g.addColorStop(0,"rgba(220,38,38,.34)");g.addColorStop(1,"rgba(220,38,38,0)");c.fillStyle=g;c.fillRect(0,0,1080,1350);
+  c.fillStyle="rgba(239,68,68,.07)";for(let x=0;x<1080;x+=36)c.fillRect(x,0,1,1350);for(let y=0;y<1350;y+=36)c.fillRect(0,y,1080,1);
+  // nagłówek
+  c.fillStyle=RED;c.beginPath();c.arc(68,82,15,0,7);c.fill();
+  txt("my55.pl/55info",96,93,mono(30),RED);const bx=96+c.measureText("my55.pl/55info").width+20;txt("analiza",bx,93,"30px 'Space Mono',monospace",MU);
+  box(860,62,160,42,10,col);c.textAlign="center";txt(String(a.date||"").split("-").reverse().join("."),940,92,mono(22),"#111",140);c.textAlign="left";
+  // tytuł: ostatnia linia czerwoną kursywą
+  c.font=serif(68);const T=lines(c,a.title,956,4),lh=80;let y=205;
+  T.forEach((l,i)=>{const last=T.length>1&&i===T.length-1;txt(l,62,y,serif(68,last),last?RED:INK,956);y+=lh});
+  if(T.length<4){c.font=sans(30);lines(c,a.verdict,956,4-T.length+1).forEach((l,i)=>txt(l,62,y-22+i*42,sans(30),MU))}
+  // karta z wynikiem
+  c.save();c.shadowColor="rgba(239,68,68,.35)";c.shadowBlur=40;box(62,540,956,590,32,"#0c0c0e");c.restore();box(62,540,956,590,32,null,RED);
+  txt("Wynik analizy",96,598,mono(27),RED);
+  c.font=sans(24,700);const src=a.source_name.length>28?a.source_name.slice(0,27)+"…":a.source_name;pill(src,984-c.measureText(src).width-44,566,sans(24,700),INK,null,LINE,48);
+  c.lineWidth=16;c.strokeStyle="rgba(239,68,68,.25)";c.beginPath();c.arc(170,695,66,0,Math.PI*2);c.stroke();
+  c.strokeStyle=col;c.beginPath();c.arc(170,695,66,-Math.PI/2,-Math.PI/2+Math.PI*2*a.percent/100);c.stroke();
+  c.textAlign="center";txt(a.percent+"%",170,709,serif(40),INK);c.textAlign="left";
+  const tw=img?540:700;c.font=serif(44);const K=lines(c,CATS[a.cat],tw,2);K.forEach((l,i)=>txt(l,276,(K.length>1?672:690)+i*52,serif(44),INK,tw));
+  txt("Wiarygodność materiału",276,K.length>1?764:738,sans(26),MU);
+  if(img){const d=Math.min(img.width,img.height);c.save();box(828,632,156,132,18);c.clip();
+    const sw=d,sh=d*132/156;c.drawImage(img,(img.width-sw)/2,(img.height-sh)*.2,sw,sh,828,632,156,132);c.restore();box(828,632,156,132,18,null,LINE)}
+  // trzy oceny cząstkowe
+  const names=["Zgodność z faktami","Rzetelność nagłówka","Jakość źródeł"];
+  a.sc.slice(0,3).forEach(([,v],i)=>{const ry=794+i*108,k=v>=8?COL.good:v>=5?COL.mid:COL.bad;
+    box(96,ry,888,96,16,k);box(102,ry,882,96,14,"#141417",LINE);
+    box(122,ry+17,62,62,12,"#0c0c0e",LINE);c.textAlign="center";txt(String(v),153,ry+59,serif(30),k);c.textAlign="left";
+    txt(names[i],206,ry+42,serif(29),INK);pill(v+"/10",206,ry+55,sans(19,700),k,null,k,30);
+    box(560,ry+44,390,10,5,"rgba(239,68,68,.2)");box(560,ry+44,39*v,10,5,k)});
+  let x=62;for(const t of a.tags.slice(0,3))x+=pill(TAGS[t],x,1150,sans(23,700),INK,"#0c0c0e",LINE,50)+12;
+  // stopka
+  txt("my55.pl/55info",62,1274,mono(36),RED);
+  c.save();c.shadowColor="rgba(239,68,68,.6)";c.shadowBlur=36;box(600,1218,420,88,20,RED);c.restore();
+  c.textAlign="center";txt("Czytaj analizę →",810,1275,sans(36,700),"#fff");c.textAlign="left";
+  const w=img&&(a.wiki||[]).find(x=>x.image===a.image);
+  txt("Ocena przygotowana przez AI"+(img?" · Zdjęcie: "+((w&&w.credit)||"Wikimedia Commons"):""),62,1332,sans(18),MU,956);
   return new Promise(res=>cv.toBlob(res,"image/png"))}
 
 function wireShare(a){
