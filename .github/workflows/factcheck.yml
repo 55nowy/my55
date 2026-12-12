@@ -3,12 +3,7 @@ name: 55info Auto Fact-Check
 on:
   schedule:
     - cron: '0 */6 * * *'   # co 6 godzin
-  workflow_dispatch:         # ręczne uruchomienie przyciskiem na GitHubie
-    inputs:
-      force:
-        description: 'Uruchom mimo otwartego PR-a (nadpisze niezatwierdzony szkic)'
-        type: boolean
-        default: false
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -31,20 +26,21 @@ jobs:
       - name: Pobierz repozytorium
         uses: actions/checkout@v4
 
-      # Jeśli poprzednia analiza wciąż czeka na decyzję, nie spalamy limitu Gemini.
-      - name: Sprawdź, czy czeka niezatwierdzony PR
-        id: gate
+      # Niezatwierdzony szkic (przeszedł już recenzję AI) publikuje się sam. Close = odrzucenie.
+      - name: Opublikuj poprzedni szkic
+        id: auto
         run: |
-          OPEN=$(gh pr list --head 55info-draft --state open --json url --jq '.[0].url // empty')
-          if [ -n "$OPEN" ] && [ "${{ inputs.force }}" != "true" ]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::Czeka niezatwierdzony PR: $OPEN — pomijam ten przebieg (Merge albo Close, żeby ruszyć dalej)."
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
+          N=$(gh pr list --head 55info-draft --state open --json number --jq '.[0].number // empty')
+          if [ -n "$N" ]; then
+            if gh pr merge "$N" --squash --delete-branch; then
+              git pull --ff-only
+              echo "merged=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "::warning::Nie udało się scalić PR #$N (konflikt lub ochrona gałęzi)."
+            fi
           fi
 
       - name: Konfiguracja Pythona
-        if: steps.gate.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -52,38 +48,45 @@ jobs:
           cache-dependency-path: 55info/scripts/requirements.txt
 
       - name: Instalacja bibliotek
-        if: steps.gate.outputs.skip != 'true'
         run: pip install -r 55info/scripts/requirements.txt
 
+      - name: Oznacz jako opublikowane automatycznie
+        if: steps.auto.outputs.merged == 'true'
+        run: |
+          python 55info/scripts/analyzer.py --mark-auto
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "55info: publikacja automatyczna" && git push || echo "::warning::Nie zapisano oznaczenia"
+
       - name: Uruchomienie analizatora 55info
-        if: steps.gate.outputs.skip != 'true'
+        timeout-minutes: 14
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python 55info/scripts/analyzer.py
 
       # processed.json trafia od razu na główną gałąź (niezależnie od decyzji o PR-ze),
       # dzięki czemu ten sam artykuł nie wraca, także po odrzuceniu analizy.
       - name: Zapisz processed.json na głównej gałęzi
-        if: steps.gate.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add 55info/processed.json
           if ! git diff --cached --quiet; then
             git commit -m "55info: zaktualizowano processed.json"
-            git pull --rebase origin "${{ github.event.repository.default_branch }}" || true
+            git pull --rebase --autostash origin "${{ github.event.repository.default_branch }}" || true
             git push origin "HEAD:${{ github.event.repository.default_branch }}"
           fi
 
       - name: Utwórz Pull Request do akceptacji
         id: cpr
-        if: steps.gate.outputs.skip != 'true'
         uses: peter-evans/create-pull-request@v6
         with:
           add-paths: |
             55info/articles.json
             55info/feed.xml
             55info/a/**
+            55info/img/**
           commit-message: "55info: nowa analiza do akceptacji"
           branch: "55info-draft"
           delete-branch: true
@@ -92,11 +95,18 @@ jobs:
             Automatyczna analiza wygenerowana przez system **55info** (AI).
             Sprawdź zmiany w pliku `55info/articles.json`.
 
-            - Kliknij **Merge pull request**, aby opublikować na `my55.pl/55info`.
+            - Bez reakcji szkic **opublikuje się sam** przy następnym przebiegu. **Merge** publikuje od razu na opublikować `my55.pl/55info`.
             - Kliknij **Close pull request**, aby odrzucić (artykuł nie wróci — jest w `processed.json`).
 
       - name: Powiadomienie na Discordzie (z linkiem do PR-a)
-        if: steps.gate.outputs.skip != 'true' && steps.cpr.outputs.pull-request-url != ''
+        if: steps.cpr.outputs.pull-request-url != ''
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python 55info/scripts/analyzer.py --notify "${{ steps.cpr.outputs.pull-request-url }}"
+
+      - name: Alarm o błędzie
+        if: failure()
+        env:
+          HOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          [ -n "$HOOK" ] && curl -sS -m 15 -H 'Content-Type: application/json' -d "{\"content\":\"⚠️ 55info: przebieg nieudany ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" "$HOOK" || true
