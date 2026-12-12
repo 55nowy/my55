@@ -109,6 +109,10 @@ MANIP_WORDS = [
     "manipulac", "falszyw", "deepfake", "przerobion", "podobno", "rzekomo", "miazdzy",
     "masakruje", "grozi", "koniec ", "katastrof", "panik", "shock", "secret", "claims",
 ]
+DISINFO_WORDS = [
+    "dezinformac", "fake", "falszyw", "deepfake", "zmyslon", "propagand", "spisek", "teoria spisk",
+    "przerobion", "sfabrykow", "nieprawd", "mit ", "boty", "trolle", "hoax",
+]
 CATEGORIES = {
     "sport": ["mecz", "liga", "pilkar", "lewandowski", "swiatek", "olimpi", "trener", "mundial", "skok", "sport", "football"],
     "rozrywka": ["influencer", "youtuber", "tiktok", "streamer", "celebryt", "gwiazd", "friz", "wersow", "fame mma", "raper", "aktor", "piosenk"],
@@ -356,6 +360,16 @@ def score_candidates(cands: list[dict], recent_sources: list[str], rng: random.R
                 tags.append(name)
                 score += 1 - 0.5 * recent_tags.count(name)  # rotacja tematów
                 break
+        disinfo = count_hits(text, DISINFO_WORDS)
+        kind = c.get("kind")
+        score += min(disinfo, 3) * 3.5  # najwyższy priorytet: dezinformacja
+        score += {"dezinformacja": 8, "influencer": 5, "x": 5}.get(kind, 0)
+        if (disinfo or kind == "dezinformacja") and "manipulacja" not in tags:
+            tags.append("manipulacja")
+        if kind == "influencer" and "rozrywka" not in tags:
+            tags.append("rozrywka")
+        if kind == "x" and "trend" not in tags:
+            tags.append("trend")
         c["score"] = score
         c["tags"] = tags
 
@@ -392,6 +406,8 @@ def pick_article(articles: list[dict], processed: dict, rng: random.Random | Non
     cands: list[dict] = []
     for name, url in RSS_FEEDS:
         cands.extend(fetch_feed(name, url))
+
+    cands = extras.discover() + cands  # na początku, żeby nie przegrały przy deduplikacji
 
     # deduplikacja po adresie
     uniq: dict[str, dict] = {}
