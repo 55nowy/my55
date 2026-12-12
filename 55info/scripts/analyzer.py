@@ -35,6 +35,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+import extras
+
 # ----------------------------------------------------------------------------
 # Ścieżki i stałe
 # ----------------------------------------------------------------------------
@@ -68,7 +70,7 @@ MODELS = [m.strip() for m in os.environ.get("GEMINI_MODELS", "").split(",") if m
 
 # Czy wolno opublikować analizę, gdy wyszukiwarka Google jest niedostępna (limity)?
 # Taka analiza jest wtedy oznaczona jako "bez wyszukiwania" i dostaje niższy cap źródeł.
-ALLOW_NO_SEARCH = os.environ.get("ALLOW_NO_SEARCH", "1") != "0"
+ALLOW_NO_SEARCH = os.environ.get("ALLOW_NO_SEARCH", "0") == "1"
 
 CONTENT_LIMIT = 10_000   # znaków artykułu przekazywanych do modelu
 MIN_CONTENT = 500        # krótsze teksty (paywall, zajawki) pomijamy
@@ -90,21 +92,29 @@ RSS_FEEDS = [
     ("Rzeczpospolita", "https://www.rp.pl/rss_main"),
     ("wPolityce", "https://wpolityce.pl/rss"),
     ("Do Rzeczy", "https://dorzeczy.pl/feed"),
+    ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
+    ("BBC Sport", "https://feeds.bbci.co.uk/sport/rss.xml"),
+    ("Sportowe Fakty", "https://sportowefakty.wp.pl/rss.xml"),
+    ("Pudelek", "https://www.pudelek.pl/rss2.xml"),
+    ("Antyweb", "https://antyweb.pl/feed"),
 ]
 
 # ----------------------------------------------------------------------------
 # Słowa kluczowe wyboru tematów (porównywane po złożeniu: bez ogonków, małe litery)
 # ----------------------------------------------------------------------------
-SKIP_URL_PARTS = [
-    "/sport", "sport.", "/lifestyle", "/plotki", "/rozrywka", "/kultura", "/moto",
-    "/kuchnia", "/gotowanie", "/horoskop", "/pogoda", "/gwiazdy", "/film", "/kobieta",
-    "/dom/", "/podroze", "/turystyka", "/gry", "/serial", "/show", "/moda", "/uroda",
+SKIP_URL_PARTS = ["/horoskop", "/pogoda", "/kuchnia", "/gotowanie"]
+SKIP_TEXT = ["horoskop", "przepis na", "quiz", "kurs walut", "lotto", "pogoda na", "samoboj"]
+MANIP_WORDS = [
+    "cala prawda", "nie uwierzysz", "ukrywa", "tajemnic", "spisek", "klamstw", "klamie",
+    "manipulac", "falszyw", "deepfake", "przerobion", "podobno", "rzekomo", "miazdzy",
+    "masakruje", "grozi", "koniec ", "katastrof", "panik", "shock", "secret", "claims",
 ]
-SKIP_TEXT = [
-    "horoskop", "mecz", "transfer", "ekstraklasa", "liga mistrzow", "reprezentacj",
-    "przepis na", "plotk", "serial", "quiz", "gwiazd", "kurs walut", "lotto",
-    "pogoda na", "randk", "rozwod gwiazd", "turniej",
-]
+CATEGORIES = {
+    "sport": ["mecz", "liga", "pilkar", "lewandowski", "swiatek", "olimpi", "trener", "mundial", "skok", "sport", "football"],
+    "rozrywka": ["influencer", "youtuber", "tiktok", "streamer", "celebryt", "gwiazd", "friz", "wersow", "fame mma", "raper", "aktor", "piosenk"],
+    "tech": ["sztuczn", "aplikac", "smartfon", "haker", "cyber", "google", "apple", "musk", "internet"],
+    "świat": ["usa", "trump", "putin", "rosj", "ukrain", "chin", "izrael", "niemc", "ue ", "world"],
+}
 VIRAL_WORDS = [
     "szok", "afera", "skandal", "sensacj", "bulwers", "wpadka", "burza", "nagrani",
     "viral", "wirusow", "alarm", "ostrzega", "oszust", "fake", "sciema", "kontrowers",
@@ -283,7 +293,23 @@ def should_skip_topic(c: dict) -> bool:
     return any(w in text for w in SKIP_TEXT)
 
 
-def score_candidates(cands: list[dict], recent_sources: list[str], rng: random.Random) -> None:
+def fetch_trends() -> set[str]:
+    """Hasła, które teraz się klikają (Google Trends: PL i świat)."""
+    import feedparser
+
+    words: set[str] = set()
+    for geo in ("PL", "US"):
+        try:
+            r = requests.get(f"https://trends.google.com/trending/rss?geo={geo}", headers=HEADERS, timeout=15)
+            r.raise_for_status()
+            words |= {fold(e.get("title", "")) for e in feedparser.parse(r.content).entries}
+        except Exception as exc:
+            log(f"[TRENDY] {geo}: {type(exc).__name__}")
+    return {w for w in words if len(w) >= 4}
+
+
+def score_candidates(cands: list[dict], recent_sources: list[str], rng: random.Random,
+                     trends: set[str] = frozenset(), recent_tags: list[str] = ()) -> None:
     """Dopisuje do kandydatów: score, tags. Wyżej = ciekawszy (viral / politycy)."""
     tokens = [title_tokens(c["title"]) for c in cands]
     now = datetime.now(timezone.utc)
@@ -317,6 +343,19 @@ def score_candidates(cands: list[dict], recent_sources: list[str], rng: random.R
             tags.append("wypowiedź")
         if viral or len(other_sources) >= 2:
             tags.append("viral")
+        manip = count_hits(text, MANIP_WORDS)
+        score += min(manip, 3) * 2.5  # priorytet: kontrowersje i możliwa manipulacja
+        trending = any(re.search(r"\b" + re.escape(t) + r"\b", text) for t in trends)
+        if trending:
+            score += 4
+            tags.append("trend")
+        if manip:
+            tags.append("manipulacja")
+        for name, stems in CATEGORIES.items():
+            if count_hits(text, stems):
+                tags.append(name)
+                score += 1 - 0.5 * recent_tags.count(name)  # rotacja tematów
+                break
         c["score"] = score
         c["tags"] = tags
 
@@ -364,7 +403,8 @@ def pick_article(articles: list[dict], processed: dict, rng: random.Random | Non
 
     # punktacja liczona na pełnej puli (sygnał "ten sam temat w wielu mediach"),
     # dopiero potem filtrujemy
-    score_candidates(cands, recent_sources, rng)
+    score_candidates(cands, recent_sources, rng, fetch_trends(),
+                     [t for a in articles[:8] for t in a.get("tags", [])])
     pool = []
     for c in cands:
         key = norm_url(c["url"])
@@ -460,6 +500,9 @@ def structure_prompt(article: dict, notes: str, sources: list[dict], grounded: b
         f"- claims: 2 zdania — co twierdzi artykuł (max {LIMITS['claims']})\n"
         f"- analysis: weryfikacja faktów i ocena clickbaitu, 2–4 akapity oddzielone znakiem nowej linii (max {LIMITS['analysis']})\n"
         f"- verdict: 1–2 zdania werdyktu (max {LIMITS['verdict']})\n"
+        "Jeśli materiał manipuluje, nazwij w analizie technikę (np. wyrwanie z kontekstu, fałszywa alternatywa). "
+        "Dotyczy to polityków, influencerów, sportu i tematów ze świata.\n"
+        "- entities: 1–3 główne osoby, miejsca lub przedmioty, dokładne tytuły haseł polskiej Wikipedii\n"
         "- facts_score: zgodność z faktami, liczba całkowita 1–10 (10 = w pełni zgodne)\n"
         "- headline_score: rzetelność nagłówka, 1–10 (10 = brak clickbaitu, tytuł zgodny z treścią)\n"
         "- sources_score: jakość źródeł, na których opiera się artykuł, 1–10\n"
@@ -646,6 +689,7 @@ def structure_step(client, model: str, article: dict, research: dict):
         facts_score: int
         headline_score: int
         sources_score: int
+        entities: list[str]
 
     cfg = types.GenerateContentConfig(
         temperature=0.2,
@@ -660,30 +704,64 @@ def structure_step(client, model: str, article: dict, research: dict):
         if resp is None:
             return None, status
         try:
-            return validate(parse_json(resp_text(resp)), research["grounded"]), "ok"
+            data = parse_json(resp_text(resp))
+            return {**validate(data, research["grounded"]), "entities": data.get("entities") or []}, "ok"
         except (ValueError, json.JSONDecodeError) as exc:
             feedback = str(exc)
             log(f"[WALIDACJA] {model} (próba {attempt}/2): {feedback}")
     return None, "invalid"
 
 
-def analyze(article: dict):
-    """Zwraca (entry_fields|None, powód). powód: ok / quota / invalid."""
-    from google import genai
+def groq_structure(model: str, article: dict, research: dict):
+    feedback = ""
+    short = {**article, "content": article["content"][:6000]}
+    for _ in range(2):
+        prompt = structure_prompt(short, research["notes"], research["sources"], True, feedback)
+        msg = extras.groq(model, prompt + "\n\nZwróć WYŁĄCZNIE obiekt JSON z podanymi polami.")
+        if not msg:
+            return None, "quota"
+        try:
+            data = parse_json(msg.get("content"))
+            return {**validate(data, True), "entities": data.get("entities") or []}, "ok"
+        except (ValueError, TypeError) as exc:
+            feedback = str(exc)
+    return None, "invalid"
 
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-    research = do_research(client, article)
-    if research is None:
+
+def analyze(article: dict):
+    """Research z wyszukiwarką -> autor -> recenzent. powód: ok / quota / invalid."""
+    client = None
+    if os.environ.get("GEMINI_API_KEY"):
+        from google import genai
+        from google.genai import types
+
+        client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
+                              http_options=types.HttpOptions(timeout=90_000))
+
+    short = {**article, "content": article["content"][:6000]}
+    research = extras.groq_research(research_prompt(short, True).replace("Google", "internetowej"), article["source_url"])
+    if research is None and client:
+        research = do_research(client, article)
+    if not research or not research["grounded"]:
         return None, "quota"
 
+    def gemini_review(prompt):
+        if not client:
+            return None
+        resp, _ = generate(client, MODELS[0], prompt, None)
+        return resp_text(resp) if resp else None
+
+    writers = [(m, lambda m=m: structure_step(client, m, article, research)) for m in MODELS[:2] if client]
+    writers += [(m, lambda m=m: groq_structure(m, article, research)) for m in extras.WRITERS]
     saw_invalid = False
-    for model in MODELS:
+    for model, write in writers:
         log(f"[ANALIZA] {model}")
-        result, status = structure_step(client, model, article, research)
+        result, status = write()
         if result:
-            result["model"] = model
-            result["grounded"] = research["grounded"]
-            result["references"] = research["sources"]
+            ok, reviewer = extras.review(result, research["notes"], article["content"], model, gemini_review)
+            if not ok:
+                return None, "invalid" if reviewer else "quota"
+            result.update(model=f"{model} + recenzja: {reviewer}", grounded=True, references=research["sources"])
             return result, "ok"
         saw_invalid = saw_invalid or status == "invalid"
     return None, "invalid" if saw_invalid else "quota"
@@ -766,7 +844,7 @@ def share_page(a: dict) -> str:
 <meta property="og:title" content="{q(title)}">
 <meta property="og:description" content="{q(desc)}">
 <meta property="og:url" content="{q(url)}">
-<meta property="og:image" content="{q(SITE_IMAGE)}">
+<meta property="og:image" content="{q(SITE_URL + a['image'] if a.get('image') else SITE_IMAGE)}">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#ef4444">
 <meta http-equiv="refresh" content="0;url={q(target)}">
@@ -806,7 +884,7 @@ def notify_discord(pr_url: str) -> None:
         return
     s = load_json(Path(summary_path), {})
     msg = (
-        "🔍 **Nowa analiza 55info czeka na akceptację**\n"
+        "🔍 **Nowa analiza 55info — opublikuje się sama przy następnym przebiegu**\n"
         f"**Tytuł:** {s.get('title', '')}\n"
         f"**Wiarygodność:** {s.get('percent', '?')}%  (fakty {s.get('facts', '?')}/10 · nagłówek {s.get('headline', '?')}/10 · źródła {s.get('sources', '?')}/10)\n"
         f"**Oryginał:** {s.get('original_title', '')} ({s.get('source_name', '')})\n"
@@ -836,6 +914,13 @@ def main() -> int:
     if "--notify" in sys.argv:
         idx = sys.argv.index("--notify")
         notify_discord(sys.argv[idx + 1] if idx + 1 < len(sys.argv) else "")
+        return 0
+
+    if "--mark-auto" in sys.argv:
+        articles = load_json(ARTICLES_FILE, [])
+        if articles:
+            articles[0]["auto"] = True
+            write_json(ARTICLES_FILE, articles)
         return 0
 
     articles = load_json(ARTICLES_FILE, [])
@@ -880,6 +965,8 @@ def main() -> int:
             "verdict": result["verdict"],
             "references": result["references"],
         }
+        entry["wiki"] = extras.wikipedia(result["entities"], ROOT / "img")
+        entry["image"] = next((w["image"] for w in entry["wiki"] if w.get("image")), "")
         articles.insert(0, entry)
         write_json(ARTICLES_FILE, articles)
         write_outputs(articles)
