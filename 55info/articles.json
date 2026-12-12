@@ -1,5 +1,32 @@
 [
   {
+    "id": "b79058a2",
+    "date": "2026-12-12",
+    "analyzed_at": "2026-12-12T22:45:03+01:00",
+    "model": "gemini-3.5-flash-lite",
+    "grounded": false,
+    "percent": 60,
+    "score": 6,
+    "scores": {
+      "facts": 7,
+      "headline": 5,
+      "sources": 5
+    },
+    "tags": [
+      "polityka",
+      "wypowiedź"
+    ],
+    "source_name": "Onet",
+    "source_url": "https://wiadomosci.onet.pl/kraj/radoslaw-sikorski-uderza-w-prezydenta-mowi-o-obalaniu-rzadu/ytlch74",
+    "original_title": "Radosław Sikorski krytykuje prezydenta za blokadę ambasadorów. \"Ustanowił się jako trzecia izba parlamentu\"",
+    "title": "Analiza wypowiedzi Radosława Sikorskiego o sporze ambasadorskim i relacjach z prezydentem",
+    "summary": "Artykuł omawia wypowiedź ministra spraw zagranicznych Radosława Sikorskiego na temat wieloletniego sporu wokół nominacji dyplomatycznych i sędziowskich oraz relacji z głową państwa.",
+    "claims": "Artykuł twierdzi, że szef MSZ oskarżył prezydenta o blokowanie setek wniosków i ustanowienie się „trzecią izbą parlamentu”, a także skrytykował go za relacje z osobami związanymi z Grzegorzem Braunem. Równocześnie materiał odnosi się do praktyki obsadzania placówek dyplomatycznych przez chargés d'affaires w warunkach braku podpisów prezydenta.",
+    "analysis": "Weryfikacja opiera się na analizie treści artykułu oraz znanych faktach ustrojowych bez użycia zewnętrznej wyszukiwarki internetowej. Część twierdzeń dotyczących decyzji personalnych w MSZ z 2024 roku oraz samego sporu kompetencyjnego znajduje potwierdzenie w praktyce politycznej i wcześniejszych doniesieniach medialnych. Zastrzeżenia budzi jednak zestawienie wyników wyborczych partii rządzących z wynikiem wyborczym prezydenta w celu wykazania legitymacji politycznej, co pomija odmienną specyfikację obu rodzajów wyborów. Tytuł artykułu zawiera silne uproszczenie i ładunek emocjonalny, przypisując ministrowi sformułowanie o „obalaniu rządu”, podczas gdy w samej wypowiedzi mowa była o tym, jak prezydent „zdefiniował swoją rolę”. Artykuł wykazuje cechy jednostronności, ponieważ nie uwzględnia argumentacji Kancelarii Prezydenta ani konstytucyjnych podstaw prerogatyw głowy państwa w zakresie polityki zagranicznej.\n\nW tekście brakuje również szerszego kontekstu prawnego dotyczącego procedury współdziałania rządu i prezydenta, co utrudnia czytelnikowi obiektywną ocenę sytuacji. Wypowiedzi ministra dotyczące zapraszania określonych środowisk do Pałacu Prezydenckiego zostały przytoczone bez pogłębionej weryfikacji faktograficznej na temat udziału tych osób w ciałach doradczych. Z tego względu część tez ma charakter czysto polemiczny i wpisuje się w bieżący spór polityczny. Oceniając materiał, należy brać pod uwagę brak pełnego dostępu do stanowisk obu stron konfliktu w samej treści artykułu.",
+    "verdict": "Artykuł poprawnie relacjonuje wypowiedzi ministra spraw zagranicznych, lecz zawiera uproszczony i nacechowany emocjonalnie nagłówek oraz pomija szerszy kontekst konstytucyjny sporu kompetencyjnego.",
+    "references": []
+  },
+  {
     "id": "5c628af2",
     "date": "2026-12-11",
     "analyzed_at": "2026-12-11T09:58:34+01:00",
