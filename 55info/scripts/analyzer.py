@@ -876,6 +876,22 @@ def write_outputs(articles: list[dict]) -> None:
             d.rmdir()
 
 
+def report(text: str) -> None:
+    """Informuje na Discordzie, dlaczego nie powstała analiza."""
+    webhook = os.environ.get("DISCORD_WEBHOOK_URL")
+    if not webhook:
+        log("[DISCORD] brak sekretu DISCORD_WEBHOOK_URL")
+        return
+    details = "\n".join(dict.fromkeys(extras.ERRORS[-5:]))
+    try:
+        requests.post(webhook, timeout=15, json={
+            "content": f"ℹ️ 55info: {text}\n{details}"[:1990], "allowed_mentions": {"parse": []},
+        }).raise_for_status()
+        log("[DISCORD] wysłano raport")
+    except Exception as exc:
+        log(f"[DISCORD] nie udało się wysłać: {type(exc).__name__} {getattr(getattr(exc, 'response', None), 'status_code', '')}")
+
+
 def notify_discord(pr_url: str) -> None:
     webhook = os.environ.get("DISCORD_WEBHOOK_URL")
     summary_path = os.environ.get("SUMMARY_FILE")
@@ -929,10 +945,14 @@ def main() -> int:
         article = pick_article(articles, processed)
         if not article:
             log("Brak nowych artykułów do analizy.")
+            report("brak nowych artykułów do analizy.")
             return 0
 
         result, reason = analyze(article)
         if not result:
+            report(f"nie powstała analiza „{article['original_title'][:150]}”. " + (
+                "Odpowiedź modelu nie przeszła walidacji lub recenzji." if reason == "invalid"
+                else "Brak źródeł z wyszukiwarki, brak recenzenta lub limit/błąd API."))
             if reason == "invalid":
                 prev = processed.get(norm_url(article["source_url"]), {})
                 mark(
