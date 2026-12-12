@@ -5,6 +5,7 @@ from urllib.parse import unquote
 import requests
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+ERRORS = []  # ostatnie błędy, trafiają do raportu na Discordzie
 SEARCHERS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
 WRITERS = ["qwen/qwen3.8-27b", "openai/gpt-oss-120b"]
 REVIEWERS = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"]
@@ -16,6 +17,7 @@ def groq(model, prompt, search=False, max_tokens=4096):
     """Zwraca message (dict) albo None. Nigdy nie rzuca wyjątku i nie czeka w nieskończoność."""
     key = os.environ.get("GROQ_API_KEY")
     if not key:
+        ERRORS.append("brak sekretu GROQ_API_KEY")
         return None
     body = {"model": model, "messages": [{"role": "user", "content": prompt}],
             "temperature": 0.2, "max_completion_tokens": max_tokens}
@@ -27,6 +29,7 @@ def groq(model, prompt, search=False, max_tokens=4096):
             if r.status_code == 200:
                 return r.json()["choices"][0]["message"]
             print(f"[GROQ] {model}: {r.status_code} {r.text[:200]}", flush=True)
+            ERRORS.append(f"{model}: HTTP {r.status_code} {r.text[:120]}")
             if r.status_code != 429 and r.status_code < 500:
                 return None
             time.sleep(min(float(r.headers.get("retry-after") or 10), 60))
@@ -56,6 +59,8 @@ def groq_research(prompt, own_url):
         if sources:
             notes = re.sub(r"【[^】]*】", "", notes)
             return {"notes": notes[:6000], "sources": sources, "grounded": True}
+        ERRORS.append(f"{model}: odpowiedział, ale nie znaleziono adresów źródeł")
+        print(f"[GROQ] brak URL-i w executed_tools: {raw[:600]}", flush=True)
     return None
 
 
