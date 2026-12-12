@@ -193,6 +193,17 @@ footer a{text-decoration:none}footer a:hover{color:var(--ac)}
 @media(max-width:560px){#a11y span,.btn.dc span.t,.btn.home span.t{display:none}.sel{max-width:none;flex:1 1 8rem}.hero{padding-top:1.6rem}}
 @media(pointer:coarse){.btn,.ch{min-height:2.75rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.fab{position:fixed;z-index:35;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));height:3.4rem;padding:0 1.4rem;border:0;border-radius:99px;background:var(--ac);color:#fff;font:700 .95rem var(--mo);cursor:pointer;box-shadow:0 10px 30px -8px var(--ac);transition:transform .18s cubic-bezier(.3,1.8,.5,1)}
+.fab:hover{transform:scale(1.07) rotate(-2deg)}.fab:active{transform:scale(.94)}
+body{padding-bottom:4.5rem}
+.reel{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:1rem;background:rgba(0,0,0,.86)}
+.win{width:min(34rem,100%);height:18rem;overflow:hidden;border:2px solid var(--ac);border-radius:20px;background:var(--pn);-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.win div{height:6rem;display:flex;align-items:center;justify-content:center;padding:0 1.2rem;text-align:center;font:700 1.05rem/1.35 var(--sf);color:var(--hi);overflow:hidden}
+.win div.hit{color:var(--ac);animation:pop .5s cubic-bezier(.3,2,.5,1)}
+@keyframes pop{50%{transform:scale(1.14)}}
+.art.in{animation:land .55s cubic-bezier(.2,1.4,.4,1)}@keyframes land{from{opacity:0;transform:scale(.94) translateY(14px)}}
+.wk{display:flex;flex-wrap:wrap;gap:1rem}.wk figure{margin:0;width:min(15rem,100%)}.wk img{width:100%;height:13rem;object-fit:cover;border-radius:12px}.wk figcaption{font-size:.75rem;color:var(--mu);margin-top:.35rem}.wk figcaption>a:first-child{display:block;font-size:.95rem;color:var(--ac)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -219,7 +230,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ac)}
     <section class="hero">
       <div class="eb">my55.pl <em>/55info</em></div>
       <h1>Sprawdzamy, co <em>piszą</em> w sieci</h1>
-      <p class="lead-p">Viralowe newsy i wypowiedzi polityków pod lupą. Analizę przygotowuje AI na podstawie wyszukiwania w Google, a człowiek zatwierdza ją przed publikacją. Oddzielamy fakty od clickbaitu.</p>
+      <p class="lead-p">Viralowe newsy i wypowiedzi polityków pod lupą. Analizę przygotowuje kilka modeli AI z wyszukiwarką internetową: jeden szuka, drugi pisze, trzeci sprawdza. Część analiz publikuje się bez udziału człowieka. Oddzielamy fakty od clickbaitu.</p>
       <div class="stats" id="stats" aria-live="polite"></div>
     </section>
 
@@ -251,9 +262,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--ac)}
 </main>
 
 <footer><div class="wrap">
-  <span>my55.pl/55info — prowadzone przez 55nowy · analizy AI zatwierdzane przez człowieka</span>
+  <span>my55.pl/55info — prowadzone przez 55nowy · analizy tworzone przez AI, mogą zawierać błędy</span>
   <nav><a href="/">Strona główna</a><a href="feed.xml">RSS</a><a href="https://discord.gg/sXFHZYu6Px" target="_blank" rel="noopener noreferrer">Discord</a></nav>
 </div></footer>
+<button class="fab" id="spin" type="button">🎲 Losuj analizę</button>
 
 <script>
 const $=s=>document.querySelector(s),T0=document.title;
@@ -273,7 +285,7 @@ const DISCORD="https://discord.gg/sXFHZYu6Px";
 const FORM_ENDPOINT="";
 const PAGE=12;
 const CATS={good:"Wiarygodne",mid:"Manipulacja / clickbait",bad:"Dezinformacja"};
-const TAGS={polityka:"Polityka","wypowiedź":"Wypowiedź polityka",viral:"Viral"};
+const TAGS={trend:"Na topie",manipulacja:"Możliwa manipulacja",sport:"Sport",rozrywka:"Influencerzy i rozrywka",tech:"Technologie","świat":"Świat",polityka:"Polityka","wypowiedź":"Wypowiedź polityka",viral:"Viral"};
 const catOf=p=>p>=75?"good":p>=40?"mid":"bad";
 
 /* ===== czytelność (wspólne ustawienia my55_pl_prefs_v1) ===== */
@@ -387,14 +399,16 @@ function detail(a){
    (a.claims?'<section><h3>1. O czym pisze artykuł</h3>'+paras(a.claims)+'</section>':'')+
    '<section><h3>2. Weryfikacja 55info</h3>'+paras(a.analysis)+'</section>'+
    '<div class="vd"><h3>Werdykt</h3><p>'+esc(a.verdict)+'</p></div>'+
+   wikiHtml(a)+
    (a.refs.length?'<section class="refs"><h3>Źródła weryfikacji</h3><ul>'+a.refs.map(r=>'<li><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer"><b>'+esc(r.title)+'</b><span>'+esc(r.url)+'</span></a></li>').join("")+'</ul></section>':'')+
-   '<div class="foot-art"><div class="acts"><button class="btn" id="cp" type="button" data-u="'+esc(shareUrl)+'">Kopiuj link do analizy</button></div>'+
-   '<div class="disc"><b>Analiza wygenerowana przez AI, zatwierdzona przez człowieka — może zawierać błędy.</b>'+(meta.length?'<br>'+meta.join(" · "):'')+'</div>'+
+   '<div class="foot-art"><div class="acts"><button class="btn" id="cp" type="button" data-u="'+esc(shareUrl)+'">Kopiuj link do analizy</button><button class="btn dc" id="ig" type="button">Udostępnij grafikę na Instagram</button></div>'+
+   '<div class="disc"><b>'+(a.auto?'Opublikowano automatycznie, bez sprawdzenia przez człowieka':'Analiza wygenerowana przez AI')+' — może zawierać błędy.</b>'+(meta.length?'<br>'+meta.join(" · "):'')+'</div>'+
    '<details class="rep"><summary>Znalazłeś błąd? Zgłoś poprawkę</summary><form id="rf" novalidate><label class="note" for="rm">Co jest nieprawdziwe lub brakuje?</label><textarea class="field" id="rm" name="msg" maxlength="2000" placeholder="Opisz błąd i, jeśli możesz, podaj źródło potwierdzające."></textarea><input class="field" id="rl" name="link" type="url" placeholder="Link do źródła (opcjonalnie)" maxlength="500"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="acts"><button class="btn" type="submit">Wyślij zgłoszenie</button></div><div class="st2" id="rs" aria-live="polite"></div></form></details></div>'}
 
 function wireDetail(a){
   const cp=$("#cp");
   cp.onclick=async()=>{const u=cp.dataset.u;try{await navigator.clipboard.writeText(u);cp.textContent="Skopiowano ✓"}catch(_){window.prompt("Skopiuj link:",u)}setTimeout(()=>{cp.textContent="Kopiuj link do analizy"},2000)};
+  wireShare(a);
   $("#rf").onsubmit=async e=>{
     e.preventDefault();const f=e.target,st=$("#rs"),msg=f.msg.value.trim(),link=f.link.value.trim();
     if(f.website.value)return;
@@ -411,10 +425,68 @@ function wireDetail(a){
 function route(){
   const m=/^#a-([\w-]+)$/.exec(location.hash),a=m&&DATA.find(x=>x.id===m[1]);
   if(a){
-    $("#art").className="art "+a.cat;$("#art").innerHTML=detail(a);wireDetail(a);
+    $("#art").className="art "+a.cat;$("#art").innerHTML=detail(a);wireDetail(a);countUp(a);$("#art").classList.remove("in");void $("#art").offsetWidth;$("#art").classList.add("in");
     $("#list").hidden=true;$("#detail").hidden=false;document.title=a.title+" — 55info | my55.pl";window.scrollTo(0,0)}
   else{$("#detail").hidden=true;$("#list").hidden=false;document.title=T0}}
 addEventListener("hashchange",route);
+
+/* ===== Wikipedia, losowanie, grafika ===== */
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const localImg=u=>/^img\/[\w.-]+$/.test(u||"")?u:"";
+function wikiHtml(a){
+  const w=(Array.isArray(a.wiki)?a.wiki:[]).filter(x=>x&&safeUrl(x.url));
+  if(!w.length)return"";
+  return '<section><h3>Dowiedz się więcej</h3><div class="wk">'+w.map(x=>'<figure>'+(localImg(x.image)?'<img src="'+esc(x.image)+'" alt="'+esc(x.name)+'" loading="lazy">':'')+'<figcaption><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.name)+' w Wikipedii</a>'+(safeUrl(x.image_page)?'<a href="'+esc(x.image_page)+'" target="_blank" rel="noopener noreferrer">Zdjęcie: '+esc(x.credit)+'</a>':'')+'</figcaption></figure>').join("")+'</div></section>'}
+
+$("#spin").onclick=()=>{
+  const pool=DATA.filter(a=>"#a-"+a.id!==location.hash),L=pool.length?pool:DATA;if(!L.length||$(".reel"))return;
+  const any=()=>L[Math.random()*L.length|0],win=any();
+  if(calm){location.hash="a-"+win.id;return}
+  const o=document.createElement("div");o.className="reel";
+  o.innerHTML='<div class="win"><div class="strip" style="height:auto;display:block;padding:0">'+[...Array.from({length:24},any),win,any()].map(a=>'<div>'+esc(a.title)+'</div>').join("")+'</div></div>';
+  document.body.append(o);
+  const st=o.querySelector(".strip"),hit=st.children[24],end=()=>{o.remove();location.hash="a-"+win.id};
+  st.animate([{transform:"translateY(0)"},{transform:"translateY("+-(hit.offsetTop-st.children[1].offsetTop)+"px)"}],{duration:2200,easing:"cubic-bezier(.12,.7,.1,1)",fill:"forwards"}).onfinish=()=>{hit.classList.add("hit");navigator.vibrate&&navigator.vibrate(40);setTimeout(end,650)}};
+
+function countUp(a){
+  const r=$("#art .ring"),t=r&&r.querySelector("span");if(!t||calm)return;
+  const t0=performance.now(),step=now=>{const k=Math.min(1,(now-t0)/900),v=Math.round(a.percent*(1-Math.pow(1-k,3)));r.style.setProperty("--p",v);t.firstChild.textContent=v+"%";if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+function wrapText(c,text,x,y,w,lh,max){
+  const words=String(text||"").split(/\s+/);let line="",n=0;
+  for(let i=0;i<words.length;i++){
+    const t=line?line+" "+words[i]:words[i];
+    if(c.measureText(t).width>w&&line){
+      if(++n===max){c.fillText(line+"…",x,y);return y+lh}
+      c.fillText(line,x,y);y+=lh;line=words[i]}else line=t}
+  c.fillText(line,x,y);return y+lh}
+
+async function graphic(a,img){
+  await document.fonts.ready;
+  const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;const c=cv.getContext("2d");
+  const col={good:"#4ade80",mid:"#fbbf24",bad:"#ff6b6b"}[a.cat];
+  c.fillStyle="#0c0c0e";c.fillRect(0,0,1080,1350);
+  const top=img?560:120;
+  if(img){const s=Math.max(1080/img.width,520/img.height);c.save();c.beginPath();c.rect(0,0,1080,520);c.clip();c.drawImage(img,(1080-img.width*s)/2,0,img.width*s,img.height*s);c.restore();
+    const w=(a.wiki||[]).find(x=>x.image===a.image);c.fillStyle="rgba(0,0,0,.7)";c.fillRect(0,480,1080,40);c.fillStyle="#fff";c.font="20px Inter,sans-serif";c.fillText("Zdjęcie: "+((w&&w.credit)||"Wikimedia Commons"),30,507,1020)}
+  c.fillStyle=col;c.font="800 150px 'Playfair Display',serif";c.fillText(a.percent+"%",70,top+110);
+  c.font="700 38px Inter,sans-serif";c.fillText(CATS[a.cat],74,top+175);
+  c.fillRect(70,top+205,940*a.percent/100,14);
+  c.fillStyle="#fff";c.font="800 60px 'Playfair Display',serif";
+  const y=wrapText(c,a.title,70,top+310,940,74,4);
+  c.fillStyle="#c4c4cc";c.font="34px Inter,sans-serif";wrapText(c,a.verdict,70,y+20,940,48,img?3:8);
+  c.fillStyle="#ef4444";c.font="700 36px 'Space Mono',monospace";c.fillText("my55.pl/55info",70,1290);
+  c.fillStyle="#a1a1aa";c.font="26px Inter,sans-serif";c.textAlign="right";c.fillText("Ocena przygotowana przez AI",1010,1290);
+  return new Promise(res=>cv.toBlob(res,"image/png"))}
+
+function wireShare(a){
+  const b=$("#ig");let file=null;
+  const img=new Promise(res=>{if(!localImg(a.image))return res(null);const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=a.image});
+  const ready=img.then(i=>graphic(a,i)).then(x=>file=x&&new File([x],"55info-"+a.id+".png",{type:"image/png"}));
+  b.onclick=async()=>{
+    if(!file)await ready;if(!file){b.textContent="Nie udało się utworzyć grafiki";return}
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:a.title});return}catch(e){if(e.name==="AbortError")return}}
+    const l=document.createElement("a");l.href=URL.createObjectURL(file);l.download=file.name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000);b.textContent="Grafika pobrana ✓"}}
 
 /* ===== start ===== */
 async function load(){
