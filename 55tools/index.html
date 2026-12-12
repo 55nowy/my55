@@ -6,6 +6,7 @@
 <title>55tools — symbole, czcionki, emoji i narzędzia | my55.pl</title>
 <meta name="description" content="55tools: symbole i znaki specjalne, generator czcionek oraz emoji do skopiowania jednym kliknięciem.">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <link rel="icon" type="image/png" href="/my55.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -340,6 +341,149 @@ body{--hh:4.4rem}body.intool{--hh:7.4rem}.top .in{position:relative}
 .phd{display:flex;align-items:center;gap:.9rem}.pav{width:4.2rem;height:4.2rem;flex:none;border:1px solid var(--bd);background:var(--ob)}.pav img,.pav canvas{width:100%;height:100%;display:block;image-rendering:pixelated}.phd .pn{margin:0}
 .pstage{min-width:0}.pcard .cpg{gap:.5rem}
 @media(prefers-reduced-motion:reduce){.mc.sk{animation:none}.mc,.mc:hover{transition:none;transform:none}}
+
+/* ===== styl aktualizatora modów (wspólny dla całej strony) ===== */
+:root{--pn2:#1c1c21;--ok:#4ade80;--wr:#fbbf24;--bad:#ff6b6b;--r:14px}
+html[data-theme=light-readable]{--pn2:#f1efef;--ok:#15803d;--wr:#b45309;--bad:#c81e1e}
+body{background-color:var(--bg);background-image:radial-gradient(60rem 26rem at 50% -9rem,var(--ad),transparent 70%),linear-gradient(to right,var(--gl) 1px,transparent 1px),linear-gradient(to bottom,var(--gl) 1px,transparent 1px);background-size:100% 100%,36px 36px,36px 36px}
+.blob{display:none}
+.in,main{max-width:74rem}
+.top{background:color-mix(in srgb,var(--ob) 84%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn{justify-content:center;border-radius:10px;transition:border-color .15s,background .15s,transform .15s,filter .15s}
+.btn.pri:hover{filter:brightness(1.1)}
+.back:hover i{transform:none}
+.pop{border-color:var(--bs);border-radius:var(--r)}
+#hs{padding:0}
+h1{margin:.8rem 0 .7rem;font-size:clamp(2.5rem,6.4vw,4.6rem);line-height:1.04;text-shadow:none}
+h1::before,h1::after{display:none}
+.lead{max-width:34rem;margin:0 0 1.5rem;line-height:1.75;color:var(--mu)}
+.hub h2{display:flex;align-items:center;gap:.8rem;margin:2.4rem 0 1rem;letter-spacing:.06em}
+.hub h2::after{content:"";flex:1;height:1px;background:var(--bd)}
+.tile{position:relative;overflow:hidden;align-items:flex-start;text-align:left;gap:.35rem;padding:1.25rem 1.3rem;border-radius:var(--r);background:var(--ob)}
+.tile::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.tile:hover{border-color:var(--ac);background:var(--pn)}.tile:hover::after{transform:scaleX(1)}
+.tile.ft{border-color:var(--bs);background:linear-gradient(135deg,var(--ad),transparent 70%),var(--ob);box-shadow:inset 4px 0 0 var(--ac)}
+.tile .tn2{font:700 1.3rem var(--sf)}
+.field,.sel,select,textarea,.cf input{border-radius:10px}
+.s,.chips button,.nxg button,.ksh button,.cal button,.k,.mi,.ch,.cpb,.tg,.nxl a,.mcp,.mcv,.kin input[type=color],.mcr input[type=color]{border-radius:10px}
+.card,.tm,.st,.nxc,.hli,.srv,.plc,.mc,.cbig,.kdisp,.ot div,.ckd,.ma,.mshero,.pcard,.side,.chip,.meter,.cv,.lsg a,.fq span,.mu-mr{border-radius:var(--r)}
+.seg button:first-child{border-radius:10px 0 0 10px}.seg button:last-child{border-radius:0 10px 10px 0}
+.composer{border-radius:var(--r) var(--r) 0 0;background:color-mix(in srgb,var(--ob) 90%,transparent);backdrop-filter:blur(12px)}
+.msm button{border-radius:12px}
+#toast{background:var(--ob);border:1px solid var(--bs);color:var(--ink);border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+footer{padding:1.1rem 1rem;text-align:left}
+footer .wrap{max-width:74rem;margin:0 auto;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:1.1rem}footer a{text-decoration:none;color:inherit}footer a:hover{color:var(--ac)}
+.panel{position:relative;overflow:hidden;margin-bottom:1rem;padding:clamp(1.1rem,3.5vw,1.6rem);border:1px solid var(--bs);border-radius:calc(var(--r) + 4px);background:linear-gradient(135deg,var(--ad),transparent 70%),var(--ob)}
+.panel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac)}
+.panel h2{margin:0 0 .6rem;font:800 1.4rem/1.2 var(--sf);color:var(--hi)}
+.panel p{margin:0 0 1rem;line-height:1.65;color:var(--mu)}
+/* aktualizator modów */
+.nwb{position:absolute;top:.9rem;right:1rem;padding:.2rem .6rem;border-radius:99px;background:var(--ac);color:#fff;font:700 .68rem var(--sa);animation:pg 2s infinite}
+.tile.nw .tn2{padding-right:3.6rem}
+.mu-hero .nwb{position:static;display:inline-block;margin-bottom:.7rem}
+.mu-hero h2{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.1}
+.mu-hero p{max-width:44rem}
+.mu-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;list-style:none;margin:1.2rem 0 0;padding:0;counter-reset:s}
+.mu-steps li{position:relative;padding:.65rem .8rem .65rem 2.5rem;border:1px solid var(--bd);border-radius:12px;background:var(--pn);font:700 .8rem var(--sa);color:var(--mu);counter-increment:s;transition:border-color .2s,background .2s,color .2s}
+.mu-steps li::before{content:counter(s);position:absolute;left:.7rem;top:50%;transform:translateY(-50%);width:1.35rem;height:1.35rem;border-radius:50%;display:grid;place-items:center;background:var(--bd);color:var(--hi);font:800 .72rem var(--mo)}
+.mu-steps li.on{border-color:var(--ac);color:var(--hi);background:var(--ad)}.mu-steps li.on::before{background:var(--ac);color:#fff}
+.mu-steps li.done{color:var(--hi)}.mu-steps li.done::before{content:"✓";background:var(--ok);color:#04130a}
+@media(max-width:700px){.mu-steps{grid-template-columns:1fr 1fr}}
+.mu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1rem}.mu-grid .panel{margin:0}
+@media(max-width:900px){.mu-grid{grid-template-columns:1fr}}
+.mu-drop{display:grid;place-items:center;gap:.3rem;padding:1.8rem 1rem;border:2px dashed var(--bs);border-radius:var(--r);background:var(--pn);text-align:center;cursor:pointer;color:var(--mu);transition:border-color .15s,background .15s}
+.mu-drop:hover,.mu-drop.on{border-color:var(--ac);background:var(--ad)}.mu-drop:focus-within{outline:2px solid var(--ac);outline-offset:2px}
+.mu-drop b{font:800 1.15rem var(--sf);color:var(--hi)}.mu-drop input{position:absolute;opacity:0;pointer-events:none}
+.mu-up{width:2.4rem;height:2.4rem;fill:none;stroke:var(--ac);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mu-files{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+.mu-fc{display:inline-flex;align-items:center;gap:.5rem;max-width:100%;padding:.3rem .3rem .3rem .7rem;border:1px solid var(--bd);border-radius:99px;background:var(--pn)}
+.mu-fc b{font:700 .8rem var(--sa);color:var(--hi);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:14rem}.mu-fc small{font:.68rem var(--mo);color:var(--ac)}
+.mu-fc button{all:unset;cursor:pointer;width:1.5rem;height:1.5rem;display:grid;place-items:center;border-radius:50%;color:var(--mu)}.mu-fc button:hover{background:var(--ad);color:var(--hi)}.mu-fc button:focus-visible{outline:2px solid var(--ac)}
+.mu-fld{display:grid;gap:.5rem;margin-top:1.1rem;font:700 .78rem var(--sa);color:var(--mu)}
+.mu-fld .field,.mu-mr .field,.mu-tb .field{margin:0;max-width:none}
+.mu-sr{display:grid;gap:.4rem}
+.mu-sx{display:flex;align-items:center;gap:.7rem;padding:.5rem .6rem;border:1px solid var(--bd);border-radius:12px;background:var(--pn)}
+.mu-ic{flex:none;width:2.6rem;height:2.6rem;border-radius:10px;overflow:hidden;display:grid;place-items:center;border:1px solid var(--bd);background:var(--ob);font:800 1.1rem var(--sf);color:var(--ac)}.mu-ic img{width:100%;height:100%;object-fit:cover}
+.mu-sx div{flex:1;min-width:0}.mu-sx b{display:block;font:700 .9rem var(--sa);color:var(--hi);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mu-sx small{font:.72rem var(--sa);color:var(--mu)}
+.mu-sx .btn{height:2.2rem;padding:0 .7rem;font-size:.72rem}
+.mu-qv{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
+.mu-qv button,.mu-f{all:unset;box-sizing:border-box;cursor:pointer;padding:.35rem .75rem;border:1px solid var(--bd);border-radius:99px;background:var(--pn);font:700 .76rem var(--mo);color:var(--ink);transition:border-color .15s,background .15s}
+.mu-qv button:hover,.mu-f:hover{border-color:var(--ac)}.mu-qv button:focus-visible,.mu-f:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.mu-f[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.mu-lds{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+@media(max-width:480px){.mu-lds{grid-template-columns:1fr}}
+.mu-ld{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:.7rem;padding:.7rem .8rem;border:1px solid var(--bd);border-radius:12px;background:var(--pn);transition:border-color .15s,background .15s}
+.mu-ld i{flex:none;font-style:normal;display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:9px;background:hsl(var(--h) 60% 36%);color:#fff;font:800 .95rem var(--sa)}
+.mu-ld b{display:block;font:700 .92rem var(--sa);color:var(--hi)}.mu-ld small{display:block;font:.72rem/1.35 var(--sa);color:var(--mu)}
+.mu-ld:hover{border-color:var(--ac)}.mu-ld[aria-pressed=true]{border-color:var(--ac);background:var(--ad);box-shadow:0 0 0 1px var(--ac)}.mu-ld:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.mu-ck{display:flex;align-items:center;gap:.6rem;margin-top:1rem;font:.88rem var(--sa);color:var(--ink)}.mu-ck input{accent-color:var(--ac);width:1.1rem;height:1.1rem}
+.mu-bar{height:.45rem;margin-top:1rem;border-radius:99px;background:var(--bd);overflow:hidden}.mu-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--ac),var(--wr));transition:width .3s}
+#mumsg{margin:.7rem 0 0;min-height:1.2rem;font:700 .8rem var(--mo);color:var(--wr)}
+.mu-note{margin:1rem 0 0!important;font-size:.85rem;line-height:1.6;color:var(--mu)}
+.mu-dash{display:flex;align-items:center;gap:1.4rem;margin-bottom:1.2rem}
+.mu-ring{--p:0;flex:none;width:7rem;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--bd) 0)}
+.mu-ring::before{content:"";grid-area:1/1;width:80%;height:80%;border-radius:50%;background:var(--ob)}.mu-ring span{grid-area:1/1;z-index:1;font:800 1.7rem var(--sf);color:var(--hi)}
+.mu-dt h2{margin:0 0 .3rem}.mu-dt p{margin:0}
+@media(max-width:560px){.mu-dash{flex-direction:column;align-items:flex-start}}
+.mu-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.6rem;margin-bottom:1.2rem}
+.mu-res div{padding:.7rem .9rem;border:1px solid var(--bd);border-radius:12px;background:var(--pn)}.mu-res small{display:block;font:.72rem var(--sa);color:var(--mu)}.mu-res b{font:800 1.5rem var(--sf);color:var(--hi)}
+.mu-tb{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.7rem}.mu-fs{display:flex;flex-wrap:wrap;gap:.35rem;flex:1 1 18rem}.mu-tb .field{flex:1 1 12rem;height:2.5rem}
+.mu-bk{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-bottom:.9rem;font:.8rem var(--sa);color:var(--mu)}.mu-bk .btn{height:2.2rem;font-size:.72rem}
+.mu-mr{--c:var(--wr);display:grid;grid-template-columns:2.6rem minmax(0,1fr) minmax(0,16rem);gap:.4rem 1rem;align-items:center;padding:.8rem 1rem;margin-bottom:.5rem;border:1px solid var(--bd);border-left:4px solid var(--c);border-radius:var(--r);background:var(--pn)}
+.mu-mr.good{--c:var(--ok)}.mu-mr.bad{--c:var(--bad)}.mu-mr.mid{--c:var(--wr)}.mu-mr.dep{--c:var(--ac)}
+.mu-mr h3{margin:0;font:700 1rem var(--sf);color:var(--hi);overflow-wrap:anywhere}
+.mu-ch{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.3rem}
+.mu-b{padding:.12rem .5rem;border:1px solid var(--bd);border-radius:99px;font:600 .72rem var(--sa);color:var(--mu)}.mu-b.c{border-color:var(--c);color:var(--c)}.mu-b.w{border-color:var(--wr);color:var(--wr)}.mu-b.e{border-color:var(--bad);color:var(--bad)}
+.mu-mr small{display:block;margin-top:.35rem;font:.78rem/1.55 var(--sa);color:var(--mu);overflow-wrap:anywhere}.mu-mr small a{color:var(--ac)}
+.mu-lk{all:unset;cursor:pointer;color:var(--ac);text-decoration:underline}.mu-lk:focus-visible{outline:2px solid var(--ac)}
+@media(max-width:760px){.mu-mr{grid-template-columns:2.6rem 1fr}.mu-mr>select{grid-column:1/-1}}
+
+/* aktualizator: układ aplikacji */
+.ua{max-width:56rem;margin:0 auto;display:grid;gap:.75rem;padding-bottom:1rem}
+.ua-h h2{margin:0;font:700 1.3rem var(--sa);color:var(--hi)}
+.ua-c,.ua-help{border:1px solid var(--bd);border-radius:var(--r);background:var(--ob);padding:1rem;min-width:0}
+.ua-c h3{margin:0;font:700 .95rem var(--sa)}.ua-c small{color:var(--mu);font:.75rem/1.5 var(--sa)}
+.ua-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;align-items:start}
+.ua-g>.ua-c{display:grid;gap:.7rem}@media(max-width:760px){.ua-g{grid-template-columns:1fr}}
+.ua .field{margin:0;max-width:none;width:100%;height:2.7rem}
+.ua .mu-drop{padding:1.1rem}.ua .mu-files{margin:0}.ua .mu-ck{margin:0}.ua .mu-bar{margin:0}.ua #mumsg{margin:0}.ua #mumsg:empty{display:none}
+.ua-link{all:unset;cursor:pointer;color:var(--ac);font:.8rem var(--sa);justify-self:start}.ua-link:focus-visible{outline:2px solid var(--ac)}
+.ua-go{height:3rem;font:700 .95rem var(--sa)}
+.ua-help summary{cursor:pointer;font:700 .9rem var(--sa)}.ua-help li,.ua-help p{font-size:.9rem;line-height:1.6;color:var(--mu)}.ua-help b{color:var(--hi)}.ua-help a{color:var(--ac)}.ua-help code,.ua-help kbd{color:var(--hi);overflow-wrap:anywhere}.ua-help ol{padding-left:1.2rem}.ua-help p{margin:0}
+.mu-seg{display:flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border:1px solid var(--bd);border-radius:12px;background:var(--pn)}
+.mu-seg button{all:unset;box-sizing:border-box;flex:1 1 auto;text-align:center;cursor:pointer;padding:.55rem .7rem;border-radius:9px;font:700 .82rem var(--sa);color:var(--mu)}
+.mu-seg button[aria-pressed=true]{background:var(--ac);color:#fff}.mu-seg button:disabled{opacity:.3;cursor:not-allowed}.mu-seg button:focus-visible{outline:2px solid var(--ac)}
+.ua .mu-ring{width:4.5rem}.ua .mu-ring span{font-size:1.1rem}
+.ua .mu-mr{grid-template-columns:2.6rem minmax(0,1fr) minmax(0,13rem)}.mu-sel{display:grid;gap:.3rem}.ua .mu-sel .field{height:2.3rem;font-size:.82rem}
+.ua-dl{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:.5rem;padding:.7rem 0 calc(.2rem + env(safe-area-inset-bottom,0px));margin-top:.8rem;background:var(--ob);border-top:1px solid var(--bd)}
+.ua-dl .mu-seg{flex:1 1 100%}.ua-dl #mudl{flex:1 1 12rem}
+@media(max-width:760px){.ua .mu-mr{grid-template-columns:2.6rem 1fr}.mu-sel{grid-column:1/-1}}
+
+/* aktualizator v2: szeroki układ */
+main:has(#p-modup:not([hidden])){max-width:108rem}
+.ua{max-width:none;gap:1rem}.ua-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.7rem}.ua-h h2{font-size:1.7rem}.ua-h div{display:flex;flex-wrap:wrap;gap:.5rem}
+.ua-dlg{width:min(44rem,94vw);max-height:85dvh;padding:1.4rem;border:1px solid var(--bs);border-radius:var(--r);background:var(--ob);color:var(--ink);line-height:1.65}.ua-dlg::backdrop{background:rgba(0,0,0,.7)}.ua-dlg form{display:flex;justify-content:space-between;align-items:center;gap:1rem}.ua-dlg li,.ua-dlg p{color:var(--mu)}.ua-dlg li b,.ua-dlg p b,.ua-dlg code,.ua-dlg kbd{color:var(--hi);overflow-wrap:anywhere}.ua-dlg a{color:var(--ac)}.ua-dlg details{border-top:1px solid var(--bd);padding:.8rem 0}.ua-dlg summary{cursor:pointer;font-weight:700}
+.ua-w,.ua-side{display:grid;gap:1rem;align-items:start;min-width:0}.ua-side{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:stretch}
+.ua-side>.ua-c,.ua-res{display:flex;flex-direction:column;gap:.8rem;padding:1.3rem}
+.ua-src .mu-drop{flex:1;min-height:19rem;align-content:center;border-width:3px;background:var(--ad);gap:.7rem}.ua-src .mu-drop b{font-size:1.5rem}.ua-src .mu-up{width:4.5rem;height:4.5rem}
+.ua-w.has{grid-template-columns:minmax(0,1fr) 25rem}.has .ua-side{grid-template-columns:1fr;position:sticky;top:calc(var(--hh) + .5rem);max-height:calc(100dvh - var(--hh) - 1rem);overflow:auto}.has .ua-src .mu-drop{min-height:9rem;flex:none}.has .ua-src .mu-up{width:2.5rem;height:2.5rem}.has .ua-src .mu-drop b{font-size:1.1rem}
+.ua-sum{text-align:center}.ua .ua-sum .mu-ring{width:12rem;align-self:center}.ua .ua-sum .mu-ring span{font-size:2.6rem}.ua-sum h2,.ua-sum p{margin:0}.ua-sum p{color:var(--mu);line-height:1.5}
+.ua-pk{display:grid;gap:.4rem;text-align:left}.ua-pk button,.ua-fl button{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--bd);border-radius:12px;background:var(--pn);font-family:var(--sa);transition:border-color .15s}
+.ua-pk button{display:flex;justify-content:space-between;gap:.6rem;padding:.75rem .9rem}.ua-pk b{font-size:.92rem}.ua-pk span{font-size:.8rem;color:var(--mu)}
+.ua-pk button[aria-pressed=true],.ua-fl button[aria-pressed=true]{border-color:var(--ac);background:var(--ad);box-shadow:inset 0 0 0 1px var(--ac)}.ua-pk button:hover,.ua-fl button:hover{border-color:var(--ac)}.ua-pk button:focus-visible,.ua-fl button:focus-visible{outline:2px solid var(--hi)}
+.ua-2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.ua-res h4{margin:.3rem 0 -.3rem;font:700 .9rem var(--sa);color:var(--mu)}
+.ua-fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem}.ua-fl button{padding:.8rem 1rem}.ua-fl b{display:block;font:700 1.7rem/1.2 var(--sa);color:var(--hi)}.ua-fl span{font-size:.9rem;color:var(--ink)}
+.ua-res .mu-bk{margin:0}.ua .ua-res .mu-mr{grid-template-columns:3rem minmax(0,1fr) minmax(0,15rem);padding:1rem 1.1rem;gap:.6rem 1.1rem;margin-bottom:.7rem}.ua-res .mu-mr .mu-ic{width:3rem;height:3rem}.ua-res .mu-mr h3{font:700 1.08rem var(--sa)}.ua-res .mu-mr small{font-size:.85rem}.ua-res .mu-b{font-size:.8rem}
+@media(max-width:1100px){.ua-w.has{grid-template-columns:1fr}.has .ua-side{order:-1;position:static;max-height:none}}
+@media(max-width:760px){.ua-side{grid-template-columns:1fr}.ua-src .mu-drop{min-height:13rem}.ua .ua-res .mu-mr{grid-template-columns:3rem 1fr}}
+.ua-acts{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}.ua-mini{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.45rem .75rem;border:1px solid var(--bd);border-radius:9px;background:var(--ob);font:700 .8rem var(--sa);color:var(--ink)}.ua-mini:hover,.ua-mini[aria-expanded=true]{border-color:var(--ac);background:var(--ad)}.ua-mini:focus-visible{outline:2px solid var(--ac)}.ua-mini:disabled{opacity:.4}
+.ua-x{grid-column:1/-1;display:grid;gap:.5rem;justify-items:start;padding-top:.7rem;border-top:1px solid var(--bd);font:.88rem/1.55 var(--sa)}.ua-x p{margin:0}.ua-x a{color:var(--ac)}
+.ua-alt{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;width:100%;padding:.55rem .7rem;border:1px solid var(--bd);border-radius:12px;background:var(--ob)}.ua-alt>div{flex:1 1 12rem;min-width:0}.ua-alt b{display:block;font:700 .92rem var(--sa)}.ua-alt small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mu)}
+.mu-mr.off>.mu-ic,.mu-mr.off h3{opacity:.45}
+.ua-lack{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.6rem;padding:.55rem .7rem;border:1px solid var(--wr);border-radius:10px;font:.85rem var(--sa);color:var(--wr)}
+.mu-mr.dep{--c:#60a5fa;border-color:rgba(96,165,250,.4)}html[data-theme=light-readable] .mu-mr.dep{--c:#1d4ed8}
+#mudmsg{margin:0;font:700 .85rem var(--sa);color:var(--wr)}#mudmsg:empty{display:none}#mudw{height:.7rem;margin:0;flex:none}
 </style>
 </head>
 <body>
@@ -350,7 +494,7 @@ body{--hh:4.4rem}body.intool{--hh:7.4rem}.top .in{position:relative}
     <a class="logo" href="/" title="my55.pl — strona główna"><img src="/my55.png" alt="my55" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><b hidden>my55</b></a>
     <div class="act"><button class="btn" id="a11y" type="button" aria-haspopup="dialog" aria-expanded="false" title="Czytelność"><b>Aa</b><span>Czytelność</span></button>
       <a class="btn dc" href="https://discord.gg/sXFHZYu6Px" target="_blank" rel="noopener">Discord <span>↗</span></a>
-      <a class="btn back" href="/" aria-label="Wróć na stronę główną"><i>←</i><span>Strona główna</span></a>
+      <a class="btn back" href="/" aria-label="Wróć na stronę główną"><i>⌂</i><span>Strona główna</span></a>
     </div>
   </div>
   
@@ -360,11 +504,7 @@ body{--hh:4.4rem}body.intool{--hh:7.4rem}.top .in{position:relative}
 </div></header>
 
 <main>
-  <div class="hs" id="hs">
-    <div class="eb">my55.pl <em>/55tools</em></div>
-    <h1 data-t="55tools">55tools</h1>
-    <p class="lead">Wybierz narzędzie. Wszystko działa w przeglądarce.</p>
-  </div>
+  <div class="hs" id="hs"></div>
 
   
 
@@ -556,13 +696,67 @@ Filip</textarea><label>Akcja <select class="field sel" id="zlq"><option value="w
   <section id="p-tglos" class="pane" hidden><div class="pg"><div class="pc"><label>Częstotliwość: <b id="sfv">440 Hz</b><input type="range" id="sfr" min="60" max="8000" value="440"></label><label>Głośność: <b id="svv">20%</b><input type="range" id="svol" min="1" max="100" value="20"></label><label>Kształt fali <select class="field sel" id="stype"><option value="sine">sinus</option><option value="square">prostokąt</option><option value="triangle">trójkąt</option><option value="sawtooth">piła</option></select></label><div class="row2"><button class="btn pri" data-sp="-1" type="button">◀ Lewy</button><button class="btn pri" data-sp="0" type="button">Oba</button><button class="btn pri" data-sp="1" type="button">Prawy ▶</button><button class="btn" id="sstop" type="button">■ Stop</button></div><div class="codes" id="smsg"></div><span>Zacznij od niskiej głośności, żeby nie uszkodzić słuchu ani głośników.</span></div></div></section>
   <section id="p-tpiks" class="pane" hidden><p class="codes dsc">Ekran zmienia kolor po kliknięciu lub spacji: czarny, biały, czerwony, zielony, niebieski i inne. Szukaj punktów, które nie zmieniają koloru albo świecą na stałe. Esc wychodzi, strzałka w lewo cofa.</p><button class="btn pri" id="pxgo" type="button">▶ Start (pełny ekran)</button></section>
 
+  <section id="p-modup" class="pane" hidden><div class="ua">
+    <div class="ua-h"><h2>Aktualizator modów</h2><div><button class="btn" type="button" data-dlg="muhelp">Poradnik instalacji</button><button class="btn" type="button" data-dlg="mufaq">Pytania i odpowiedzi</button></div></div>
+    <dialog class="ua-dlg" id="muhelp"><form method="dialog"><h3>Jak wgrać mody do Minecrafta?</h3><button class="btn">Zamknij</button></form><ol>
+        <li><b>Zainstaluj loader</b> dla swojej wersji: <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">Fabric</a>, <a href="https://files.minecraftforge.net/" target="_blank" rel="noopener">Forge</a>, <a href="https://neoforged.net/" target="_blank" rel="noopener">NeoForge</a> lub <a href="https://quiltmc.org/en/install/" target="_blank" rel="noopener">Quilt</a>. Uruchom grę raz i zamknij.</li>
+        <li><b>Otwórz folder gry.</b> Windows: <kbd>Win</kbd>+<kbd>R</kbd>, wpisz <code>%appdata%\.minecraft</code>. macOS: <code>~/Library/Application Support/minecraft</code>. Linux: <code>~/.minecraft</code>.</li>
+        <li><b>Wgraj mody.</b> Rozpakuj paczkę i przenieś pliki .jar do folderu <code>mods</code> (jeśli go nie ma, utwórz). Stare mody najpierw usuń.</li>
+        <li><b>Graj.</b> W launcherze wybierz profil loadera.</li>
+      </ol>
+      <p><b>Plik .mrpack:</b> zaimportuj go w Modrinth App lub Prism Launcher.<br><b>Serwer:</b> zainstaluj serwer z tym samym loaderem, wrzuć pliki z <code>serwer/mods</code> do jego folderu <code>mods</code> i zrestartuj.</p>
+    </dialog>
+    <dialog class="ua-dlg" id="mufaq"><form method="dialog"><h3>Pytania i odpowiedzi</h3><button class="btn">Zamknij</button></form><details><summary>Jak działa podział na klient i serwer?</summary><p>Każdy mod należy do jednej grupy: <b>tylko klient</b> (grafika, interfejs, np. Sodium), <b>tylko serwer</b> albo <b>klient i serwer</b> (nowe bloki, moby, biblioteki). Paczka klienta to mody „tylko klient” i wspólne, paczka serwera to „tylko serwer” i wspólne. Stronę odczytujemy z pliku moda i danych Modrinth, a w razie błędu zmienisz ją na liście.</p></details><details><summary>Czym różni się .jar, .zip i .mrpack?</summary><p><b>.jar</b> to jeden mod, wrzucasz go do folderu <code>mods</code>. <b>.zip</b> to zwykłe archiwum z wieloma plikami, trzeba je rozpakować. <b>.mrpack</b> to paczka w formacie Modrinth: zawiera listę modów do pobrania i ustawienia, a launcher (Modrinth App, Prism) instaluje całość sam.</p></details><details><summary>Dlaczego mod ma „Brak wersji”?</summary><p>Autor nie wydał go jeszcze na wybraną wersję gry lub loader. Możesz go pominąć, wybrać zamiennik albo poczekać.</p></details><details><summary>Co znaczy „Nierozpoznany”?</summary><p>Tego pliku nie ma w Modrinth (np. pochodzi z CurseForge albo był zmieniany). Zostaje bez zmian i trafia do obu paczek, więc sprawdź go ręcznie.</p></details><details><summary>Co to są zależności?</summary><p>Biblioteki, bez których inny mod nie działa, np. Fabric API. Zostaw włączone ich dodawanie.</p></details><details><summary>Który loader wybrać?</summary><p>Ten, na którym działa większość Twoich modów. Fabric jest lekki, Forge obsługuje stare wersje, NeoForge to jego następca, a Quilt uruchamia też mody Fabric.</p></details><details><summary>Gra nie startuje po aktualizacji. Co robić?</summary><p>Sprawdź, czy masz właściwy loader i wersję gry, czy nie został stary mod w <code>mods</code> i czy nie brakuje zależności. Nazwa winnego moda zwykle jest w logu.</p></details><details><summary>Czy moje pliki są gdzieś wysyłane?</summary><p>Nie. Do Modrinth trafiają sumy SHA-1 i wpisane wyszukiwania, a nowe mody pobierasz z jego serwerów.</p></details><details><summary>Czy mój świat jest bezpieczny?</summary><p>Przed zmianą wersji gry zrób kopię folderu <code>saves</code> (na serwerze folderu świata). Starszej wersji świat może już nie otworzyć.</p></details></dialog>
+    <div class="ua-w" id="uaw">
+      <div class="ua-c ua-res" id="muout" hidden>
+        <h4>Status</h4><div class="ua-fl" id="muf" role="group" aria-label="Filtr statusu"></div>
+        <h4>Gdzie działa mod</h4><div class="ua-fl" id="musf" role="group" aria-label="Filtr strony"></div>
+        <input class="field" id="muft" type="search" placeholder="Szukaj na liście…" aria-label="Filtruj po nazwie">
+        <div class="mu-bk"><span>Dla wszystkich:</span><button class="btn" data-b="upd" type="button">Zaktualizuj</button><button class="btn" data-b="keep" type="button">Zostaw stare</button><button class="btn" data-b="alt" type="button">Alternatywy</button><button class="btn" data-b="skip" type="button">Pomiń brakujące</button></div>
+        <div class="ua-add"><input class="field" id="muadd" type="search" placeholder="＋ Dodaj mod do tej paczki (np. Jade, JEI)…" autocomplete="off" aria-label="Dodaj mod do paczki"><div class="mu-sr" id="muaddr"></div></div>
+        <button class="btn" type="button" id="muundo" hidden></button>
+        <div id="mulist"></div>
+      </div>
+      <aside class="ua-side">
+        <div class="ua-c ua-sum" id="musm" hidden>
+          <div class="mu-ring" id="muring"><span id="mupct">0%</span></div><h2 id="muttl">Wynik</h2><p id="musub"></p>
+          <div class="ua-pk" id="muside" role="group" aria-label="Co pobrać"></div>
+          <button class="btn pri ua-go" id="mudl" type="button">Pobierz</button>
+          <div class="mu-bar" id="mudw" hidden><i id="mudbar"></i></div>
+          <p id="mudmsg" role="status" aria-live="polite"></p>
+          <p class="mu-note" id="mufin" role="status" style="margin:0!important"></p>
+          <div class="ua-2"><button class="btn" id="murp" type="button">Raport</button><button class="btn" id="mucp" type="button">Kopiuj listę</button></div>
+        </div>
+        <div class="ua-c ua-src"><h3>1. Twoje mody</h3>
+          <label class="mu-drop" id="mudrop"><svg class="mu-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Upuść tutaj mody lub paczkę</b><span>albo kliknij, żeby wybrać pliki .jar, .zip, .mrpack</span><input type="file" id="mufi" accept=".zip,.mrpack,.jar" multiple></label>
+          <div class="mu-files" id="mufl" hidden></div>
+          <input class="field" id="musq" type="search" placeholder="Dodaj mod po nazwie…" autocomplete="off" aria-label="Szukaj moda do dodania">
+          <div class="mu-sr" id="musr"></div>
+          <button class="ua-link" id="mugs" type="button">Pełna wyszukiwarka</button>
+        </div>
+        <div class="ua-c ua-tgt"><h3>2. Cel</h3>
+          <select class="field" id="mumc" aria-label="Wersja Minecrafta"></select>
+          <div class="mu-seg" id="mulds" role="group" aria-label="Mod loader"><button type="button" data-l="fabric">Fabric</button><button type="button" data-l="neoforge">NeoForge</button><button type="button" data-l="forge">Forge</button><button type="button" data-l="quilt">Quilt</button></div>
+          <small id="mulh"></small>
+          <label class="mu-ck"><input type="checkbox" id="mudeps" checked> Dodaj wymagane zależności</label>
+          <button class="btn pri ua-go" id="mugo" type="button">Sprawdź mody</button>
+          <div class="mu-bar" id="mubw" hidden><i id="mubar"></i></div>
+          <p id="mumsg" role="status" aria-live="polite"></p>
+        </div>
+      </aside>
+    </div>
+  </div></section>
+
   <div class="composer" id="composer">
     <div class="info"><div class="big" id="cbig">★</div><div class="codes" id="ccodes">Najedź na znak, aby zobaczyć kod</div></div>
     <div class="cf"><input id="cin" type="text" placeholder="Klikane znaki zbierają się tutaj" autocomplete="off" aria-label="Zebrane znaki"><button class="btn pri" id="ccopy" type="button">Kopiuj</button><button class="btn" id="cclr" type="button">Wyczyść</button></div>
   </div>
 </main>
 <div id="pxo" hidden style="position:fixed;inset:0;z-index:200;cursor:pointer"><span style="position:absolute;left:1rem;top:1rem;font:700 1rem var(--mo);color:#fff;mix-blend-mode:difference;animation:fo 4s forwards"></span></div>
-<footer>my55.pl — prowadzone przez 55nowy</footer>
+<footer><div class="wrap">
+  <span>my55.pl — prowadzone przez 55nowy</span>
+  <nav><a href="/55info">/55info</a><a href="/55tools">/55tools</a><a href="/km">/km</a><a href="/55bot">/55bot</a><a href="/55nowy">/55nowy</a><a href="/55info/feed.xml">RSS</a></nav>
+</div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1272,7 +1466,7 @@ function mdCard(h,top){const col=Number.isInteger(h.color)?"#"+(h.color&0xffffff
  const ac=mk$("div","mca"),E2=encodeURIComponent(h.title);
  if(/^[\w-]+$/.test(h.slug)&&/^[a-z]+$/.test(h.project_type))ac.append(mdLk("Otwórz w Modrinth","https://modrinth.com/"+h.project_type+"/"+h.slug,"pri","ext"));
  if(h.project_type==="plugin")ac.append(mdLk("SpigotMC","https://www.spigotmc.org/search/?q="+E2),mdLk("Hangar","https://hangar.papermc.io/?q="+E2));else ac.append(mdLk("CurseForge","https://www.curseforge.com/minecraft/search?search="+E2));
- c.append(hd,mk$("p","mcd",h.description||""),tg,st,ac);return c}
+ if(h.project_type==="mod"&&window.MU){const ub=mk$("button","btn","⟳ Do aktualizatora");ub.type="button";ub.onclick=()=>MU.add({id:h.project_id,title:h.title,slug:h.slug,icon:h.icon_url});ac.append(ub)}c.append(hd,mk$("p","mcd",h.description||""),tg,st,ac);return c}
 async function modGo(more){const q=$("#mdq").value.trim(),o=$("#mdo"),mm=$("#mdm"),mb=$("#mdmore"),fa=[],t=$("#mdt").value,l=$("#mdl").value,v=$("#mdv").value;
  if(!more){MDS.off=0;mb.hidden=true;$("#mdx").replaceChildren();mm.textContent="Szukam…";o.replaceChildren(...Array.from({length:6},()=>mk$("div","mc sk")))}else{mb.disabled=true;mb.textContent="Ładuję…"}
  if(t)fa.push(["project_type:"+t]);if(l)fa.push(["categories:"+l]);if(v)fa.push(["versions:"+v]);if(MDS.cat)fa.push(["categories:"+MDS.cat]);
@@ -1291,7 +1485,7 @@ async function modGo(more){const q=$("#mdq").value.trim(),o=$("#mdo"),mm=$("#mdm
  q.oninput=()=>{const n=q.value.trim().length;if(n===0||n>=2)dm()};q.onkeydown=e=>{if(e.key==="Enter"){clearTimeout(mt);modGo()}};$("#mdg").onclick=()=>{clearTimeout(mt);modGo()};$("#mdmore").onclick=()=>modGo(true);
  ["mdt","mdl","mdv","mds"].forEach(i=>$("#"+i).onchange=()=>modGo());
  [["","Wszystkie"],...MCAT].forEach(([k,n])=>{const b=mk$("button","ch",n);b.type="button";b.setAttribute("aria-pressed",String(!k));b.onclick=()=>{MDS.cat=k;[...mc.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b)));modGo()};mc.append(b)});
- const loadV=async()=>{const s=$("#mdv");let L=["1.21.4","1.21.1","1.20.4","1.20.1","1.19.4","1.18.2","1.16.5","1.12.2","1.8.9"];try{const j=await jf("https://api.modrinth.com/v2/tag/game_version");L=j.filter(x=>x.version_type==="release").slice(0,50).map(x=>x.version)}catch(_){}L.forEach(x=>s.append(new Option(x,x)))};
+ const loadV=async()=>{const s=$("#mdv");let L=["1.21.4","1.21.1","1.20.4","1.20.1","1.19.4","1.18.2","1.16.5","1.12.2","1.8.9"];try{const j=await jf("https://api.modrinth.com/v2/tag/game_version");L=j.filter(x=>x.version_type==="release").map(x=>x.version).filter(v=>/^(1\.(8|9|\d\d)|[2-9]\d\.)/.test(v))}catch(_){}L.forEach(x=>s.append(new Option(x,x)))};
  new IntersectionObserver((e,ob)=>{if(e[0].isIntersecting){ob.disconnect();loadV();modGo()}}).observe($("#mdo"))})();
 function skSlim(img){try{const w=img.naturalWidth,h=img.naturalHeight;if(h<w)return false;const f=w/64,c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0);
  const emp=(px,py)=>{let n=0;for(let y=0;y<12;y++){const d=x.getImageData(Math.floor(px*f),Math.floor((py+y)*f),Math.max(1,Math.floor(f)),1).data;let t=true;for(let i=3;i<d.length;i+=4)if(d[i]!==0)t=false;if(t)n++}return n>=11},a=emp(47,20),b=emp(39,52);return a&&b?true:(!a&&!b?false:null)}catch(_){return null}}
@@ -1492,11 +1686,11 @@ const TL=[["Tekst i znaki",[["symbole","★","Symbole","Znaki specjalne do skopi
 ["Generatory",[["hasla","✱","Hasła","Mocne hasła i frazy"],["it","№","Dane IT","PESEL, NIP, REGON, IBAN, dowód"],["nick","@","Nazwy użytkownika","Pomysły na nicki"],["qr","▣","Kody QR","Link, tekst, Wi‑Fi"],["liczby","⚄","Losowe liczby","Zakres, kostki, lotto, lista"]]],
 ["Gry i losowanie",[["kolo","◎","Koło fortuny","Losuj z własnej listy"],["punkty","＋","Punkty drużyn","Licznik wyników, zapis PNG"],["tabela","▤","Tabela drużyn","Liga z wynikami, zapis PNG"],["mapa","⌖","Losowe miejsce","Mapa Google i Wikipedia"]]],
 ["Testy urządzeń",[["tklaw","⌨","Test klawiatury","Sprawdź, czy każdy klawisz działa"],["tmysz","◍","Test myszy","Przyciski, dwuklik i kółko"],["tmik","◉","Test mikrofonu","Poziom i przebieg na żywo"],["tkam","◙","Test kamery","Obraz na żywo, wybór kamery"],["tglos","♪","Test głośników","Dźwięk w lewym i prawym kanale"],["tpiks","▩","Test martwych pikseli","Pełnokolorowa sekwencja ekranu"]]]];
-TL.push(["Minecraft",[["mc","▦","Minecraft HEX","Gradienty, czcionki, tryb prosty i zaawansowany"],["mcemoji","☺","Emoji Minecraft","Symbole do czatu, tabliczek i nazw"],["mody","⛏","Wyszukiwarka Minecraft","Mody, profile graczy (NameMC, LabyMod) i IP serwerów"]]],["",[["swieta","✦","Kalendarz świąt","Święto na każdy dzień roku"],["kalk","⌁","Kalkulator","Działania, volty, waty, przeliczniki, baterie"],["zegar","◷","Zegar i timer","Pełny ekran, stoper, minutnik"]]]);
-const ALL=(()=>{const a=TL.flatMap(([c,x])=>x.map(t=>[...t,c])),i=a.findIndex(t=>t[0]==="mody"),m=a.splice(i,1)[0];a.unshift(m);const e=a.findIndex(t=>t[0]==="emoji");a.splice(e+1,0,["kolory","◐","Kolory HEX","Wybierz kolor i skopiuj HEX, RGB, HSL",""]);return a})(),T=["home",...ALL.map(t=>t[0])],HKW={mody:"namemc labymod laby nick skin gracz ip serwer lista modrinth curseforge plugin datapack minecraft",kolory:"hex rgb hsl kolor paleta color barwa"};
+TL.push(["Minecraft",[["mc","▦","Minecraft HEX","Gradienty, czcionki, tryb prosty i zaawansowany"],["mcemoji","☺","Emoji Minecraft","Symbole do czatu, tabliczek i nazw"],["mody","⛏","Wyszukiwarka Minecraft","Mody, profile graczy (NameMC, LabyMod) i IP serwerów"],["modup","⟳","Aktualizator modów","Paczka .zip lub .mrpack na nową wersję gry i loader"]]],["",[["swieta","✦","Kalendarz świąt","Święto na każdy dzień roku"],["kalk","⌁","Kalkulator","Działania, volty, waty, przeliczniki, baterie"],["zegar","◷","Zegar i timer","Pełny ekran, stoper, minutnik"]]]);
+const ALL=(()=>{const a=TL.flatMap(([c,x])=>x.map(t=>[...t,c])),i=a.findIndex(t=>t[0]==="mody"),m=a.splice(i,1)[0];a.unshift(m);a.unshift(a.splice(a.findIndex(t=>t[0]==="modup"),1)[0]);const e=a.findIndex(t=>t[0]==="emoji");a.splice(e+1,0,["kolory","◐","Kolory HEX","Wybierz kolor i skopiuj HEX, RGB, HSL",""]);return a})(),T=["home",...ALL.map(t=>t[0])],HKW={modup:"aktualizator aktualizacja update paczka modpack zip mrpack mody fabric forge neoforge quilt minecraft wersja",mody:"namemc labymod laby nick skin gracz ip serwer lista modrinth curseforge plugin datapack minecraft",kolory:"hex rgb hsl kolor paleta color barwa"};
 function hub(q){q=(q||"").toLowerCase().trim();const r=$("#hub");r.replaceChildren();const L=ALL.filter(t=>!q||(t[2]+" "+t[3]+" "+(HKW[t[0]]||"")).toLowerCase().includes(q));
   if(!L.length){r.append(mk$("p","empty","Brak narzędzi o takiej nazwie."));return}
-  const g=mk$("div","tiles");L.forEach(([id,gl,n,d])=>{const b=mk$("button","tile"+(id==="mody"?" ft":""));b.type="button";const gi=mk$("span","gi",gl);if(id==="mody")gi.innerHTML=IC.pack;b.append(gi,mk$("span","tn2",n),mk$("span","td",d));b.onclick=()=>go(id);g.appendChild(b)});r.appendChild(g)}
+  const g=mk$("div","tiles");L.forEach(([id,gl,n,d])=>{const b=mk$("button","tile"+(id==="mody"||id==="modup"?" ft":"")+(id==="modup"?" nw":""));b.type="button";const gi=mk$("span","gi",gl);if(id==="mody")gi.innerHTML=IC.pack;b.append(gi,mk$("span","tn2",n),mk$("span","td",d));if(id==="modup")b.append(mk$("span","nwb","Nowe"));b.onclick=()=>go(id);g.appendChild(b)});r.appendChild(g)}
 $("#hq").oninput=e=>hub(e.target.value);
 ALL.forEach(t=>{const o=mk$("option","",t[2]);o.value=t[0];$("#tjump").appendChild(o)});
 function go(id){history.pushState(null,"","#"+id);route()}
@@ -1507,6 +1701,315 @@ function tab(id){stopMedia();T.forEach(t=>$("#p-"+t).hidden=t!==id);const home=i
 $("#tback").onclick=()=>go("home");$("#tjump").onchange=e=>go(e.target.value);addEventListener("popstate",route);
 
 calR();aApply();hub();zSync();mcPre();mcRows();mcGo();renderBlock(0);rall();side("czcionki");drawW();rt();pw();lgSel();lgR();cnt();gen();nick();kInfo();route();
+
+(()=>{
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const API="https://api.modrinth.com/v2",LN={fabric:"Fabric",neoforge:"NeoForge",forge:"Forge",quilt:"Quilt"},LD={fabric:["fabric"],neoforge:["neoforge"],forge:["forge"],quilt:["quilt","fabric"]};
+const CUR={optifine:["sodium","iris"],rubidium:["sodium"],starlight:["scalablelux"],phosphor:["scalablelux"]};
+const S={loader:"fabric",zip:null,name:"",jars:[],q:[],rows:[],mrp:null,mc:"",f:"all",t:""};
+const J=async(u,o)=>{const r=await fetch(API+u,o);if(!r.ok)throw new Error("Modrinth API: błąd "+r.status);return r.json()};
+const PO=(u,b)=>J(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
+const jq=a=>encodeURIComponent(JSON.stringify(a));
+const hx=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const sha1=async b=>hx(await crypto.subtle.digest("SHA-1",b));
+const chunk=(a,n)=>Array.from({length:Math.ceil(a.length/n)},(_,i)=>a.slice(i*n,i*n+n));
+const mcv=()=>$("#mumc").value.trim();
+try{const o=JSON.parse(localStorage.getItem("my55_mu")||"{}");if(LN[o.loader])S.loader=o.loader;}catch(_){}
+try{S.q=JSON.parse(sessionStorage.getItem("my55_mu_q")||"[]")}catch(_){}
+const sv=()=>{try{localStorage.setItem("my55_mu",JSON.stringify({loader:S.loader,mc:mcv()}))}catch(_){}};
+const sq=()=>{try{sessionStorage.setItem("my55_mu_q",JSON.stringify(S.q))}catch(_){}};
+const step=n=>document.querySelectorAll("#must li").forEach((l,i)=>{l.classList.toggle("on",i===n);l.classList.toggle("done",i<n)});
+const prog=(p,t)=>{$("#mubw").hidden=!p;$("#mubar").style.width=p+"%";$("#mumsg").textContent=t||""};
+const dlf=(b,n)=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)};
+const nameOf=r=>r.p?r.p.title:r.i?r.i.path.split("/").pop():"?";
+const icon=(u,t)=>'<span class="mu-ic">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy">':esc((t||"?")[0].toUpperCase()))+'</span>';
+
+/* wersje gry od 1.8 */
+const FB=("26.4 26.3 26.2 26.1.2 26.1.1 26.1 1.21.11 1.21.10 1.21.9 1.21.8 1.21.7 1.21.6 1.21.5 1.21.4 1.21.3 1.21.2 1.21.1 1.21 1.20.6 1.20.5 1.20.4 1.20.3 1.20.2 1.20.1 1.20 1.19.4 1.19.3 1.19.2 1.19.1 1.19 1.18.2 1.18.1 1.18 1.17.1 1.17 1.16.5 1.16.4 1.16.3 1.16.2 1.16.1 1.16 1.15.2 1.15.1 1.15 1.14.4 1.14.3 1.14.2 1.14.1 1.14 1.13.2 1.13.1 1.13 1.12.2 1.12.1 1.12 1.11.2 1.11.1 1.11 1.10.2 1.10.1 1.10 1.9.4 1.9.3 1.9.2 1.9.1 1.9 1.8.9 1.8.8 1.8.7 1.8.6 1.8.5 1.8.4 1.8.3 1.8.2 1.8.1 1.8").split(" ");
+const MIN={fabric:"1.14",neoforge:"1.20.1",forge:"1.8",quilt:"1.14.4"};
+const cmp=(a,b)=>{a=a.split(".");b=b.split(".");for(let i=0;i<3;i++){const d=(+a[i]||0)-(+b[i]||0);if(d)return d}return 0};
+const fillV=v=>{const s=$("#mumc"),cur=s.value,g={};s.replaceChildren();v.forEach(x=>{const k=x.split(".").slice(0,2).join(".").replace(/^(\d\d)\..*/,"$1");if(!g[k]){g[k]=document.createElement("optgroup");g[k].label="Minecraft "+k;s.append(g[k])}g[k].append(new Option(x,x))});s.value=v.includes(cur)?cur:"1.21.11"};
+fillV(FB);
+try{const o=JSON.parse(localStorage.getItem("my55_mu")||"{}");if(FB.includes(o.mc))$("#mumc").value=o.mc}catch(_){}
+const setL=l=>{S.loader=l;document.querySelectorAll("#mulds button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===l)));sv()};
+const syncL=()=>{const v=mcv();document.querySelectorAll("#mulds button").forEach(b=>b.disabled=cmp(v,MIN[b.dataset.l])<0);const off=cmp(v,MIN[S.loader])<0;setL(off?"forge":S.loader);$("#mulh").textContent=cmp(v,"1.14")<0?"Dla "+v+" dostępny jest tylko Forge.":cmp(v,"1.20.1")<0?"NeoForge działa od 1.20.1.":""};
+$("#mumc").onchange=()=>{syncL();srch()};
+$("#mulds").onclick=e=>{const b=e.target.closest("button");if(b){setL(b.dataset.l);srch()}};
+J("/tag/game_version").then(r=>{const v=r.filter(x=>x.version_type==="release").map(x=>x.version).filter(x=>cmp(x,"1.8")>=0);if(v.length){fillV(v);syncL()}}).catch(()=>{});
+document.querySelectorAll("[data-dlg]").forEach(b=>b.onclick=()=>$("#"+b.dataset.dlg).showModal());
+document.querySelectorAll(".ua-dlg").forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});
+
+/* pliki i kolejka */
+function files(){const el=$("#mufl"),c=[],ch=(k,i,n,t)=>'<span class="mu-fc"><b title="'+esc(n)+'">'+esc(n)+'</b><small>'+t+'</small><button type="button" data-k="'+k+'" data-i="'+i+'" aria-label="Usuń '+esc(n)+'">×</button></span>';
+  if(S.zip)c.push(ch("z",0,S.name,"paczka"));S.jars.forEach((j,i)=>c.push(ch("j",i,j.name,"jar")));S.q.forEach((p,i)=>c.push(ch("q",i,p.title,"z wyszukiwarki")));
+  el.innerHTML=c.join("");el.hidden=!c.length}
+$("#mufl").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;if(b.dataset.k==="z"){S.zip=null;S.mrp=null}else if(b.dataset.k==="j")S.jars.splice(i,1);else{S.q.splice(i,1);sq()}files();srch()};
+async function load(list){
+  for(const f of list){
+    if(/\.(zip|mrpack)$/i.test(f.name)){try{S.zip=await JSZip.loadAsync(f);S.name=f.name}catch(_){toast("Nie udało się otworzyć: "+f.name)}}
+    else if(/\.jar$/i.test(f.name)){const buf=await f.arrayBuffer(),h=await sha1(buf);if(!S.jars.some(j=>j.hash===h))S.jars.push({name:f.name,buf,hash:h})}
+    else toast("Pominięto "+f.name+" (obsługiwane: .jar, .zip, .mrpack)")}
+  files()}
+$("#mufi").onchange=e=>{load([...e.target.files]);e.target.value=""};
+const dz=$("#mudrop");
+["dragenter","dragover"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add("on")}));
+["dragleave","drop"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove("on")}));
+dz.addEventListener("drop",e=>load([...e.dataTransfer.files]));
+files();
+
+/* współpraca z wyszukiwarką Minecraft */
+window.MU={add(p){if(!S.q.some(x=>x.id===p.id)){S.q.push({id:p.id,title:p.title,slug:p.slug,icon:p.icon});sq();files();srch()}if($("#uaw").classList.contains("has"))addMod(p.id);else toast("Dodano „"+p.title+"” do aktualizatora")}};
+let st,hits={};
+const dn=n=>n>=1e6?(n/1e6).toFixed(1)+" mln":n>=1e3?Math.round(n/1e3)+" tys.":n;
+async function srch(){
+  const q=$("#musq").value.trim(),el=$("#musr");if(q.length<2){el.innerHTML="";return}
+  try{const r=await J("/search?limit=5&index=relevance&query="+encodeURIComponent(q)+"&facets="+jq([["project_type:mod"]])),mc=mcv(),L=LD[S.loader];
+    el.innerHTML=r.hits.map(h=>{hits[h.project_id]=h;const ok=h.versions.includes(mc)&&h.categories.some(c=>L.includes(c)),has=S.q.some(x=>x.id===h.project_id);
+      return'<div class="mu-sx">'+icon(h.icon_url,h.title)+'<div><b>'+esc(h.title)+'</b><small>'+dn(h.downloads)+' pobrań · '+(ok?"jest na "+esc(mc)+" ("+LN[S.loader]+")":"brak na "+esc(mc)+" ("+LN[S.loader]+")")+'</small></div><button class="btn" type="button" data-id="'+h.project_id+'"'+(has?" disabled":"")+'>'+(has?"Dodano":"＋ Dodaj")+'</button></div>'}).join("")||'<small>Nic nie znaleziono.</small>'}catch(_){el.innerHTML='<small>Wyszukiwanie chwilowo niedostępne.</small>'}}
+$("#musq").oninput=()=>{clearTimeout(st);st=setTimeout(srch,350)};
+$("#musr").onclick=e=>{const b=e.target.closest("button[data-id]");if(!b)return;const h=hits[b.dataset.id];MU.add({id:h.project_id,title:h.title,slug:h.slug,icon:h.icon_url})};
+$("#mugs").onclick=()=>{const b=document.querySelector('#msm [data-m="mod"]');b&&b.click();$("#mdl").value=S.loader;go("mody")};
+function toSearch(r){const ml=$("#mdl"),mv=$("#mdv"),mc=mcv();ml.value=S.loader;if(mc&&![...mv.options].some(o=>o.value===mc)){const o=document.createElement("option");o.value=o.textContent=mc;mv.appendChild(o)}mv.value=mc;$("#mdq").value=nameOf(r);const b=document.querySelector('#msm [data-m="mod"]');b&&b.click();go("mody");$("#mdg").click()}
+
+/* alternatywy */
+const ALT=["sodium embeddium rubidium","iris oculus","lithium canary radium","starlight scalablelux phosphor","jei rei emi","jade wthit","xaeros-minimap journeymap voxelmap-updated","xaeros-world-map journeymap","zoomify ok-zoomer logical-zoom just-zoom","lambdynamiclights sodium-dynamic-lights ryoamiclights","fabric-api forgified-fabric-api qsl","create create-fabric","dynamic-fps fps-reducer"].map(g=>g.split(" "));
+const key=t=>String(t).toLowerCase().replace(/\(.*?\)|\[.*?\]/g,"").replace(/\b(fabric|forge|neoforge|neo|quilt|reforged|refabricated|port|unofficial|continued|updated|for)\b/g,"").replace(/[^a-z0-9]/g,"");
+async function findAlts(p,mc,L){
+  const out=[],seen=new Set([p.id]),add=(x,id,dl,icon,why)=>{if(!seen.has(id)&&out.length<4){seen.add(id);out.push({project_id:id,title:x.title,slug:x.slug,dl,desc:x.description,icon,why})}};
+  try{const sl=[...new Set(ALT.filter(g=>g.includes(p.slug)).flat())].filter(x=>x!==p.slug);
+    if(sl.length)(await J("/projects?ids="+jq(sl))).filter(x=>x.game_versions.includes(mc)&&x.loaders.some(l=>L.includes(l))).forEach(x=>add(x,x.id,x.downloads,x.icon_url,"ta sama funkcja"));
+    const k=key(p.title);
+    if(k)(await J("/search?limit=10&query="+encodeURIComponent(p.title.replace(/\(.*?\)|\[.*?\]/g,""))+"&facets="+jq([["project_type:mod"],["versions:"+mc],L.map(l=>"categories:"+l)]))).hits.filter(h=>key(h.title)===k).forEach(h=>add(h,h.project_id,h.downloads,h.icon_url,"port / wersja tego moda"));
+  }catch(_){}
+  return out}
+async function findSim(p){
+  const cats=(p.categories||[]).filter(c=>!LN[c]);if(!cats.length)return[];
+  const words=t=>new Set((String(t||"").toLowerCase().match(/[a-z]{4,}/g)||[]).filter(w=>!/^(minecraft|mods?|adds?|with|that|this|your|from|player|game|more|allows)$/.test(w))),base=words(p.title+" "+p.description);
+  const hits=(await J("/search?limit=100&index=downloads&facets="+jq([["project_type:mod"],["versions:"+S.mc],LD[S.ld].map(l=>"categories:"+l),cats.map(c=>"categories:"+c)]))).hits;
+  return hits.filter(h=>h.project_id!==p.id&&(cats.includes("library")||!h.categories.includes("library"))).map(h=>{let n=0;words(h.title+" "+h.description).forEach(w=>base.has(w)&&n++);
+    return{h,sc:n*3+cats.filter(c=>h.categories.includes(c)).length*2+Math.log10(h.downloads+1)*.4}}).sort((a,b)=>b.sc-a.sc).slice(0,5).map(x=>x.h)}
+const pick=async pid=>(await J("/project/"+pid+"/version?loaders="+jq(LD[S.ld||S.loader])+"&game_versions="+jq([S.mc])))[0];
+
+const CLIENT="sodium iris modmenu entityculling immediatelyfast continuity indium sodium-extra reeses-sodium-options zoomify ok-zoomer dynamic-fps lambdynamiclights litematica minihud capes betterf3 3dskinlayers not-enough-animations cit-resewn controlify mouse-tweaks nvidium embeddium oculus rubidium".split(" ");
+async function jarEnv(buf){try{const z=await JSZip.loadAsync(buf),f=z.file("fabric.mod.json")||z.file("quilt.mod.json");
+  if(f){const m=/"environment"\s*:\s*"(client|server|dedicated_server)"/.exec(await f.async("string"));if(m)return m[1]==="client"?"client":"server"}
+  const t=z.file("META-INF/neoforge.mods.toml")||z.file("META-INF/mods.toml");if(t&&/^\s*clientSideOnly\s*=\s*true/m.test(await t.async("string")))return"client"}catch(_){}return null}
+function sideOf(r){const p=r.p,i=r.i||{},w=(s,y)=>{r.why=y;return s};
+  if(r.why==="ustawione ręcznie")return r.side;
+  if(i.env)return w(i.env,"wg pliku");
+  if(!p)return w("both","brak danych");
+  if(p.server_side==="unsupported"&&p.client_side!=="unsupported")return w("client","wg Modrinth");
+  if(p.client_side==="unsupported"&&p.server_side!=="unsupported")return w("server","wg Modrinth");
+  if(CLIENT.includes(p.slug))return w("client","znany mod kliencki");
+  return w("both",!p.client_side||p.client_side==="unknown"?"brak danych":"wg Modrinth")}
+function sides(rows){rows.forEach(r=>r.side=sideOf(r));
+  const by=new Map(rows.filter(r=>r.p).map(r=>[r.p.id,r])),users=new Map;
+  rows.forEach(a=>((a.u||a.v||a.c||{}).dependencies||[]).forEach(d=>{const t=by.get(d.project_id);if(t&&t!==a&&d.dependency_type==="required"){if(!users.has(t))users.set(t,[]);users.get(t).push(a)}}));
+  users.forEach((u,d)=>{if(d.side==="both"&&(d.p.categories||[]).includes("library")&&d.p.server_side!=="required"&&u.every(a=>a.side==="client")){d.side="client";d.why="biblioteka modów klienta"}});
+  for(let k=0;k<5;k++)users.forEach((u,d)=>{if(d.why!=="ustawione ręcznie"&&d.side!=="both"&&u.some(a=>a.side!==d.side)){d.side="both";d.why="wymaga go inny mod"}})}
+
+/* zależności */
+const VID={};let chain=Promise.resolve();
+const resolve=()=>chain=chain.then(deps).catch(()=>{});
+const verOf=r=>r.act==="new"?r.u:r.act==="add"?r.v:r.act==="keep"&&r.st==="ok"?r.c:null;
+async function deps(){
+  for(let pass=0;pass<8;pass++){
+    const need=new Map;let added=0;
+    for(const r of S.rows){r.lack=[];const v=r.act!=="del"&&verOf(r);if(!v)continue;
+      for(const d of v.dependencies||[]){if(d.dependency_type!=="required")continue;let id=d.project_id;
+        if(!id&&d.version_id)id=VID[d.version_id]||(VID[d.version_id]=(await J("/version/"+d.version_id).catch(()=>({}))).project_id);
+        if(!id||S.rows.some(x=>x.p&&x.p.id===id&&x.act!=="del"&&x.st!=="miss"))continue;
+        if(!need.has(id))need.set(id,[]);need.get(id).push(r)}}
+    if(!need.size)return;
+    const info=await J("/projects?ids="+jq([...need.keys()])).catch(()=>[]);
+    for(const [id,users] of need){const p=info.find(x=>x.id===id),old=S.rows.find(x=>x.p&&x.p.id===id);let why="nie dodana";
+      if(old&&old.user)why="usunięta przez Ciebie";
+      else if(p&&$("#mudeps").checked){const v=await pick(id).catch(()=>null);
+        if(v){if(old&&old.st!=="miss"){old.act=old.st==="upd"?"new":old.v?"add":"keep";old.gone=false}else S.rows.push({st:"dep",p,v,act:"add",alts:null});added++;continue}
+        why="brak wersji na "+S.mc}
+      users.forEach(u=>u.lack.push({id,title:p?p.title:id,why}))}
+    if(!added)return}}
+
+/* analiza */
+async function run(){
+  const mc=mcv(),L=LD[S.loader];
+  if(!S.zip&&!S.jars.length&&!S.q.length)return toast("Dodaj paczkę, plik .jar albo mod z wyszukiwarki");
+  if(!mc)return toast("Wpisz docelową wersję gry");
+  S.mc=mc;S.ld=S.loader;$("#muadd").value="";$("#muaddr").innerHTML="";sv();$("#mugo").disabled=true;$("#muout").hidden=$("#musm").hidden=true;$("#uaw").classList.remove("has");step(2);
+  try{
+    prog(4,"Czytam pliki…");
+    const items=[],seen=new Set;S.mrp=null;
+    if(S.zip){const ix=S.zip.file("modrinth.index.json");
+      if(ix){S.mrp=JSON.parse(await ix.async("string"));S.mrp.files.forEach(f=>{const h=f.hashes.sha1,v=f.env||{};/^mods\//.test(f.path)&&!seen.has(h)&&(seen.add(h),items.push({path:f.path,hash:h,env:v.server==="unsupported"?"client":v.client==="unsupported"?"server":null}))});
+        for(const e of Object.values(S.zip.files))if(!e.dir&&/^(client-|server-)?overrides\/mods\/.*\.jar$/i.test(e.name)){const b=await e.async("arraybuffer"),h=await sha1(b);if(!seen.has(h)){seen.add(h);items.push({path:e.name,hash:h,env:/^client-/.test(e.name)?"client":/^server-/.test(e.name)?"server":await jarEnv(b)})}}}
+      else{const es=Object.values(S.zip.files).filter(e=>!e.dir&&/\.jar$/i.test(e.name));let k=0;for(const e of es){const b=await e.async("arraybuffer"),h=await sha1(b);prog(4+Math.round(++k/es.length*14),"Liczę sumy kontrolne "+k+"/"+es.length+"…");if(!seen.has(h)){seen.add(h);items.push({path:e.name,hash:h,env:await jarEnv(b)})}}}}
+    S.jars.forEach(j=>{if(!seen.has(j.hash)){seen.add(j.hash);items.push({path:"mods/"+j.name,hash:j.hash,jar:j})}});
+    for(const i of items)if(i.jar)i.env=await jarEnv(i.jar.buf);
+    let rows=[];
+    if(items.length){
+      prog(20,"Rozpoznaję "+items.length+" modów w Modrinth…");
+      const H=items.map(i=>i.hash),cur=await PO("/version_files",{hashes:H,algorithm:"sha1"});
+      prog(34,"Szukam wersji dla "+mc+" ("+LN[S.loader]+")…");
+      const upd=await PO("/version_files/update",{hashes:H,algorithm:"sha1",loaders:L,game_versions:[mc]});
+      rows=items.map(i=>{const c=cur[i.hash],u=upd[i.hash];return{i,c,u,alts:[],st:!c?"unk":!u?"miss":u.id===c.id?"ok":"upd",act:!c?"keep":!u?"del":u.id===c.id?"keep":"new"}})}
+    for(const qp of S.q){if(rows.some(r=>r.c&&r.c.project_id===qp.id))continue;
+      try{const p=await J("/project/"+qp.id),v=await pick(qp.id).catch(()=>null);rows.push(v?{st:"add",p,v,act:"add",alts:[]}:{st:"miss",p,alts:[],act:"del"})}catch(_){}}
+    prog(50,"Pobieram informacje o projektach…");
+    const pid=[...new Set(rows.filter(r=>r.c).map(r=>r.c.project_id))],pm={};
+    for(const ch of chunk(pid,40))(await J("/projects?ids="+jq(ch))).forEach(p=>pm[p.id]=p);
+    rows.forEach(r=>{if(r.c&&!r.p)r.p=pm[r.c.project_id]});
+    const miss=rows.filter(r=>r.st==="miss"&&r.p);
+    for(let k=0;k<miss.length;k++){prog(60+Math.round(k/miss.length*22),"Szukam zamienników "+(k+1)+"/"+miss.length+"…");miss[k].alts=await findAlts(miss[k].p,mc,L)}
+    S.rows=rows;S.sf="all";prog(86,"Sprawdzam zależności…");await resolve();sides(S.rows);S.f="all";S.t="";$("#muft").value="";prog(0);step(3);dash();$("#muout").hidden=$("#musm").hidden=false;$("#uaw").classList.add("has");$("#uaw").scrollIntoView({behavior:"smooth",block:"start"})}
+  catch(e){prog(0);step(1);toast(e.message||"Coś poszło nie tak")}
+  $("#mugo").disabled=false}
+
+/* wynik */
+const CL={miss:"bad",unk:"mid",upd:"good",ok:"good",dep:"dep",add:"good"},ORD={miss:0,unk:1,upd:2,add:3,dep:3,ok:4};
+const SL={upd:"Aktualizacja",ok:"Gotowe",miss:"Brak wersji",unk:"Nierozpoznany",dep:"Zależność",add:"Z wyszukiwarki"};
+function dash(){
+  const R=S.rows.filter(r=>!r.gone),n=s=>R.filter(r=>r.st===s).length,mods=R.filter(r=>r.st!=="dep"&&r.st!=="add"),rd=n("upd")+n("ok"),pct=mods.length?Math.round(rd/mods.length*100):R.length?100:0;
+  $("#muring").style.setProperty("--p",pct);$("#mupct").textContent=pct+"%";
+  $("#muttl").textContent=pct===100?"Wszystko gotowe na "+S.mc:pct>=70?"Większość modów jest gotowa":"Sporo modów jeszcze czeka";
+  $("#musub").textContent=rd+" z "+mods.length+" modów ma wersję na "+S.mc+" ("+LN[S.loader]+"). "+(n("miss")?n("miss")+" nie ma jej jeszcze, sprawdź alternatywy niżej.":"");
+  list()}
+const inF=(r,f)=>!r.gone&&(f==="all"||r.st===f||(f==="dep"&&r.st==="add"));
+const inS=r=>!S.sf||S.sf==="all"||r.side===S.sf;
+function packs(){const n=side=>S.rows.filter(r=>r.act!=="del"&&(side==="all"||r.side==="both"||r.side===side)).length;
+  $("#muside").innerHTML=[["all","Wszystko",n("all")+" modów"],["client","Tylko paczka klienta",n("client")+" modów"],["server","Tylko paczka serwera",n("server")+" modów"],["split","Obie osobno",n("client")+" + "+n("server")]].map(([k,t,c])=>'<button type="button" data-s="'+k+'" aria-pressed="'+(SIDE===k)+'"><b>'+t+'</b><span>'+c+'</span></button>').join("")}
+function list(){
+  const R=S.rows,tile=(a,k,t,c,on)=>'<button type="button" '+a+'="'+k+'" aria-pressed="'+on+'"><b>'+c+'</b><span>'+t+'</span></button>';
+  $("#muf").innerHTML=[["all","Wszystkie"],["upd","Do aktualizacji"],["ok","Gotowe"],["miss","Brak wersji"],["unk","Nierozpoznane"],["dep","Dodane"]].map(([k,t])=>tile("data-f",k,t,R.filter(r=>inF(r,k)).length,S.f===k)).join("");
+  $("#musf").innerHTML=[["all","Wszędzie"],["client","Tylko klient"],["server","Tylko serwer"],["both","Klient i serwer"]].map(([k,t])=>tile("data-g",k,t,R.filter(r=>!r.gone&&(k==="all"||r.side===k)).length,(S.sf||"all")===k)).join("");
+  packs();
+  const G=R.filter(r=>r.gone);$("#muundo").hidden=!G.length;$("#muundo").textContent="↶ Przywróć usunięty mod ("+G.length+")";
+  const idx=R.map((r,i)=>i).filter(i=>{const r=R[i];return inF(r,S.f)&&inS(r)&&(!S.t||nameOf(r).toLowerCase().includes(S.t))}).sort((a,b)=>ORD[R[a].st]-ORD[R[b].st]);
+  idx.sort((a,b)=>(R[b].fresh||0)-(R[a].fresh||0));
+  $("#mulist").innerHTML=idx.map(i=>{const r=R[i],nm=nameOf(r),p=r.p,o=(v,t)=>'<option value="'+v+'"'+(r.act===v?" selected":"")+'>'+t+'</option>',nv=r.u||r.v,added=r.st==="dep"||r.st==="add",
+    ty=nv&&nv.version_type!=="release"?'<span class="mu-b w">'+(nv.version_type==="beta"?"beta":"alfa")+'</span>':"",
+    bt=(a,t,x)=>'<button class="ua-mini" type="button" data-x="'+a+'" data-i="'+i+'"'+(x||"")+'>'+t+'</button>';
+    let opts="",info="",vb="";
+    if(r.st==="upd"){opts=o("new","Zaktualizuj")+o("keep","Zostaw starą")+o("del","Usuń z paczki");vb=r.c.version_number+" → "+r.u.version_number}
+    else if(r.st==="ok"){opts=o("keep","Zostaw")+o("del","Usuń z paczki");vb=r.c.version_number}
+    else if(added){opts=o("add","W paczce")+o("del","Usuń z paczki");vb=r.v.version_number;info=r.st==="dep"?"Wymagana przez inny mod.":"Dodany przez Ciebie."}
+    else if(r.st==="unk"){opts=o("keep","Zostaw")+o("del","Usuń z paczki");info="Nie ma go w Modrinth. Sprawdź go ręcznie."}
+    else{opts=o("del","Pomiń")+o("keep","Zostaw starą (może nie działać)");info="Brak wersji na "+esc(S.mc)+" ("+LN[S.ld]+")."}
+    if(r.rep)info="Zamieniony na: "+esc(r.rep)+".";
+    const alts=!(r.alts&&(r.showA||(r.st==="miss"&&r.showA!==false&&!r.rep)))?"":'<div class="ua-x"><b>Zamienniki</b>'+(r.alts.map((a,k)=>{const has=R.some(x=>x.p&&x.p.id===a.project_id&&x.act!=="del");return'<div class="ua-alt">'+icon(a.icon,a.title)+'<div><b>'+esc(a.title)+'</b><span class="mu-b">'+a.why+'</span><small>'+esc(a.desc||"")+'</small></div>'+(has?'<span class="mu-b">w paczce</span>':bt("add","＋ Dodaj",' data-k="'+k+'"')+bt("swap","⇄ Zamień",' data-k="'+k+'"'))+'</div>'}).join("")||'<small>Nie znam pewnego zamiennika dla tego moda na tę wersję.</small>')+bt("search","Szukaj więcej")+'</div>';
+    const sim=!(r.showS&&r.sim)?"":'<div class="ua-x"><b>Podobne mody (można mieć obok tego)</b>'+(r.sim.map(h=>'<div class="ua-alt">'+icon(h.icon_url,h.title)+'<div><b>'+esc(h.title)+'</b><small>'+esc(h.description||"")+'</small></div>'+(R.some(x=>x.p&&x.p.id===h.project_id&&x.act!=="del")?'<span class="mu-b">w paczce</span>':bt("simadd","＋ Dodaj",' data-id="'+h.project_id+'"'))+'</div>').join("")||'<small>Nie znaleziono podobnych na tę wersję i loader.</small>')+'</div>';
+    const det=!r.showI?"":'<div class="ua-x">'+(p?'<p>'+esc(p.description||"Brak opisu.")+'</p><small>'+dn(p.downloads||0)+' pobrań · '+esc((p.categories||[]).join(", "))+'</small><a href="https://modrinth.com/mod/'+esc(p.slug)+'" target="_blank" rel="noopener noreferrer">Strona moda w Modrinth ↗</a>':'<p>Brak informacji o tym pliku: '+esc(r.i.path.split("/").pop())+'</p>')+'</div>';
+    return'<div class="mu-mr '+CL[r.st]+(r.act==="del"?" off":"")+'">'+icon(p&&p.icon_url,nm)+'<div><h3>'+esc(nm)+'</h3><div class="mu-ch"><span class="mu-b c">'+SL[r.st]+'</span>'+(vb?'<span class="mu-b">'+esc(vb)+'</span>':"")+ty+'<span class="mu-b" title="Skąd znamy stronę moda">'+({client:"tylko klient",server:"tylko serwer",both:"klient i serwer"})[r.side]+' · '+r.why+'</span></div>'+(info?'<small>'+info+'</small>':"")+'<div class="ua-acts">'+bt("info",'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Info',' aria-expanded="'+!!r.showI+'"')+(p?bt("alts",r.busy?"Szukam…":"⇄ Zamienniki",' aria-expanded="'+!!alts+'"')+bt("sim",r.busyS?"Szukam…":"≈ Podobne",' aria-expanded="'+!!r.showS+'"'):"")+bt("trash",'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/></svg>Usuń',' aria-label="Usuń '+esc(nm)+' z listy"')+'</div>'+(r.lack&&r.lack.length?'<div class="ua-lack"><b>⚠ Brakuje zależności:</b>'+r.lack.map(d=>'<span>'+esc(d.title)+' ('+esc(d.why)+')</span>'+(/brak wersji/.test(d.why)?"":bt("dep","＋ Dodaj",' data-id="'+d.id+'"'))).join("")+'</div>':"")+'</div><div class="mu-sel"><select class="field" data-i="'+i+'" aria-label="Akcja dla '+esc(nm)+'">'+opts+'</select><select class="field" data-i="'+i+'" data-side aria-label="Strona dla '+esc(nm)+'">'+[["both","Klient i serwer"],["client","Tylko klient"],["server","Tylko serwer"]].map(([v,t])=>'<option value="'+v+'"'+(r.side===v?" selected":"")+'>'+t+'</option>').join("")+'</select></div>'+det+alts+sim+'</div>'}).join("")||'<p class="mu-note">Brak pozycji dla tego filtru.</p>'}
+
+/* edycja paczki */
+let SEQ=0;
+async function addMod(pid,quiet){
+  const old=S.rows.find(r=>r.p&&r.p.id===pid);
+  if(old&&old.st!=="miss"){old.user=old.gone=false;if(old.act==="del"){old.act=old.st==="upd"?"new":old.v?"add":"keep";old.rep=null;await resolve();dash()}if(!quiet)toast(nameOf(old)+" jest w paczce");return old}
+  try{const p=await J("/project/"+pid),v=await pick(pid);if(!v){toast("Brak wersji „"+p.title+"” na "+S.mc);return null}
+    if(S.rows.some(r=>r.p&&r.p.id===pid&&r.v))return null;
+    const row={st:quiet?"dep":"add",p,v,act:"add",alts:null,fresh:++SEQ};S.rows.push(row);await resolve();
+    sides(S.rows);dash();if(!quiet)toast("Dodano „"+p.title+"” do paczki");return row}
+  catch(_){toast("Nie udało się dodać moda");return null}}
+async function swap(r,a){if(await addMod(a.project_id)){r.act="del";r.rep=a.title;await resolve();sides(S.rows);dash()}}
+$("#mulist").onclick=async e=>{const b=e.target.closest("button[data-x]");if(!b)return;const r=S.rows[+b.dataset.i],x=b.dataset.x,a=r.alts&&r.alts[+b.dataset.k];
+  if(x==="sim"){if(r.busyS)return;r.showS=!r.showS;
+    if(r.showS&&!r.sim){r.busyS=true;list();try{r.sim=await findSim(r.p)}catch(_){r.showS=false;toast("Wyszukiwanie chwilowo niedostępne")}r.busyS=false}list()}
+  else if(x==="simadd"){b.disabled=true;await addMod(b.dataset.id);list()}
+  else if(x==="trash"){r.prev=r.act;r.act="del";r.gone=r.user=true;r.order=++SEQ;if(r.st==="add"){S.q=S.q.filter(q=>q.id!==r.p.id);sq();files()}await resolve();dash();toast("Usunięto „"+nameOf(r)+"”")}
+  else if(x==="dep"){b.disabled=true;await addMod(b.dataset.id);list()}
+  else if(x==="info"){r.showI=!r.showI;list()}
+  else if(x==="search")toSearch(r);
+  else if(x==="add"){b.disabled=true;await addMod(a.project_id);list()}
+  else if(x==="swap"){b.disabled=true;await swap(r,a);list()}
+  else if(x==="alts"){if(r.busy)return;r.showA=!(r.showA||(r.st==="miss"&&r.showA!==false&&!r.rep&&r.alts));
+    if(r.showA&&!r.tried&&!(r.alts&&r.alts.length)){r.busy=r.tried=true;list();r.alts=await findAlts(r.p,S.mc,LD[S.ld]);r.busy=false}list()}};
+$("#muundo").onclick=async()=>{const r=S.rows.filter(r=>r.gone).sort((a,b)=>b.order-a.order)[0];if(!r)return;r.gone=r.user=false;r.act=r.prev;await resolve();dash()};
+let at,aq=0;
+$("#muadd").oninput=()=>{clearTimeout(at);at=setTimeout(async()=>{const q=$("#muadd").value.trim(),el=$("#muaddr"),n=++aq;if(q.length<2){el.innerHTML="";return}
+  try{const res=await J("/search?limit=5&query="+encodeURIComponent(q)+"&facets="+jq([["project_type:mod"],["versions:"+S.mc],LD[S.ld].map(l=>"categories:"+l)]));if(n!==aq)return;
+    el.innerHTML=res.hits.map(h=>'<div class="ua-alt">'+icon(h.icon_url,h.title)+'<div><b>'+esc(h.title)+'</b><small>'+esc(h.description||"")+'</small></div><button class="ua-mini" type="button" data-id="'+h.project_id+'">＋ Dodaj</button></div>').join("")||"<small>Brak modów pasujących do tej wersji i loadera.</small>"}
+  catch(_){el.innerHTML="<small>Wyszukiwanie chwilowo niedostępne.</small>"}},350)};
+$("#muaddr").onclick=async e=>{const b=e.target.closest("button[data-id]");if(!b)return;b.disabled=true;if(await addMod(b.dataset.id)){$("#muadd").value="";$("#muaddr").innerHTML=""}else b.disabled=false};
+
+$("#muf").onclick=e=>{const b=e.target.closest("button");if(b){S.f=b.dataset.f;list()}};
+$("#musf").onclick=e=>{const b=e.target.closest("button");if(b){S.sf=b.dataset.g;list()}};
+$("#muft").oninput=e=>{S.t=e.target.value.trim().toLowerCase();list()};
+$("#mulist").onchange=async e=>{const s=e.target.closest("select");if(!s)return;const r=S.rows[+s.dataset.i];if(s.hasAttribute("data-side")){r.side=s.value;r.why="ustawione ręcznie";list()}else{r.act=s.value;r.user=s.value==="del";if(s.value!=="del")r.rep=null;else if(r.st==="add"){S.q=S.q.filter(q=>q.id!==r.p.id);sq();files()}await resolve();dash()}};
+document.querySelector(".mu-bk").onclick=async e=>{const b=e.target.closest("button");if(!b)return;S.rows.forEach(r=>{if(b.dataset.b==="upd"&&r.st==="upd")r.act="new";if(b.dataset.b==="keep"&&r.st==="upd")r.act="keep";if(r.st==="miss"){if(b.dataset.b==="skip")r.act="del";}});if(b.dataset.b==="alt"){b.disabled=true;for(const r of S.rows.filter(r=>!r.gone&&r.st==="miss"&&!r.rep&&r.alts&&r.alts.length))await swap(r,r.alts[0]);b.disabled=false}list()};
+
+/* raport */
+const lab=r=>r.rep?"zamieniono na "+r.rep:({new:"zaktualizowano",keep:"bez zmian",del:"pominięto",add:"dodano"}[r.act]||"zamiana na "+(r.alts[+r.act.slice(1)]||{}).title);
+function report(){const L=["# Raport aktualizacji modów","","Cel: Minecraft "+S.mc+", "+LN[S.loader],"","| Mod | Było | Jest | Akcja |","|---|---|---|---|"];
+  S.rows.filter(r=>!r.gone).forEach(r=>{const was=r.c?r.c.version_number:r.i?r.i.path.split("/").pop():"-",now=r.act==="new"?r.u.version_number:r.act==="add"?r.v.version_number:r.act==="keep"&&r.c?r.c.version_number:"-";L.push("| "+nameOf(r).replace(/\|/g,"/")+" | "+was+" | "+now+" | "+lab(r)+" |")});return L.join("\n")}
+$("#murp").onclick=()=>dlf(new Blob([report()],{type:"text/markdown"}),"raport-modow-"+S.mc+"-"+S.loader+".md");
+$("#mucp").onclick=async()=>{try{await navigator.clipboard.writeText(report());toast("Skopiowano listę zmian")}catch(_){toast("Nie udało się skopiować")}};
+
+/* budowanie wyniku */
+let SIDE="all";
+const dprog=(p,t)=>{$("#mudw").hidden=!p;$("#mudbar").style.width=p+"%";$("#mudmsg").textContent=t||""};
+$("#muside").onclick=e=>{const b=e.target.closest("button");if(!b)return;SIDE=b.dataset.s;packs()};
+const SN={all:"",client:"-klient",server:"-serwer",split:"-klient+serwer"};
+const note=side=>["Modpack powstał przy użyciu narzędzia dostępnego na my55.pl",
+  "Dziękujemy za korzystanie z naszych usług i życzymy udanej gry!","",
+  "Minecraft "+S.mc+", "+LN[S.ld]+(side==="client"?" (klient)":side==="server"?" (serwer)":""),"",
+  "JAK WGRAĆ MODY NA KLIENTA (Twój komputer)",
+  "1. Zainstaluj "+LN[S.ld]+" dla Minecraft "+S.mc+", uruchom grę raz i ją zamknij.",
+  "2. Otwórz folder gry. Windows: Win+R i wpisz %appdata%\\.minecraft",
+  "   macOS: ~/Library/Application Support/minecraft, Linux: ~/.minecraft",
+  "3. Usuń stare mody z folderu mods (lub utwórz go) i wrzuć tam pliki .jar z paczki klienta.",
+  "4. W launcherze wybierz profil "+LN[S.ld]+" i graj.",
+  "Plik .mrpack: zaimportuj go w Modrinth App lub Prism Launcher.","",
+  "JAK WGRAĆ MODY NA SERWER",
+  "1. Zrób kopię świata i wyłącz serwer.",
+  "2. Zainstaluj serwer "+LN[S.ld]+" dla Minecraft "+S.mc+".",
+  "3. Wrzuć pliki .jar z paczki serwera (serwer/mods lub mods) do folderu mods serwera. Usuń stare wersje.",
+  "4. Nie kopiuj na serwer modów tylko dla klienta.",
+  "5. Uruchom serwer i sprawdź w konsoli, czy nie ma błędów.",""].join("\r\n");
+const base0=()=>(S.zip?S.name.replace(/\.(zip|mrpack)$/i,"").replace(/^my55\.pl[-_ ]*/i,""):"paczka");
+const fl=r=>r.nv.files.find(f=>f.primary)||r.nv.files[0];
+async function make(side,cache,fails){
+  const z=S.zip,out=new JSZip(),want=r=>side==="all"||r.side==="both"||r.side===side,R=S.rows,
+    byPath=new Map(R.filter(r=>r.i&&!r.i.jar).map(r=>[r.i.path,r])),
+    first=R.find(r=>r.i&&!r.i.jar&&!/overrides\//.test(r.i.path)),dir=first?first.i.path.replace(/[^/]*$/,""):"mods/",jd=S.mrp?"overrides/mods/":"mods/";
+  const skip=side==="server"?/(^|\/)(resourcepacks|shaderpacks|client-overrides)\/|(^|\/)options\.txt$/i:side==="client"?/^server-overrides\//:null;
+  let count=0;const srv=S.mrp&&side==="server";
+  if(z)for(const e of Object.values(z.files)){if(e.dir||e.name==="modrinth.index.json"||(srv&&/my55\.pl\.txt$/.test(e.name))||(skip&&skip.test(e.name)))continue;const r=byPath.get(e.name);if(r&&(r.act!=="keep"||!want(r)))continue;out.file(srv?e.name.replace(/^(server-)?overrides\//,""):e.name,await e.async("uint8array"),{date:e.date});if(r)count++}
+  R.forEach(r=>{if(r.i&&r.i.jar&&r.act==="keep"&&want(r)){out.file((srv?"mods/":jd)+r.i.jar.name,r.i.jar.buf);count++}});
+  const nv=R.filter(r=>r.nv&&want(r)),env=r=>({client:r.side==="server"?"unsupported":"required",server:r.side==="client"?"unsupported":"required"}),at=r=>r.i&&!r.i.jar&&!/overrides\//.test(r.i.path)?r.i.path.replace(/[^/]*$/,""):dir;
+  if(S.mrp){
+    const idx=JSON.parse(JSON.stringify(S.mrp));
+    idx.name="my55.pl | "+String(idx.name||base0()).replace(/^my55\.pl \| /,"");
+    idx.files=idx.files.filter(f=>{const r=byPath.get(f.path);return!r||(r.act==="keep"&&want(r))});
+    idx.files.forEach(f=>{const r=byPath.get(f.path);if(r)f.env=env(r)});
+    nv.forEach(r=>{const f=fl(r);idx.files.push({path:at(r)+f.filename,hashes:{sha1:f.hashes.sha1,sha512:f.hashes.sha512},downloads:[f.url],fileSize:f.size,env:env(r)})});
+    idx.dependencies=idx.dependencies||{};idx.dependencies.minecraft=S.mc;["fabric-loader","quilt-loader","neoforge","forge"].forEach(k=>delete idx.dependencies[k]);
+    if(!srv){out.file("modrinth.index.json",JSON.stringify(idx,null,2));out.file("overrides/my55.pl.txt",note(side));count+=nv.length}
+    else{const q=idx.files.filter(f=>!(f.env&&f.env.server==="unsupported")&&!skip.test(f.path)&&!f.path.includes("..")),all=q.length;let done=0;
+      await Promise.all([0,1,2,3].map(async()=>{for(let f;(f=q.shift());){try{let d=cache.get(f.downloads[0]);if(!d){const res=await fetch(f.downloads[0]);if(!res.ok)throw 0;d=await res.arrayBuffer();cache.set(f.downloads[0],d)}out.file(f.path,d);count++}catch(_){fails.add(f.path.split("/").pop())}dprog(Math.round(++done/all*90)+5,"Pobieram mody serwera… "+done+"/"+all)}}))}}
+  else{let done=0;const q=[...nv];await Promise.all([0,1,2,3].map(async()=>{for(let r;(r=q.shift());){const f=fl(r);try{let d=cache.get(f.url);if(!d){const res=await fetch(f.url);if(!res.ok)throw 0;d=await res.arrayBuffer();cache.set(f.url,d)}out.file((z?at(r):jd)+f.filename,d);count++}catch(_){fails.add(f.filename)}dprog(Math.round(++done/nv.length*90)+5,"Pobieram mody… "+done+"/"+nv.length)}}))}
+  out.file("my55.pl.txt",note(side));
+  return{out,count}}
+const zipB=o=>o.generateAsync({type:"blob",compression:"DEFLATE"},m=>dprog(Math.max(1,Math.round(m.percent)),"Pakuję… "+Math.round(m.percent)+"%"));
+async function build(){
+  $("#mudl").disabled=true;$("#mudl").textContent="Pobieram…";$("#mufin").textContent="";dprog(3,"Przygotowuję paczkę…");const R=S.rows,fails=new Set,cache=new Map,ext=S.mrp?".mrpack":".zip";
+  try{
+    for(const r of R){r.nv=null;
+      if(r.act==="new")r.nv=r.u;else if(r.act==="add")r.nv=r.v;
+      else if(/^a\d/.test(r.act)){const a=r.alts[+r.act.slice(1)];r.nv=await pick(a.project_id).catch(()=>null);if(!r.nv)fails.add(a.title)}}
+    const stem="my55.pl-"+base0()+"-"+S.mc+"-"+S.loader;let blob,nm=stem+SN[SIDE]+(SIDE==="server"?".zip":ext),empty=false;
+    if(SIDE==="split"){const all=new JSZip();
+      for(const [side,n] of [["client","klient"],["server","serwer"]]){const{out}=await make(side,cache,fails);
+        if(S.mrp&&side==="client")all.file(stem+"-"+n+".mrpack",await zipB(out));
+        else for(const e of Object.values(out.files))if(!e.dir)all.file(n+"/"+e.name,await e.async("uint8array"))}
+      all.file("my55.pl.txt",note());nm=stem+SN.split+".zip";blob=await zipB(all)}
+    else{const{out,count}=await make(SIDE,cache,fails);empty=!count;if(!empty)blob=await zipB(out)}
+    if(!empty)dlf(blob,nm);
+    $("#mufin").textContent=(empty?"Nic do zapisania: brak modów dla tego wyboru.":"Gotowe: pobrano "+nm+"."+(S.mrp?" Wersję loadera "+LN[S.loader]+" ustaw w launcherze.":""))+(fails.size?" Nie udało się dodać: "+[...fails].join(", ")+".":"")}
+  catch(e){toast(e.message||"Nie udało się zbudować wyniku")}
+  dprog(0);$("#mudl").disabled=false;$("#mudl").textContent="Pobierz"}
+$("#mugo").onclick=run;$("#mudl").onclick=build;
+syncL();
+})();
 </script>
 </body>
 </html>
