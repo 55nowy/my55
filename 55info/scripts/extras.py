@@ -126,3 +126,42 @@ def wikipedia(names, img_dir: Path):
         except Exception as exc:
             print(f"[WIKI] {name}: {type(exc).__name__}", flush=True)
     return out
+
+
+def discover():
+    """Gorące tematy z X i od influencerów oraz krążące fałszywki (przez wyszukiwarkę)."""
+    prompt = (
+        "Wyszukaj w internecie tematy z ostatnich 48 godzin: (1) trendy na X (Twitter) w Polsce, "
+        "(2) głośne wypowiedzi i afery influencerów, (3) wiralowe twierdzenia podejrzane o dezinformację. "
+        "Pomiń osoby prywatne i dzieci. Dla każdego tematu podaj adres artykułu, który go opisuje "
+        "(nie posta w serwisie społecznościowym). Odpowiedz wyłącznie tablicą JSON, maks. 8 pozycji: "
+        '[{"url": "https://...", "kind": "x|influencer|dezinformacja"}]'
+    )
+    for model in SEARCHERS:
+        msg = groq(model, prompt, search=True, max_tokens=3000)
+        try:
+            text = msg["content"]
+            items = json.loads(text[text.index("["): text.rindex("]") + 1])
+        except (TypeError, KeyError, ValueError):
+            continue
+        raw = json.dumps(msg.get("executed_tools") or [], ensure_ascii=False)
+        out = []
+        for it in items[:8]:
+            try:
+                import trafilatura
+
+                url = it["url"]
+                # tylko adresy, które wyszukiwarka naprawdę odwiedziła
+                if url not in raw or re.search(r"//(www\.)?(x|twitter|tiktok|instagram|facebook|youtube)\.com", url):
+                    continue
+                meta = trafilatura.extract_metadata(trafilatura.fetch_url(url))
+                if meta and meta.title:  # prawdziwy tytuł ze strony, nie od modelu
+                    out.append({"source": url.split("/")[2].removeprefix("www."), "url": url,
+                                "title": meta.title, "published": None, "summary": "",
+                                "tags_raw": "", "kind": str(it.get("kind", ""))})
+            except Exception as exc:
+                print(f"[ODKRYWANIE] pominięto: {type(exc).__name__}", flush=True)
+        if out:
+            print(f"[ODKRYWANIE] {len(out)} tematów", flush=True)
+            return out
+    return []
