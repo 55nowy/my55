@@ -193,9 +193,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ac)}
 @media(max-width:560px){#a11y span,.btn.dc span.t,.btn.home span.t{display:none}.sel{max-width:none;flex:1 1 8rem}.hero{padding-top:1.6rem}}
 @media(pointer:coarse){.btn,.ch{min-height:2.75rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-.fab{position:fixed;z-index:35;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));height:3.4rem;padding:0 1.4rem;border:0;border-radius:99px;background:var(--ac);color:#fff;font:700 .95rem var(--mo);cursor:pointer;box-shadow:0 10px 30px -8px var(--ac);transition:transform .18s cubic-bezier(.3,1.8,.5,1)}
-.fab:hover{transform:scale(1.07) rotate(-2deg)}.fab:active{transform:scale(.94)}
-body{padding-bottom:4.5rem}
 .reel{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:1rem;background:rgba(0,0,0,.86)}
 .win{width:min(34rem,100%);height:18rem;overflow:hidden;border:2px solid var(--ac);border-radius:20px;background:var(--pn);-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
 .win div{height:6rem;display:flex;align-items:center;justify-content:center;padding:0 1.2rem;text-align:center;font:700 1.05rem/1.35 var(--sf);color:var(--hi);overflow:hidden}
@@ -204,6 +201,13 @@ body{padding-bottom:4.5rem}
 .art.in{animation:land .55s cubic-bezier(.2,1.4,.4,1)}@keyframes land{from{opacity:0;transform:scale(.94) translateY(14px)}}
 .wk{display:flex;flex-wrap:wrap;gap:1rem}.wk figure{margin:0;width:min(15rem,100%)}.wk img{width:100%;height:13rem;object-fit:cover;border-radius:12px}.wk figcaption{font-size:.75rem;color:var(--mu);margin-top:.35rem}.wk figcaption>a:first-child{display:block;font-size:.95rem;color:var(--ac)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pn{display:flex;justify-content:space-between;gap:.6rem;margin-top:1rem}
+.pn .btn{height:auto;min-height:2.75rem;padding:.6rem 1rem}.pn .nx{margin-left:auto}
+.rec{margin-top:1.6rem;display:grid;gap:.6rem;align-content:start}
+.rec h2{margin:0;font:700 1.1rem var(--sf);color:var(--hi)}
+.rec a{display:grid;gap:.3rem;padding:.8rem .9rem;border:1px solid var(--bd);border-left:3px solid var(--c);border-radius:10px;background:var(--pn);text-decoration:none;font-size:.9rem;line-height:1.4}
+.rec a:hover{border-color:var(--c)}.rec small{color:var(--c);font-weight:700}
+@media(min-width:64rem){#detail:not([hidden]){display:grid;grid-template-columns:minmax(0,52rem) minmax(0,1fr);column-gap:1.2rem;align-items:start}.back,.pn{grid-column:1}.back{justify-self:start}.rec{grid-column:2;grid-row:2;margin:0}}
 </style>
 </head>
 <body>
@@ -258,14 +262,15 @@ body{padding-bottom:4.5rem}
   <div id="detail" hidden>
     <a class="btn back" href="#"><i>←</i> Wszystkie analizy</a>
     <article class="art" id="art"></article>
+    <nav class="pn" id="pn" aria-label="Poprzedni i następny artykuł"></nav>
+    <aside class="rec" id="rec"></aside>
   </div>
 </main>
 
 <footer><div class="wrap">
   <span>my55.pl/55info — prowadzone przez 55nowy · analizy tworzone przez AI, mogą zawierać błędy</span>
-  <nav><a href="/">Strona główna</a><a href="feed.xml">RSS</a><a href="https://discord.gg/sXFHZYu6Px" target="_blank" rel="noopener noreferrer">Discord</a></nav>
+  <nav><a href="/">Strona główna</a><a href="feed.xml">RSS</a><a href="https://discord.gg/sXFHZYu6Px" target="_blank" rel="noopener noreferrer">Discord</a><button class="lnk" id="spin" type="button">Losuj analizę</button></nav>
 </div></footer>
-<button class="fab" id="spin" type="button">🎲 Losuj analizę</button>
 
 <script>
 const $=s=>document.querySelector(s),T0=document.title;
@@ -422,10 +427,18 @@ function wireDetail(a){
     window.open(DISCORD,"_blank","noopener");
     st.innerHTML='Treść zgłoszenia skopiowana do schowka. Wklej ją na <a href="'+DISCORD+'" target="_blank" rel="noopener noreferrer">naszym Discordzie</a>.'}}
 
+function around(a){
+  const L=[...DATA].sort(SORTS.new),i=L.findIndex(x=>x.id===a.id),prev=L[i-1],next=L[i+1];
+  const btn=(x,cls,label)=>x?'<a class="btn '+cls+'" href="#a-'+esc(x.id)+'" title="'+esc(x.title)+'">'+label+'</a>':"";
+  $("#pn").innerHTML=btn(prev,"pv","← Poprzedni artykuł")+btn(next,"nx","Następny artykuł →");
+  const score=x=>x.tags.filter(t=>a.tags.includes(t)).length*2+(x.source_name===a.source_name?1:0);
+  const rec=L.filter(x=>x.id!==a.id).sort((x,y)=>score(y)-score(x)).slice(0,4);
+  $("#rec").innerHTML=rec.length?'<h2>Polecane artykuły</h2>'+rec.map(x=>'<a class="'+x.cat+'" href="#a-'+esc(x.id)+'"><small>'+x.percent+'% · '+CATS[x.cat]+'</small><span>'+esc(x.title)+'</span></a>').join(""):""}
+
 function route(){
   const m=/^#a-([\w-]+)$/.exec(location.hash),a=m&&DATA.find(x=>x.id===m[1]);
   if(a){
-    $("#art").className="art "+a.cat;$("#art").innerHTML=detail(a);wireDetail(a);countUp(a);$("#art").classList.remove("in");void $("#art").offsetWidth;$("#art").classList.add("in");
+    $("#art").className="art "+a.cat;$("#art").innerHTML=detail(a);wireDetail(a);around(a);countUp(a);$("#art").classList.remove("in");void $("#art").offsetWidth;$("#art").classList.add("in");
     $("#list").hidden=true;$("#detail").hidden=false;document.title=a.title+" — 55info | my55.pl";window.scrollTo(0,0)}
   else{$("#detail").hidden=true;$("#list").hidden=false;document.title=T0}}
 addEventListener("hashchange",route);
@@ -491,7 +504,7 @@ function wireShare(a){
 /* ===== start ===== */
 async function load(){
   try{
-    const r=await fetch("articles.json",{cache:"no-cache"});
+    const r=await fetch(new URLSearchParams(location.search).has("test")?"articles.test.json":"articles.json",{cache:"no-cache"});
     if(!r.ok)throw new Error(r.status);
     const j=await r.json();if(!Array.isArray(j))throw new Error("format");
     DATA=j.filter(a=>a&&typeof a==="object").map(norm);
