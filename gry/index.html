@@ -19,7 +19,7 @@
 <link rel="alternate" type="application/rss+xml" title="55info — nowe analizy" href="55info/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script>
 try{var p=JSON.parse(localStorage.getItem('my55_pl_prefs_v1')||'{}');
 if(['crimson-55','high-contrast-dark','light-readable'].indexOf(p.theme)>-1)document.documentElement.setAttribute('data-theme',p.theme);
@@ -401,10 +401,91 @@ body.pl{overflow:hidden}
 #map.blind .c.rv{fill:var(--wr);stroke:var(--ob)}
 #map.blind .c.ok{fill:var(--ok);stroke:var(--ob)}
 #map.blind .c.tg{stroke:var(--wr);stroke-width:2.5}
+/* === v5: bajkowo, kolory, wysuwany profil, popup, sudoku === */
+:root{--sf:"Baloo 2","Playfair Display",sans-serif;--r:22px}
+.giraf{position:fixed;right:0;bottom:0;z-index:1;width:clamp(9rem,17vw,16rem);pointer-events:none;opacity:.85}
+.giraf .hd{transform-origin:60% 100%;animation:sway 6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(3deg)}}
+@media(max-width:900px){.giraf{opacity:.22}}
+.lt{border-width:2px;border-bottom-width:6px;border-color:color-mix(in srgb,var(--c) 55%,transparent);border-radius:24px}
+.lt .em{display:grid;place-items:center;width:3.2rem;height:3.2rem;border-radius:50%;background:color-mix(in srgb,var(--c) 35%,transparent)}
+.lt small{color:color-mix(in srgb,var(--c) 70%,var(--hi))}
+.feature{border:2px solid var(--c);border-bottom-width:7px;margin-bottom:1rem;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,var(--ob)),var(--ob) 75%)}
+.feature::before{display:none}.feature .badge{background:var(--c);color:#111}.feature .go{color:color-mix(in srgb,var(--c) 70%,var(--hi))}
+.tile.soon{opacity:.75;border:2px dashed var(--c)}.tile.soon:hover{border-color:var(--c)}
+#prof{display:flex;justify-content:flex-end;align-items:stretch;background:rgba(0,0,0,.35);-webkit-backdrop-filter:none;backdrop-filter:none}
+#prof .box.pf{width:min(100%,28rem);height:100dvh;max-height:100dvh;align-content:start;border-radius:26px 0 0 26px;border-width:0 0 0 2px;box-shadow:-18px 0 50px rgba(0,0,0,.5);animation:none}
+#prof.in .box.pf{animation:slide .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{transform:translateX(100%)}}
+#rec{position:fixed;right:1rem;bottom:1rem;z-index:65;width:min(23rem,calc(100% - 2rem));margin:0;padding:1.1rem;border:2px solid var(--bs);border-radius:22px;background:var(--ob);box-shadow:0 18px 50px rgba(0,0,0,.55);animation:rise .5s 1s both}
+#rec p{flex:1 1 100%;color:var(--ink);font-size:.88rem;padding-right:1.6rem}#rec b{color:var(--hi)}
+#rec .btn{background:#5865f2;border-color:#5865f2;color:#fff;width:100%}
+#rec #recx{position:absolute;top:.5rem;right:.5rem;width:2rem;height:2rem;min-height:0;padding:0;background:var(--pn);border-color:var(--bd);color:var(--ink)}
+body.pl #rec{display:none}
+.bgd{border-color:color-mix(in srgb,var(--c) 60%,transparent)}.bgd i{box-shadow:0 0 0 3px var(--c)}
+.sdw{max-width:30rem;margin:0 auto;display:grid;gap:.8rem}
+.sdi{display:flex;justify-content:space-between;font:700 .85rem var(--mo)}
+.sdg{display:grid;grid-template-columns:repeat(var(--n),1fr);border:3px solid var(--ac);border-radius:14px;overflow:hidden;background:var(--pn)}
+.sdg button{aspect-ratio:1;min-width:0;padding:0;border:0;border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);background:none;color:#60a5fa;font:800 clamp(1.1rem,calc(22vw/var(--n) + .5rem),2.4rem) var(--sf);cursor:pointer}
+.sdg button.fx{color:var(--hi)}.sdg button.br{border-right:3px solid var(--bs)}.sdg button.bb{border-bottom:3px solid var(--bs)}
+.sdg button.rel{background:var(--gl)}.sdg button.same{background:var(--ad)}.sdg button.sel{background:color-mix(in srgb,var(--wr) 35%,transparent)}.sdg button.er{color:var(--bad)}
+.sdp{display:flex;gap:.3rem}.sdp .btn{flex:1;min-width:0;padding:0;height:3rem;font:800 1.2rem var(--sf)}
+/* === v6: pasek, sudoku arcade === */
+:root{--rw:3.6rem}:root.ro{--rw:11rem}body{padding-left:var(--rw)}
+#rail{position:fixed;left:0;top:0;bottom:0;z-index:55;width:var(--rw);display:flex;flex-direction:column;gap:.4rem;padding:.6rem .4rem;background:var(--ob);border-right:2px solid var(--bd);transition:width .25s}
+#rail button{display:flex;align-items:center;gap:.6rem;height:2.8rem;padding:0;border:0;border-radius:14px;background:none;color:var(--ink);font:700 .85rem var(--sa);cursor:pointer;overflow:hidden;white-space:nowrap}
+#rail i{flex:none;width:2.7rem;text-align:center;font-style:normal;font-size:1.25rem}#rail span{display:none}.ro #rail span{display:inline}
+#rail button:hover{background:var(--ad)}#rail button.on{background:var(--ac)}
+#prof{left:var(--rw);justify-content:flex-start}#prof .box.pf{border-radius:0 26px 26px 0;border-width:0 2px 0 0}#prof.in .box.pf{animation-name:slideL}.pft{display:none}
+@keyframes slideL{from{transform:translateX(-100%)}}
+@media(max-width:560px){:root{--rw:3rem}:root.ro{--rw:9rem}#rail i{width:2.2rem}}
+#hub>.sec:first-child{margin-top:1.4rem}
+.giraf{overflow:visible}
+body.sdon main{max-width:none}body.sdon #sdv>.lh{display:none}body.sdon .giraf{opacity:.3}
+.sdw{max-width:none;display:grid;grid-template-columns:minmax(8rem,1fr) auto minmax(13rem,1fr);gap:1.5rem;align-items:center;padding-top:1rem}
+.sdL{display:flex;flex-direction:column;align-items:center;gap:1rem;font:800 1.2rem var(--sf);text-align:center}
+#sdl{display:flex;flex-direction:column;font-size:3.6rem;line-height:1.15;filter:drop-shadow(0 0 14px rgba(239,68,68,.8))}
+#sdl span{animation:beat 1.2s infinite}#sdl .off{animation:none;opacity:.35}#sdl .lost{animation:hlost .8s}
+@keyframes beat{15%{transform:scale(1.18)}30%{transform:scale(1)}}
+#sds{font-size:2.6rem;color:var(--wr)}#sdc2{font-size:1.6rem;color:#f472b6}
+.sdg{width:min(calc(100dvh - 8rem),52vw);container-type:inline-size;border:4px solid transparent;border-radius:22px;background:linear-gradient(var(--ob),var(--ob)) padding-box,conic-gradient(from var(--a),#3b82f6,#22d3ee,#6366f1,#a855f7,#3b82f6) border-box;animation:spin 6s linear infinite;box-shadow:0 0 45px -8px #a855f7}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes spin{to{--a:360deg}}
+.sdg button{font-size:calc(58cqw/var(--n))}
+.sdg button.pp2{animation:boing .5s}@keyframes boing{40%{transform:scale(1.5);background:#3b82f688}}
+.sdg.no{animation:shk .35s;box-shadow:0 0 60px #ef4444}
+.sdp{display:grid;grid-template-columns:repeat(var(--k),1fr);gap:.5rem}
+.sdp .btn{height:auto;min-height:3.6rem;border:0;border-bottom:5px solid rgba(0,0,0,.35);border-radius:18px;background:var(--c);color:#111;font:800 1.7rem var(--sf)}
+.sdp .btn:active{transform:translateY(3px) scale(.95)}.sdp .btn:disabled{opacity:.2}
+.sdR{display:grid;gap:.8rem}
+.cf{position:fixed;z-index:95;width:.6rem;height:.9rem;pointer-events:none;animation:cf 1s ease-out forwards}@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(700deg);opacity:0}}
+.yay{position:fixed;left:50%;top:40%;z-index:96;pointer-events:none;font:800 clamp(2.5rem,8vw,5rem) var(--sf);color:#fbbf24;text-shadow:0 5px 0 #be123c;white-space:nowrap;animation:vdp 1s forwards}
+@media(max-width:900px){.sdw{grid-template-columns:minmax(0,1fr);gap:.7rem}.sdL{flex-direction:row;justify-content:space-around}#sdl{flex-direction:row;font-size:2rem}#sds{font-size:1.6rem}.sdg{width:100%;max-width:calc(100dvh - 8rem);justify-self:center}.sdp{grid-template-columns:repeat(var(--m),1fr);gap:.25rem}.sdp .btn{min-height:2.8rem;padding:0;font-size:1.2rem}}
+body.wdon main{max-width:none}body.wdon #wdv>.lh{display:none}body.wdon .giraf{opacity:.3}
+.wdw{display:grid;grid-template-columns:minmax(8rem,1fr) auto minmax(19rem,1.3fr);gap:1.5rem;align-items:center;padding-top:1rem;text-align:center}
+#wdh{font-size:2.6rem;filter:drop-shadow(0 0 12px #f43f5e)}#wdp{font-size:3rem;color:#f59e0b}#wdcb{color:#f472b6;font-size:1.5rem}
+#wdg{display:grid;grid-template-columns:repeat(var(--c),auto);gap:.8rem;justify-content:center;padding:.8rem;border:4px solid transparent;border-radius:28px;background:linear-gradient(var(--ob),var(--ob)) padding-box,conic-gradient(from var(--a),#f59e0b,#f43f5e,#d946ef,#f59e0b) border-box;animation:spin 5s linear infinite;box-shadow:0 0 45px -8px #f59e0b}
+#wdg.no{animation:shk .35s;box-shadow:0 0 60px #ef4444}
+.wb{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;container-type:inline-size;width:max(8rem,min(26rem/var(--c) + 2rem,34vw/var(--c),(100dvh - 9rem)*5/(var(--r)*var(--v))))}.wb.done{filter:drop-shadow(0 0 10px #22c55e)}
+.wb i{aspect-ratio:1;display:grid;place-items:center;border:2px solid var(--bd);border-bottom-width:5px;border-radius:30%;background:var(--pn);font:800 11cqw var(--sf);font-style:normal}.wb i.f{border-color:#f59e0b}.wb i.in{animation:boing .3s}
+.wb i.g,#wdk .g{background:#22c55e;color:#04130a}.wb i.y,#wdk .y{background:#fbbf24;color:#111}.wb i.x,#wdk .x{background:#3f3f46;color:#fff}#wdk .x{opacity:.35}
+.wb i.flip{animation:flip .5s both}@keyframes flip{from{transform:rotateX(90deg) scale(1.3)}}
+.wdR{display:grid;gap:1rem}#wdm{font:800 1.3rem var(--sf)}
+#wdk{display:grid;gap:.4rem}#wdk div{display:flex;gap:.3rem}#wdk button{flex:1;min-width:0;height:3.6rem;padding:0;border:0;border-bottom:5px solid rgba(0,0,0,.45);border-radius:12px;background:var(--pn2);color:var(--ink);font:800 1.2rem var(--sf);cursor:pointer}#wdk button:active{transform:translateY(3px) scale(.92)}
+@media(max-width:900px){.wdw{grid-template-columns:minmax(0,1fr);gap:.6rem}.wdw .sdL{flex-direction:row;flex-wrap:wrap;justify-content:space-around;gap:.5rem}#wdh{font-size:1.4rem}#wdp{font-size:1.6rem}.wb{width:max(7rem,min(84vw/var(--c),(100dvh - 22rem)*5/(var(--r)*var(--v))))}#wdk button{height:2.9rem;font-size:1rem}}
+@media(max-width:900px){.sdw{overflow-x:auto}.sdg.big{width:36rem;max-width:none;justify-self:start}}
+.wdL{display:grid;gap:.8rem;align-content:center;width:100%;max-width:19rem;justify-self:center}.wdL>.btn{justify-self:start}
+.wdT{display:flex;gap:.7rem;align-items:center;text-align:left;padding:.8rem;border-radius:22px;background:linear-gradient(135deg,rgba(245,158,11,.25),var(--pn));border:1px solid rgba(245,158,11,.45)}.wdT i{font-size:2rem;font-style:normal}.wdT b{display:block;font:800 1.25rem var(--sf)}.wdT small{color:var(--mu);font-size:.78rem}
+.wdS{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.wdS>div{padding:.6rem;border-radius:20px;background:var(--pn);border:1px solid var(--bd)}.wdS .w2{grid-column:1/-1}.wdS small{display:block;font-size:.75rem;color:var(--mu)}.wdS b{font:800 1.8rem/1.2 var(--sf)}.wdS .pts b{font-size:3rem;color:#fbbf24}.wdS .low{border-color:#ef4444;color:#ef4444;animation:pg 1s infinite}
+#wdcb{justify-self:center;padding:.3rem 1.2rem;border-radius:99px;background:linear-gradient(90deg,#f43f5e,#d946ef);color:#fff;animation:beat 1.2s infinite}
+#wdm:not(:empty){padding:1rem;border-radius:22px;background:var(--pn);border:2px solid #f59e0b}#wdm p{margin:0 0 .6rem}
+.lh h1+.hst,.lh h1{display:block}
+.tut{max-width:24rem;margin:0 auto;display:grid;gap:.8rem;text-align:center}.tut .panel{margin:0}.tut .sdg{width:min(100%,20rem);margin:0 auto}.tut .sdg button.hl{background:rgba(59,130,246,.3)}.tut .sdg button.sel{background:rgba(251,191,36,.55)}.tut .sdp{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.wdL{max-width:32rem;gap:.4rem}.wdT small{display:none}.wdT{padding:.4rem .8rem}.wdS{display:flex;gap:.3rem}.wdS>div{flex:1;padding:.25rem}.wdS small{font-size:.62rem}.wdS b,.wdS .pts b{font-size:1.1rem}}
 </style>
 </head>
 <body>
 
+<nav id="rail" aria-label="Menu gracza"><button type="button" id="rx" title="Zwiń"><i>☰</i><span>Zwiń</span></button><button type="button" data-t="p" title="Profil"><i>👤</i><span>Profil</span></button><button type="button" data-t="b" title="Odznaki"><i>🏅</i><span>Odznaki</span></button><button type="button" data-t="f" title="Znajomi"><i>👥</i><span>Znajomi</span></button><button type="button" data-t="t" title="Tabela"><i>🏆</i><span>Tabela</span></button></nav>
 <header class="top"><div class="wrap">
   <div class="row">
     <a class="logo" href="/" title="my55.pl — strona główna"><img src="my55.png" alt="my55" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><b hidden>my55</b></a>
@@ -421,42 +502,40 @@ body.pl{overflow:hidden}
       <button class="btn" id="scrst" type="button">Przywróć domyślne</button>
     </div>
   </div>
-  <div class="rec" id="rec" hidden><span class="ri" aria-hidden="true">⚠️</span><p><b>Zaloguj się przez Discord, żeby nie stracić postępu!</b><br>Bez konta Twoje gwiazdki, poziom i odznaki są tylko w tej przeglądarce i znikną po wyczyszczeniu danych. Z kontem masz zapis w chmurze, znajomych i tabelę graczy.</p><a class="btn big" href="/api/auth/discord">Zaloguj przez Discord</a></div>
 </div></header>
 
 <main>
   <div id="hub">
-    <section class="gh rise">
-      <div class="eb">my55.pl <em>gry</em></div>
-      <h1>Gry <em>my55</em></h1>
-      <p>Krótkie gry do przejścia na telefonie, tablecie i komputerze. Zbieraj gwiazdki, odblokowuj poziomy, graj codzienne wyzwania i bij swoje serie.</p>
-    </section>
     <div class="sec">Wybierz grę</div>
-    <a class="feature" href="#kraj" aria-label="Zagraj w Jaki to kraj?">
+    <a class="feature" style="--c:#22c55e" href="#kraj-tryby" aria-label="Zagraj w Jaki to kraj?">
       <span class="ghost" aria-hidden="true">?</span>
       <div class="in">
         <span class="badge">Mapa świata</span>
-        <h2>Jaki to kraj?</h2>
-        <p>Kampania z 43 poziomami albo wolna gra w jednym z 24 tryby: mapa, flagi, zagadki, ludność, gospodarka, sport, pamięć i wpisywanie wszystkich krajów na czas.</p>
-        <span class="chips"><i>43 poziomy</i><i>24 tryby</i><i>Wyzwanie dnia</i></span>
+        <h2>🌍 Jaki to kraj?</h2>
+        <p>Kampania z 240 poziomami albo wolna gra w jednym z 24 tryby: mapa, flagi, zagadki, ludność, gospodarka, sport, pamięć i wpisywanie wszystkich krajów na czas.</p>
+        <span class="chips"><i>240 poziomów</i><i>24 tryby</i><i>Wyzwanie dnia</i></span>
         <span class="hst" id="hst"></span><br>
         <span class="go">Zagraj →</span>
       </div>
     </a>
+    <a class="feature" style="--c:#f59e0b" href="#wordle"><span class="ghost" aria-hidden="true">W</span><div class="in"><span class="badge">Nowy tryb</span><h2>🔤 Wordle</h2><p>Zgadnij polskie słowo z 5 liter: 12 trybów: słowo dnia, blitz, bomba, dwójka, czwórka i więcej.</p><span class="go">Zagraj →</span></div></a>
+    <a class="feature" style="--c:#3b82f6" href="#sudoku"><span class="ghost" aria-hidden="true">9</span><div class="in"><span class="badge">Nowość</span><h2>5️⃣ Sudoku</h2><p>Kampania z 1000 poziomów i wolna gra: plansze 4×4, 6×6, 9×9, 16×16 i 25×25, trzy poziomy trudności i gra na czas.</p><span class="hst" id="sst"></span><br><span class="go">Zagraj →</span></div></a>
     <div class="sec">Wkrótce</div>
     <div class="tiles">
-      <div class="tile soon"><h3>Nowa gra #1</h3><p>Pracujemy nad kolejnymi grami. Pomysły podrzuć na Discordzie.</p><code>wkrótce</code></div>
-      <div class="tile soon"><h3>Nowa gra #2</h3><p>Kolejne gry pojawią się tutaj.</p><code>wkrótce</code></div>
-      <div class="tile soon"><h3>Nowa gra #3</h3><p>Kolejne gry pojawią się tutaj.</p><code>wkrótce</code></div>
+      <div class="tile soon" style="--c:#f472b6"><h3>Nowa gra #1</h3><p>Pracujemy nad kolejnymi grami. Pomysły podrzuć na Discordzie.</p><code>wkrótce</code></div>
+      <div class="tile soon" style="--c:#fbbf24"><h3>Nowa gra #2</h3><p>Kolejne gry pojawią się tutaj.</p><code>wkrótce</code></div>
     </div>
   </div>
 
   <div id="lv" hidden>
-    <div class="lh"><div><div class="eb">my55.pl/gry</div><h1>Jaki to kraj?</h1><span class="hst" id="lst"></span></div><a class="btn" href="#gry">← Gry</a></div>
-    <div class="tabs" id="tabs"><a href="#kraj" data-t="c">🎯 Kampania</a><a href="#kraj-tryby" data-t="m">🎛️ Wybierz tryb</a></div>
+    <div class="lh"><div><h1>🌍 Jaki to kraj?</h1><span class="hst" id="lst"></span></div><a class="btn" href="#gry">← Gry</a></div>
+    <div class="tabs" id="tabs"><a href="#kraj-tryby" data-t="m">🎛️ Wybierz tryb</a><a href="#kraj" data-t="c">🎯 Kampania</a></div>
     <div id="tabc"></div>
     <div id="lerr"></div>
   </div>
+  <div id="sdv" hidden><div class="lh"><div><h1>5️⃣ Sudoku</h1><span class="hst" id="sst2"></span></div><a class="btn" href="#gry">← Gry</a></div>
+    <div class="tabs" id="sdt"><a href="#sudoku">🎯 Kampania</a><a href="#sudoku-tryby">🎛️ Wybierz tryb</a><a href="#sudoku-samouczek">🎓 Samouczek</a></div><div id="sdc"></div></div>
+  <div id="wdv" hidden><div class="lh"><h1>🔤 Wordle</h1><a class="btn" href="#gry">← Gry</a></div><div id="wdc"></div></div>
 </main>
 
 <div id="cfg" class="mdl" hidden></div>
@@ -479,6 +558,14 @@ body.pl{overflow:hidden}
 
 
 
+  <div class="rec" id="rec" hidden><span class="ri" aria-hidden="true">⚠️</span><p><b>Zaloguj się przez Discord, żeby nie stracić postępu!</b><br>Bez konta Twoje gwiazdki, poziom i odznaki są tylko w tej przeglądarce i znikną po wyczyszczeniu danych. Z kontem masz zapis w chmurze, znajomych i tabelę graczy.</p><a class="btn big" href="/api/auth/discord">Zaloguj przez Discord</a><button class="btn" id="recx" type="button" aria-label="Zamknij">✕</button></div>
+<svg class="giraf" viewBox="0 0 200 300" aria-hidden="true"><defs><pattern id="p55" width="38" height="44" patternUnits="userSpaceOnUse"><rect width="38" height="44" fill="#fbbf47"/><ellipse cx="17" cy="20" rx="14" ry="12" fill="#b4532a" opacity=".28"/><text x="7" y="26" font="800 17px sans-serif" style="font:800 17px sans-serif" fill="#8a3b1c" opacity=".5">55</text></pattern></defs>
+<g stroke="#3b1f12" stroke-width="4" stroke-linejoin="round"><path id="gn" d="M88 120L140 112L170 320L95 320Z" fill="url(#p55)"/><g id="gh"><g class="hd">
+<path d="M88 52L80 22M122 48L130 18"/><circle cx="79" cy="18" r="9" fill="#ef4444"/><circle cx="132" cy="14" r="9" fill="#ef4444"/>
+<path d="M82 68Q40 40 36 66Q52 88 84 84ZM130 62Q172 34 178 60Q160 84 134 80Z" fill="#fbbf47"/>
+<ellipse cx="102" cy="92" rx="40" ry="50" fill="#fbbf47"/><ellipse cx="88" cy="128" rx="40" ry="27" fill="#fde3b0"/>
+<g fill="#fff" stroke-width="3"><ellipse cx="85" cy="78" rx="13" ry="15"/><ellipse cx="119" cy="75" rx="13" ry="15"/></g><g fill="#1a0f0a" stroke="none"><circle cx="87" cy="81" r="8"/><circle cx="117" cy="78" r="8"/><circle cx="76" cy="122" r="4"/><circle cx="98" cy="121" r="4"/></g><g fill="#fff" stroke="none"><circle cx="90" cy="77" r="3.5"/><circle cx="120" cy="74" r="3.5"/><circle cx="84" cy="85" r="1.5"/><circle cx="114" cy="82" r="1.5"/></g><path d="M72 66L66 58M82 62L80 53M122 59L125 50M131 64L138 57" fill="none" stroke-width="3"/>
+<path d="M70 137Q88 150 108 136" fill="none"/></g></g></g></svg>
 <footer><div class="wrap">
   <span>my55.pl — prowadzone przez 55nowy</span>
   <nav><a href="/55info">/55info</a><a href="/55tools">/55tools</a><a href="/km">/km</a><a href="/55bot">/55bot</a><a href="/55nowy">/55nowy</a><a href="55info/feed.xml">RSS</a></nav>
@@ -655,6 +742,8 @@ const LV=[
 ["Świat 4 · Mistrzostwa","Podróż przez kontynent","🚆","trip",2,null,3],["Świat 4 · Mistrzostwa","Ile mieszkańców?","🔢","popq",2,null,8],["Świat 4 · Mistrzostwa","Anagramy","🔤","ana",2,null,8],["Świat 4 · Mistrzostwa","Zagadki: mistrz","👑","rid",3,null,6],["Świat 4 · Mistrzostwa","Flagi: ekspert","🏴","flag",3,null,10],["Świat 4 · Mistrzostwa","Blitz świata","🔥","blitz",3,null,1],["Świat 4 · Mistrzostwa","Pamięć mistrza","🧠","seq",3,null,5],["Świat 4 · Mistrzostwa","Wielka wyprawa","🏆","trip",3,null,3,{tp:{inp:"click",rid:true,tm:"sw"}}],["Świat 4 · Mistrzostwa","Wszystkie kraje świata","🌍","type",3,null,1],
 ["Świat 5 · Legendy","Stolice na mapie","🏛️","cap",2,null,8],["Świat 5 · Legendy","Narysuj granice","✏️","draw",1,null,3],["Świat 5 · Legendy","Narysuj flagę","🎨","flagdraw",1,null,3],["Świat 5 · Legendy","Ile sąsiadów?","🧮","nbc",2,null,8],["Świat 5 · Legendy","Podróż z klawiatury","⌨️","trip",2,null,3,{tp:{inp:"type",rid:false,tm:"sw"}}],["Świat 5 · Legendy","Memory: stolice","🃏","memo",2,null,2],["Świat 5 · Legendy","Wymień kraje Azji","⌨️","type",2,"as",1],["Świat 5 · Legendy","Waluty: ekspert","💶","cur",3,null,8],["Świat 5 · Legendy","Blitz Ameryk","⚡","blitz",3,"am",1],["Świat 5 · Legendy","Podróż legendy","👑","trip",3,null,3,{tp:{inp:"type",rid:true,tm:"300"}}]
 ].map((a,i)=>({id:"k"+(i+1),g:a[0],t:a[1],e:a[2],m:a[3],d:a[4],r:a[5],n:a[6],...(a[7]||{})}));
+{const M_="find,flag,capq,sil,rid,flagmap,pop,cap,odd,cur,nbc,trip,popq,ana,memo,eco,seq,nb,sport,sort,cont,blitz".split(","),W_="Dżungla,Ocean,Pustynia,Kosmos,Lodowiec,Wulkan,Wyspa skarbów,Chmury,Neon,Galaktyka".split(","),G_=[null,"eu","af","as","am"];
+for(let i=43;i<240;i++){const j=i-43,w=j/20|0,m=M_[(j+w*3)%M_.length],M=MODES[m];LV.push({id:"k"+(i+1),g:"Świat "+(w+6)+" · "+W_[w],t:M.t,e:M.e,m,d:Math.min(3,1+(w/3|0)+(j%20===19?1:0)),r:M.rg&&!["eco","sport","cont"].includes(m)?G_[(j+w)%5]:null,n:m==="trip"?3:m==="memo"?2:m==="blitz"?1:m==="nb"||m==="seq"||m==="sort"?5:8+(w>4?2:0)})}}
 const FACT="Poland|pl|Warszawa|38|złoty;Germany|de|Berlin|84|euro;France|fr|Paryż|68|euro;Spain|es|Madryt|48|euro;Italy|it|Rzym|59|euro;United Kingdom|gb|Londyn|68|funt szterling;Ireland|ie|Dublin|5.3|euro;Portugal|pt|Lizbona|10.4|euro;Netherlands|nl|Amsterdam|17.9|euro;Belgium|be|Bruksela|11.7|euro;Switzerland|ch|Berno|8.8|frank szwajcarski;Austria|at|Wiedeń|9.1|euro;Czechia|cz|Praga|10.9|korona czeska;Slovakia|sk|Bratysława|5.4|euro;Hungary|hu|Budapeszt|9.6|forint;Romania|ro|Bukareszt|19|lej rumuński;Bulgaria|bg|Sofia|6.4|;Greece|gr|Ateny|10.4|euro;Ukraine|ua|Kijów|37|hrywna;Belarus|by|Mińsk|9.1|rubel białoruski;Lithuania|lt|Wilno|2.9|euro;Sweden|se|Sztokholm|10.5|korona szwedzka;Norway|no|Oslo|5.5|korona norweska;Finland|fi|Helsinki|5.6|euro;Denmark|dk|Kopenhaga|5.9|korona duńska;Iceland|is|Reykjavík|0.38|korona islandzka;Croatia|hr|Zagrzeb|3.9|euro;Serbia|rs|Belgrad|6.6|dinar serbski;Turkey|tr|Ankara|85|lira turecka;Russia|ru|Moskwa|144|rubel rosyjski;China|cn|Pekin|1410|juan;India|in|Nowe Delhi|1430|rupia indyjska;Japan|jp|Tokio|124|jen;South Korea|kr|Seul|51.7|won południowokoreański;Thailand|th|Bangkok|71.8|bat;Vietnam|vn|Hanoi|99|dong;Indonesia|id|Dżakarta|278|rupia indonezyjska;Philippines|ph|Manila|117|peso filipińskie;Malaysia|my|Kuala Lumpur|34|ringgit;Pakistan|pk|Islamabad|240|rupia pakistańska;Bangladesh|bd|Dhaka|173|taka;Iran|ir|Teheran|89|rial irański;Iraq|iq|Bagdad|45|dinar iracki;Saudi Arabia|sa|Rijad|36|rial saudyjski;Kazakhstan|kz|Astana|19.8|tenge;Mongolia|mn|Ułan Bator|3.4|tugrik;Afghanistan|af|Kabul|42|afgani;United Arab Emirates|ae|Abu Zabi|9.5|dirham ZEA;Nepal|np|Katmandu|30|rupia nepalska;Sri Lanka|lk|Kolombo|22|rupia lankijska;Egypt|eg|Kair|112|funt egipski;Nigeria|ng|Abudża|224|naira;South Africa|za||60|rand;Kenya|ke|Nairobi|55|szyling kenijski;Ethiopia|et|Addis Abeba|126|birr;Morocco|ma|Rabat|37|dirham marokański;Algeria|dz|Algier|45|dinar algierski;Ghana|gh|Akra|34|cedi;Tanzania|tz|Dodoma|67|szyling tanzański;Dem. Rep. Congo|cd|Kinszasa|102|frank kongijski;Libya|ly|Trypolis|6.9|dinar libijski;Tunisia|tn|Tunis|12|dinar tunezyjski;Uganda|ug|Kampala|48|szyling ugandyjski;Angola|ao|Luanda|36|kwanza;Madagascar|mg|Antananarywa|30|ariary;Botswana|bw|Gaborone|2.6|pula;Zambia|zm|Lusaka|20.5|kwacha;United States of America|us|Waszyngton|335|dolar amerykański;Canada|ca|Ottawa|40|dolar kanadyjski;Mexico|mx|Meksyk|128|peso meksykańskie;Brazil|br|Brasília|216|real;Argentina|ar|Buenos Aires|46|peso argentyńskie;Chile|cl|Santiago|19.6|peso chilijskie;Peru|pe|Lima|34|sol;Colombia|co|Bogota|52|peso kolumbijskie;Venezuela|ve|Caracas|28|boliwar;Cuba|cu|Hawana|11|peso kubańskie;Bolivia|bo||12.2|boliviano;Ecuador|ec|Quito|18|dolar amerykański;Uruguay|uy|Montevideo|3.4|peso urugwajskie;Panama|pa|Panama|4.4|balboa;Costa Rica|cr|San José|5.2|kolon kostarykański;Guatemala|gt|Gwatemala|17.6|quetzal;Jamaica|jm|Kingston|2.8|dolar jamajski;Australia|au|Canberra|26.6|dolar australijski;New Zealand|nz|Wellington|5.2|dolar nowozelandzki;Papua New Guinea|pg|Port Moresby|10.3|kina";
 const MORE=`
 Zimbabwe|zw|Harare|16.3|dolar zimbabweński|Zimbabwe|Nazwa pochodzi od ruin Wielkiego Zimbabwe, a na granicy leżą Wodospady Wiktorii.
@@ -902,10 +991,10 @@ const toast=t=>{const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(
 function route(){
   let h=location.hash;if(h==="#profil"||h==="#kraj-profil"){history.replaceState(null,"",location.pathname+location.search);h="";setTimeout(()=>openProf(),0)}
   const tab=h==="#kraj"?"c":h==="#kraj-tryby"?"m":null;
-  closePlay();$("#cfg").hidden=true;$("#hub").hidden=!!tab;$("#lv").hidden=!tab;
+  closePlay();sdStop();wdStop();const wdh=h.startsWith("#wordle");$("#wdv").hidden=!wdh;if(wdh)wdRoute(h);const sdh=h.startsWith("#sudoku");$("#sdv").hidden=!sdh;if(sdh){sdMenu(h==="#sudoku-tryby");if(h==="#sudoku-samouczek")sdTut()}$("#cfg").hidden=true;$("#hub").hidden=!!tab||sdh||wdh;$("#lv").hidden=!tab;
   if(tab){document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===tab));$("#lerr").textContent="";({c:tabCamp,m:tabModes})[tab]();
     $("#lst").textContent="⭐ "+tot()+"/"+LV.length*3+" · ukończono "+LV.filter(l=>PR.s[l.id]>0).length+"/"+LV.length}
-  else $("#hst").textContent="⭐ "+tot()+"/"+LV.length*3;
+  sdStat();if(!tab)$("#hst").textContent="⭐ "+tot()+"/"+LV.length*3;
   scrollTo(0,0)}
 function tabCamp(){
   const ok=i=>i===0||(PR.s[LV[i-1].id]||0)>=1,cur=LV.findIndex((l,i)=>ok(i)&&!PR.s[l.id]),gs={};
@@ -915,14 +1004,13 @@ function tabCamp(){
   let g="",h="";
   LV.forEach((l,i)=>{if(l.g!==g){g=l.g;const o=gs[g];h+=(h?"</div>":"")+'<div class="sec">'+g+' · ⭐ '+o.s+'/'+o.n+(o.d===o.n/3?" ✓":"")+'</div><div class="lvg">'}
     const s=PR.s[l.id]||0,bo=i+1===LV.length||LV[i+1].g!==l.g;
-    h+='<button class="lt'+(i===cur?" cur":"")+'" style="--c:'+MODES[l.m].c+'" data-i="'+i+'" type="button"'+(ok(i)?"":" disabled")+'><span class="n">'+(i+1)+(bo?" · 👑 BOSS":"")+'</span><span class="em">'+(ok(i)?l.e:"🔒")+'</span><b>'+l.t+'</b><small>'+MODES[l.m].t+' · '+D3[l.d-1]+(l.tp&&l.tp.inp==="type"?" · ⌨️":"")+(l.tp&&l.tp.tm==="sw"?" · ⏱":"")+'</small><span class="stars" aria-label="'+s+' z 3 gwiazdek">'+[0,1,2].map(k=>k<s?"★":"☆").join("")+'</span></button>'});
+    h+='<button class="lt'+(i===cur?" cur":"")+'" style="--c:'+hc(i)+'" data-i="'+i+'" type="button"'+(ok(i)?"":" disabled")+'><span class="n">'+(i+1)+(bo?" · 👑 BOSS":"")+'</span><span class="em">'+(ok(i)?l.e:"🔒")+'</span><b>'+l.t+'</b><small>'+MODES[l.m].t+' · '+D3[l.d-1]+(l.tp&&l.tp.inp==="type"?" · ⌨️":"")+(l.tp&&l.tp.tm==="sw"?" · ⏱":"")+'</small><span class="stars" aria-label="'+s+' z 3 gwiazdek">'+[0,1,2].map(k=>k<s?"★":"☆").join("")+'</span></button>'});
   $("#tabc").innerHTML=top+h+"</div>";
   document.querySelectorAll("#tabc .lt").forEach(b=>b.onclick=()=>startLevel(LV[+b.dataset.i]));
   if($("#cgo"))$("#cgo").onclick=()=>startLevel(LV[cur])}
 function tabModes(){
-  const g={};Object.keys(MODES).forEach(k=>(g[MODES[k].g]=g[MODES[k].g]||[]).push(k));
-  $("#tabc").innerHTML=Object.keys(g).map(n=>'<div class="sec">'+n+'</div><div class="lvg">'+g[n].map(k=>{const M=MODES[k],b=Math.max(0,...Object.keys(PR.b).filter(x=>x.startsWith("f:"+k+":")).map(x=>PR.b[x]));
-    return'<button class="lt" style="--c:'+M.c+'" data-m="'+k+'" type="button"><span class="em">'+M.e+'</span><b>'+M.t+'</b><p>'+M.d+'</p><span class="stars" style="font:700 .7rem var(--mo);letter-spacing:0">'+(b?"Rekord: "+b:"Nowy tryb")+'</span></button>'}).join("")+"</div>").join("");
+  $("#tabc").innerHTML='<div class="lvg">'+Object.keys(MODES).map(k=>{const M=MODES[k],b=Math.max(0,...Object.keys(PR.b).filter(x=>x.startsWith("f:"+k+":")).map(x=>PR.b[x]));
+    return'<button class="lt" style="--c:'+hc(Object.keys(MODES).indexOf(k))+'" data-m="'+k+'" type="button"><span class="em">'+M.e+'</span><b>'+M.t+'</b><p>'+M.d+'</p><span class="stars" style="font:700 .7rem var(--mo);letter-spacing:0">'+(b?"Rekord: "+b:"Nowy tryb")+'</span></button>'}).join("")+"</div>";
   document.querySelectorAll("#tabc .lt").forEach(b=>b.onclick=()=>b.dataset.m==="learn"?startLevel({m:"learn",n:1,e:MODES.learn.e,t:MODES.learn.t}):b.dataset.m==="trace"?openTrace():b.dataset.m==="flagtrace"?openTrace("flag"):openCfg(b.dataset.m))}
 function openCfg(k){
   const M=MODES[k],l=PR.l[k]||{d:1,r:""},R2=[["","Świat"],["eu","Europa"],["af","Afryka"],["as","Azja"],["am","Ameryki"],["oc","Oceania"]],sg=(id,a,v)=>'<div class="sg" id="'+id+'">'+a.map(([x,n])=>'<button class="btn" type="button" data-v="'+x+'" aria-pressed="'+(String(v)===String(x))+'">'+n+'</button>').join("")+"</div>";
@@ -937,7 +1025,7 @@ let cpt=0;
 async function api(p,o){const r=await fetch("/api"+p,Object.assign({credentials:"same-origin",headers:{"Content-Type":"application/json"}},o));if(!r.ok)throw new Error(r.status);return r.json()}
 function cloudPush(now){clearTimeout(cpt);cpt=setTimeout(async()=>{if(!CL.user)return;try{const j=await api("/save",{method:"PUT",body:JSON.stringify(PR)});if(j&&j.data){mergeIn(j.data);try{localStorage.setItem(SK,JSON.stringify(PR))}catch(_){}}CL.t=Date.now()}catch(_){}},now?0:1500)}
 async function cloudSync(){try{const j=await api("/save");if(j&&j.data)mergeIn(j.data);save();CL.t=Date.now();if(!$("#prof").hidden)profUI();return true}catch(_){return false}}
-async function cloudInit(){try{const j=await api("/me");if(!j||j.ok!==true)throw 0;CL.on=true;CL.user=j.user||null;if(CL.user){await cloudSync();await loadFr()}meUI();if($("#pl").hidden)route()}catch(_){CL.on=false;meUI()}}
+async function cloudInit(){try{const j=await api("/me");if(!j||j.ok!==true)throw 0;CL.on=true;CL.user=j.user||null;if(CL.user){await cloudSync();await loadFr()}meUI();if($("#pl").hidden&&!SD&&!WG)route()}catch(_){CL.on=false;meUI()}}
 /* ===== profil globalny: poziom, odznaki, pass dzienny, znajomi, tabela ===== */
 const day=(d=new Date())=>d.toLocaleDateString("sv",{timeZone:"Europe/Warsaw"});
 const prevDay=()=>day(new Date(Date.now()-864e5));
@@ -950,20 +1038,22 @@ const rw=n=>{const p=(n-1)%7+1;return 25+p*5+(p===7?100:0)};
 function dpState(){const d=PR.dp||{},t=day(),on=d.last===t,sk=on||d.last===prevDay()?d.streak||0:0;return{can:!on,sk,next:on?sk:sk+1}}
 function claimDaily(){const s=dpState();if(!s.can)return;const r=rw(s.next),o=PR.dp||{};PR.dp={last:day(),streak:s.next,best:Math.max(s.next,o.best||0),bonus:(o.bonus||0)+r};save();toast("🎁 +"+r+" XP · seria "+s.next+" dni");profUI()}
 function mergeDp(n){if(!n||typeof n.last!=="string")return;const a=PR.dp||{last:"",streak:0,best:0,bonus:0},w=n.last>=a.last?n:a;PR.dp={last:w.last,streak:+w.streak||0,best:Math.max(+a.best||0,+n.best||0,+w.streak||0),bonus:Math.max(+a.bonus||0,+n.bonus||0)}}
-const BG=[["⭐","Pierwsza gwiazdka",x=>x.st>=1],["🌟","10 gwiazdek",x=>x.st>=10],["💫","25 gwiazdek",x=>x.st>=25],["🌠","50 gwiazdek",x=>x.st>=50],["🏆","Wszystkie gwiazdki",x=>x.st>=x.max],
-["🗺️","Pierwszy poziom",x=>x.lv>=1],["🧭","10 poziomów",x=>x.lv>=10],["🌍","Kampania ukończona",x=>x.lv>=x.nl],
+const BG=[["⭐","Pierwsza gwiazdka",x=>x.st>=1],["🌟","10 gwiazdek",x=>x.st>=10],["💫","25 gwiazdek",x=>x.st>=25],["🌠","50 gwiazdek",x=>x.st>=50],["🏆","Wszystkie gwiazdki",x=>x.ks>=x.max],
+["🗺️","Pierwszy poziom",x=>x.lv>=1],["🧭","10 poziomów",x=>x.lv>=10],["🌍","Kampania ukończona",x=>x.kl>=x.nl],
 ["🎮","10 rozegranych gier",x=>x.p>=10],["🕹️","100 rozegranych gier",x=>x.p>=100],["🔥","500 rozegranych gier",x=>x.p>=500],
 ["📅","3 dni z rzędu",x=>x.sr>=3],["🗓️","7 dni z rzędu",x=>x.sr>=7],["💎","30 dni z rzędu",x=>x.sr>=30],
 ["🚀","Poziom 5",x=>x.l>=5],["👑","Poziom 10",x=>x.l>=10],["🌌","Poziom 25",x=>x.l>=25],
-["🏅","Wszystkie kraje na czas",x=>x.a>=1],["🤝","Pierwszy znajomy",x=>x.fr>=1],["🎉","5 znajomych",x=>x.fr>=5]];
-function ctx(){let st=0,lv=0;for(const k in PR.s){st+=PR.s[k];if(PR.s[k]>0)lv++}return{st,max:LV.length*3,lv,nl:LV.length,p:PR.p||0,sr:Math.max((PR.dp&&PR.dp.best)||0,dpState().sk),l:lvOf(xpOf()).l,a:Object.keys(PR.a).length,fr:(CL.fr||[]).length}}
+["🏅","Wszystkie kraje na czas",x=>x.a>=1],["🤝","Pierwszy znajomy",x=>x.fr>=1],["🎉","5 znajomych",x=>x.fr>=5],
+ ["🎓","Absolwent sudoku",x=>x.tut>=1],["🦒","Pierwsze sudoku",x=>x.sw>=1],["🔢","10 sudoku",x=>x.sw>=10],["🐘","50 sudoku",x=>x.sw>=50],["🎯","Sudoku bez błędu",x=>x.sc>=1],["🦉","10 bezbłędnych",x=>x.sc>=10],["🧠","Trudne 9×9",x=>x.sh>=1],["🐆","4×4 w 30 sekund",x=>x.sf>=1],["🌱","10 poziomów sudoku",x=>x.su>=10],["🏰","100 poziomów sudoku",x=>x.su>=100],["👾","Potwór 16×16",x=>x.s16>=1],
+ ["✨","100 gwiazdek",x=>x.st>=100],["🍭","1000 XP",x=>x.xp>=1000],["🚁","10 000 XP",x=>x.xp>=10000],["🎪","1000 gier",x=>x.p>=1000],["🎈","10 znajomych",x=>x.fr>=10]];
+function ctx(){let st=0,lv=0;for(const k in PR.s){st+=PR.s[k];if(PR.s[k]>0)lv++}let ks=0,kl=0,su=0;for(const k in PR.s){if(k[0]==="k"){ks+=PR.s[k];if(PR.s[k])kl++}else if(k[0]==="s"&&PR.s[k])su++}const b=PR.b||{};return{st,ks,kl,su,sw:b["sd:wins"]||0,sc:b["sd:clean"]||0,sh:b["sd:hard"]||0,sf:b["sd:fast"]||0,s16:b["sd:16"]||0,tut:b["sd:tut"]||0,xp:xpOf(),max:LV.length*3,lv,nl:LV.length,p:PR.p||0,sr:Math.max((PR.dp&&PR.dp.best)||0,dpState().sk),l:lvOf(xpOf()).l,a:Object.keys(PR.a).length,fr:(CL.fr||[]).length}}
 const avOk=a=>a&&String(a).startsWith("https://cdn.discordapp.com/");
 const av=(u,c)=>avOk(u&&u.avatar)?'<img class="mav" alt="" referrerpolicy="no-referrer" style="--r1:'+c+'" src="'+esc(u.avatar)+'">':'<span class="mav" style="--r1:'+c+'">'+esc(((u&&u.name)||"G")[0].toUpperCase())+"</span>";
 let LS=0;
-function meUI(){const e=$("#me");if(!e)return;const v=lvOf(xpOf()),u=CL.user,c=ring(v.l);{const r=$("#rec");if(r)r.hidden=!(CL.on&&!CL.user)}if(LS&&v.l>LS)toast("🎉 Poziom "+v.l+": "+ttl(v.l));LS=v.l;
+function meUI(){const e=$("#me");if(!e)return;const v=lvOf(xpOf()),u=CL.user,c=ring(v.l);{const r=$("#rec");if(r)r.hidden=!(CL.on&&!CL.user)||recOff()}if(LS&&v.l>LS)toast("🎉 Poziom "+v.l+": "+ttl(v.l));LS=v.l;
   e.innerHTML=av(u,c)+'<span class="mt"><b>'+esc(u?u.name:"Gość")+"</b><small>Poz. "+v.l+'</small></span><i class="mb"><u style="width:'+Math.round(v.cur/v.need*100)+'%"></u></i>'+(dpState().can?'<em class="dt"></em>':"")}
 let PT="p",TF=0;
-function openProf(t){PT=t||"p";$("#prof").hidden=false;profUI();if(CL.user)loadFr().then(()=>{if(!$("#prof").hidden)profUI()})}
+function openProf(t){PT=t||"p";const P_=$("#prof");P_.hidden=false;P_.classList.add("in");setTimeout(()=>P_.classList.remove("in"),400);profUI();if(CL.user)loadFr().then(()=>{if(!$("#prof").hidden)profUI()})}
 async function loadFr(){try{CL.fr=(await api("/friends")).friends||[]}catch(_){CL.fr=CL.fr||[]}}
 const urow=(p,btn,rk)=>{const l=lvOf(p.xp||0).l,u=CL.user;return'<div class="ur'+(u&&p.id===u.id?" m2":"")+'">'+(rk?'<span class="rk">'+rk+"</span>":"")+av(p,ring(l))+"<div><b>"+esc(p.name)+"</b><small>Poz. "+l+" · ⭐ "+(p.st||0)+" · "+(p.lv||0)+" poz. · seria "+(p.sr||0)+"</small></div>"+(btn||"")+"</div>"};
 const loginBtn='<a class="btn pri big" href="/api/auth/discord">Zaloguj przez Discord</a>';
@@ -981,7 +1071,7 @@ function profUI(){
     if(u){$("#lo2").onclick=async()=>{try{await api("/logout",{method:"POST"})}catch(_){}CL.user=null;CL.fr=[];meUI();toast("Wylogowano");profUI()};
       $("#dl2").onclick=async()=>{if(confirm("Usunąć konto z chmury, znajomych i miejsce w tabeli? Postęp w tej przeglądarce zostanie."))try{await api("/save",{method:"DELETE"});await api("/logout",{method:"POST"});CL.user=null;CL.fr=[];meUI();toast("Konto z chmury usunięte");profUI()}catch(_){toast("Nie udało się usunąć")}}}}
   else if(PT==="b"){const n=BG.filter(b=>b[2](c)).length;
-    B.innerHTML='<p class="emp" style="padding:0">Odblokowano '+n+" z "+BG.length+" odznak</p>"+'<div class="bgs">'+BG.map(b=>'<div class="bgd'+(b[2](c)?"":" lk")+'"><i>'+(b[2](c)?b[0]:"🔒")+"</i>"+b[1]+"</div>").join("")+"</div>"}
+    B.innerHTML='<p class="emp" style="padding:0">Odblokowano '+n+" z "+BG.length+" odznak</p>"+'<div class="bgs">'+BG.map((b,j)=>'<div style="--c:'+hc(j)+'" class="bgd'+(b[2](c)?"":" lk")+'"><i>'+(b[2](c)?b[0]:"🔒")+"</i>"+b[1]+"</div>").join("")+"</div>"}
   else if(PT==="f"){
     if(!u){B.innerHTML='<div class="pc2"><h3>Znajomi</h3><p>Zaloguj się, żeby wyszukiwać graczy po nazwie, dodawać znajomych i oglądać ich poziomy.</p>'+loginBtn+"</div>";return}
     const fr=CL.fr||[],ids=new Set(fr.map(f=>f.id));
@@ -1445,6 +1535,141 @@ $("#x").onclick=()=>{closePlay();route()};
 addEventListener("keydown",e=>{if($("#pl").hidden)return;if(e.key==="Escape"){closePlay();route()}else if(e.key==="Enter"&&done&&$("#rs").hidden&&document.activeElement.tagName!=="INPUT"){const b=$("#acts .pri");if(b&&document.activeElement!==b)b.click()}});
 let ty=0;$("#sh").addEventListener("touchstart",e=>{ty=e.touches[0].clientY},{passive:true});
 $("#sh").addEventListener("touchend",e=>{if(ty-e.changedTouches[0].clientY>50&&done&&$("#acts .pri"))$("#acts .pri").click()},{passive:true});
+
+const hc=i=>"hsl("+Math.round(i*137.5+200)%360+" 75% 60%)";
+const recOff=()=>{try{return Date.now()-localStorage.getItem("my55_rec_x")<864e5}catch(_){return false}};
+$("#recx").onclick=()=>{try{localStorage.setItem("my55_rec_x",Date.now())}catch(_){}$("#rec").hidden=true};
+/* ===== sudoku ===== */
+let SD=null,sdTm=0;
+const SDL=Array.from({length:1000},(_,j)=>{const i=j+1,n=i%100===0?25:i%20===0?16:i<=10?4:i<=30?6:9;
+return{id:"s"+i,n,d:n===4?(i<6?1:2):n===6?(i<18?1:i<25?2:3):n===9?(i<=80?1:i<=200?2:i<=500?3:4):n===16?(i<200?1:i<400?2:i<700?3:4):(i<=300?1:i<=600?2:3)}});
+const sdCh=v=>v?v.toString(36).toUpperCase():"",sdD=["Łatwy","Średni","Trudny","Ekstremalny"],sdLv=n=>n===25?8:n===16?5:3;
+const sdBox=n=>{const r=n===25?5:n===16?4:n===9?3:2;return[r,n/r]};
+function sdOk(g,n,i,v){const[br,bc]=sdBox(n),r=i/n|0,c=i%n;for(let k=0;k<n;k++)if(g[r*n+k]===v||g[k*n+c]===v)return false;for(let y=r-r%br;y<r-r%br+br;y++)for(let x=c-c%bc;x<c-c%bc+bc;x++)if(g[y*n+x]===v)return false;return true}
+function sdCount(g,n){let at=-1,best;for(let i=0;i<n*n;i++)if(!g[i]){const o=[];for(let v=1;v<=n;v++)if(sdOk(g,n,i,v))o.push(v);if(at<0||o.length<best.length){at=i;best=o;if(o.length<2)break}}if(at<0)return 1;let s=0;for(const v of best){g[at]=v;s+=sdCount(g,n);g[at]=0;if(s>1)break}return s}
+function sdGen(n,d,seed){let a=seed;const rn=seed?()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}:Math.random;
+  const sh=l=>{for(let i=l.length-1;i>0;i--){const j=rn()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l},seq=k=>Array.from({length:k},(_,i)=>i);
+  const[br,bc]=sdBox(n),ord=(s)=>sh(seq(n/s)).flatMap(b=>sh(seq(s)).map(x=>b*s+x)),R_=ord(br),C=ord(bc),D=sh(seq(n));
+  const sol=R_.flatMap(r=>C.map(c=>D[(bc*(r%br)+(r/br|0)+c)%n]+1)),g=sol.slice();let holes={4:[6,8,10,11],6:[14,18,22,24],9:[36,46,52,58],16:[90,115,140,160],25:[150,200,260,320]}[n][d-1];
+  for(const i of sh(seq(n*n))){if(!holes)break;const v=g[i];g[i]=0;let u;if(n>9){let c=0;for(let x=1;x<=n;x++)if(sdOk(g,n,i,x))c++;u=c===1}else u=sdCount(g.slice(),n)===1;if(u)holes--;else g[i]=v}return{g,sol}}
+function sdStop(){clearInterval(sdTm);SD=null;document.body.classList.remove("sdon")}
+function sdStat(){let s=0,d=0;SDL.forEach(l=>{const v=PR.s[l.id]||0;s+=v;if(v)d++});$("#sst").textContent=$("#sst2").textContent="⭐ "+s+"/"+SDL.length*3+" · ukończono "+d+"/"+SDL.length}
+let sdPg=-1;
+function sdMenu(free){sdStop();sdStat();const C=$("#sdc");$("#sdt").hidden=false;document.querySelectorAll("#sdt a").forEach((a,k)=>a.classList.toggle("on",k===+free));
+  if(!free){let cur=SDL.findIndex(l=>!PR.s[l.id]);if(cur<0)cur=999;const P=sdPg<0?cur/200|0:sdPg;
+    C.innerHTML=(PR.s.s1?"":'<p style="text-align:center">Pierwszy raz? <a href="#sudoku-samouczek">🎓 Przejdź samouczek</a></p>')+'<button class="btn big pri" id="pc" type="button" style="width:100%">▶ Graj poziom '+(cur+1)+'</button><div class="sg" style="margin:.8rem 0">'+[0,1,2,3,4].map(k=>'<button type="button" class="btn" data-p="'+k+'" aria-pressed="'+(k===P)+'">'+(k*200+1)+"–"+(k*200+200)+"</button>").join("")+'</div><div class="lvg">'+SDL.slice(P*200,P*200+200).map((l,j)=>{const i=P*200+j,open=!i||PR.s[SDL[i-1].id],s=PR.s[l.id]||0;return'<button type="button" class="lt" style="--c:'+hc(i)+'" data-i="'+i+'"'+(open?"":" disabled")+'><span class="em">'+(open?(l.n===25?"🐉":l.n===16?"👾":"🧩"):"🔒")+'</span><b>Poziom '+(i+1)+'</b><small>'+l.n+"×"+l.n+" · "+sdD[l.d-1]+'</small><span class="stars">'+"★".repeat(s)+"☆".repeat(3-s)+"</span></button>"}).join("")+"</div>";
+    const go=i=>sdStart({...SDL[i],t:0,lives:sdLv(SDL[i].n)});C.querySelectorAll(".lt").forEach(b=>b.onclick=()=>go(+b.dataset.i));$("#pc").onclick=()=>go(cur);
+    C.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{sdPg=+b.dataset.p;sdMenu(false)});return}
+  const o={n:9,d:1,t:0,lives:3},rows=[["n","Plansza",[[4,"Mini 4×4"],[6,"Średnia 6×6"],[9,"Klasyczna 9×9"],[16,"👾 Potwór 16×16"],[25,"🐉 Smok 25×25"]]],["d","Poziom trudności",sdD.map((x,i)=>[i+1,x])],["t","Czas",[[0,"⏱ Stoper"],[-1,"Bez zegara"],[300,"5 min"],[600,"10 min"],[900,"15 min"],[1800,"30 min"]]],["lives","Zasady",[[3,"❤️ 3 życia"],[5,"💖 5 żyć"],[0,"🌿 Relaks"]]]];
+  C.innerHTML='<div class="panel">'+rows.map(([k,l,a])=>'<b>'+l+'</b><div class="sg" data-k="'+k+'" style="margin-bottom:.9rem">'+a.map(([v,t])=>'<button type="button" class="btn" data-v="'+v+'" aria-pressed="'+(o[k]===v)+'">'+t+"</button>").join("")+"</div>").join("")+'<button type="button" class="btn big pri" id="sdgo">Start →</button></div>';
+  C.querySelectorAll(".sg").forEach(s=>s.onclick=e=>{const b=e.target.closest("button");if(!b)return;o[s.dataset.k]=+b.dataset.v;s.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  $("#sdgo").onclick=()=>sdStart({...o})}
+function sdTut(){const S=[1,2,3,4,3,4,1,2,2,1,4,3,4,3,2,1],g=S.map((v,i)=>[3,5,7,10,12].includes(i)?0:v);let k=0;
+  const T=[["Zasady","W każdym wierszu, kolumnie i kwadracie 2×2 cyfry od 1 do 4 występują dokładnie raz.",[]],
+  ["Wiersz","W podświetlonym wierszu brakuje jednej cyfry. Którą wpisać w żółte pole?",[0,1,2,3],3],
+  ["Kolumna","Teraz patrz z góry na dół. Czego brakuje w tej kolumnie?",[0,4,8,12],12],
+  ["Kwadrat","Grube linie tworzą kwadraty. Uzupełnij ten w prawym dolnym rogu.",[10,11,14,15],10],
+  ["Łączenie wskazówek","W wierszu brakuje dwóch cyfr. Sprawdź też kolumnę: jedna z nich już w niej jest.",[4,5,6,7,1,9,13],5],
+  ["Teraz sam","Ostatnie pole bez podpowiedzi. Dasz radę!",[],7],
+  ["Umiesz już grać! 🎓","Szukaj pól, w które pasuje tylko jedna cyfra. Na większych planszach działa to tak samo.",[]]];
+  document.querySelectorAll("#sdt a").forEach((a,i)=>a.classList.toggle("on",i===2));
+  const draw=()=>{const[t,x,hl,at]=T[k],end=k===T.length-1;
+    $("#sdc").innerHTML='<div class="tut"><div class="panel"><small class="hst">Krok '+(k+1)+" z "+T.length+"</small><h2>"+t+'</h2><p id="tx">'+x+'</p></div><div class="sdg" style="--n:4">'+g.map((v,i)=>'<button type="button" tabindex="-1" class="'+(i%4===1?"br ":"")+((i/4|0)===1?"bb ":"")+(hl.includes(i)?"hl ":"")+(i===at?"sel":"")+'">'+(v||"")+"</button>").join("")+'</div><div class="sdp" style="--k:4;--m:4">'+(at===undefined?"":[1,2,3,4].map(v=>'<button type="button" class="btn" style="--c:'+hc(v)+'" data-v="'+v+'">'+v+"</button>").join(""))+"</div>"+(at===undefined?'<button type="button" class="btn big pri" id="tn">'+(end?"▶ Zagraj poziom 1":"Zaczynamy →")+"</button>":"")+"</div>";
+    if($("#tn"))$("#tn").onclick=()=>{if(end)return sdStart({...SDL[0],t:0,lives:3});k++;draw()};
+    document.querySelectorAll(".tut .sdp button").forEach(b=>b.onclick=()=>{if(+b.dataset.v!==S[at]){buz(40);$("#tx").textContent="Jeszcze nie. Ta cyfra się powtórzy, spróbuj innej.";return}
+      g[at]=S[at];k++;yay(rnd(["Dobrze! ✨","Super! 🔥","Brawo! 🤩"]));boom(b,30);if(k===T.length-1){PR.b["sd:tut"]=1;save()}draw()})};
+  draw()}
+function boom(el,k){const r=el.getBoundingClientRect();for(let i=0;i<k;i++){const e=document.createElement("i"),a=Math.random()*6.3,d=60+Math.random()*200;e.className="cf";e.style.cssText="left:"+(r.left+r.width/2)+"px;top:"+(r.top+r.height/2)+"px;background:"+hc(i)+";--x:"+Math.cos(a)*d+"px;--y:"+Math.sin(a)*d+"px";document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}}
+function yay(t){const e=document.createElement("div");e.className="yay";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}
+function sdStart(o){sdStop();const q=sdGen(o.n,o.d,o.id?o.n*1000+ +o.id.slice(1):0),n=o.n;SD={o,sol:q.sol,g:q.g.slice(),fx:q.g.map(Boolean),sel:q.g.indexOf(0),err:0,hint:0,time:0,pts:0,cb:0,free:0};
+  const[br,bc]=sdBox(n);$("#sdt").hidden=true;document.body.classList.add("sdon");scrollTo(0,0);
+  $("#sdc").innerHTML='<div class="sdw"><div class="sdL"><span id="sdl"></span><div><div id="sds">0</div><div id="sdc2"></div></div><div>'+n+"×"+n+" · "+sdD[o.d-1]+'<div id="sdk"></div></div></div><div class="sdg'+(n===25?" big":"")+'" style="--n:'+n+'">'+q.g.map((_,i)=>{const r=i/n|0,c=i%n;return'<button type="button" data-i="'+i+'" aria-label="Wiersz '+(r+1)+", kolumna "+(c+1)+'" class="'+(c%bc===bc-1&&c<n-1?"br ":"")+(r%br===br-1&&r<n-1?"bb":"")+'"></button>'}).join("")+'</div><div class="sdR"><div class="sdp" style="--k:'+bc+";--m:"+(n>9?8:n)+'">'+Array.from({length:n},(_,i)=>'<button type="button" class="btn" style="--c:'+hc(i)+'" data-v="'+(i+1)+'">'+sdCh(i+1)+"</button>").join("")+'</div><div class="rb"><button class="btn" id="sde" type="button">⌫ Zmaż</button><button class="btn" id="sdh" type="button">💡 Podpowiedź</button><button class="btn" id="sdq" type="button">✕ Zakończ</button></div></div></div>';
+  document.querySelectorAll(".sdg button").forEach(b=>b.onclick=()=>{SD.sel=+b.dataset.i;sdDraw()});
+  document.querySelectorAll(".sdp button").forEach(b=>b.onclick=()=>sdPut(+b.dataset.v));
+  $("#sde").onclick=()=>sdPut(0);$("#sdq").onclick=()=>sdMenu(!o.id);
+  $("#sdh").onclick=()=>{let i=SD.sel;if(SD.g[i]===SD.sol[i])i=SD.g.findIndex((v,k)=>v!==SD.sol[k]);SD.sel=i;if(SD.free)SD.free--;else SD.hint++;sdPut(SD.sol[i],true)};
+  sdTm=setInterval(()=>{if(document.hidden)return;SD.time++;sdDraw();if(o.t>0&&SD.time>=o.t)sdEnd(false,"Czas minął!")},1000);sdDraw()}
+function sdDraw(){const{o,g,sel}=SD,n=o.n,[br,bc]=sdBox(n);document.querySelectorAll(".sdg button").forEach((b,i)=>{const r=i/n|0,c=i%n,sr=sel/n|0,sx=sel%n;b.textContent=sdCh(g[i]);
+    b.classList.toggle("fx",SD.fx[i]);b.classList.toggle("er",!!g[i]&&g[i]!==SD.sol[i]);b.classList.toggle("sel",i===sel);b.classList.toggle("same",!!g[i]&&g[i]===g[sel]);
+    b.classList.toggle("rel",r===sr||c===sx||((r/br|0)===(sr/br|0)&&(c/bc|0)===(sx/bc|0)))});
+  document.querySelectorAll(".sdp button").forEach(b=>b.disabled=g.filter((x,i)=>x===+b.dataset.v&&x===SD.sol[i]).length===n);
+  const L_=$("#sdl");if(L_.dataset.e!==String(SD.err)){const first=L_.dataset.e===undefined;L_.dataset.e=SD.err;L_.innerHTML=o.lives?Array.from({length:o.lives},(_,k)=>{const off=k>=o.lives-SD.err;return'<span class="'+(off?"off"+(!first&&k===o.lives-SD.err?" lost":""):"")+'">'+(off?"🖤":"❤️")+"</span>"}).join(""):"🌿"}
+  $("#sds").textContent=SD.pts;$("#sdc2").textContent=SD.cb>1?"🔥 COMBO x"+SD.cb:"";
+  $("#sdk").textContent=o.t<0?"":"⏱ "+mmss(o.t>0?o.t-SD.time:SD.time)}
+function sdPut(v,hinted){const i=SD.sel;if(SD.fx[i]||SD.g[i]===v)return;SD.g[i]=v;const cell=document.querySelectorAll(".sdg button")[i],bd=$(".sdg");cell.classList.remove("pp2");bd.classList.remove("no");void bd.offsetWidth;
+  if(v&&v!==SD.sol[i]){SD.err++;SD.cb=0;buz([40,30,40]);bd.classList.add("no")}
+  else if(v){SD.fx[i]=true;cell.classList.add("pp2");buz(15);if(!hinted){SD.cb++;SD.pts+=100*SD.cb;if(SD.cb%5===0){SD.free++;yay("🎁 Gratis podpowiedź!")}}boom(cell,8+Math.min(SD.cb,10)*2);
+    const n=SD.o.n,[br,bc]=sdBox(n),r=i/n|0,c=i%n,ok=f=>SD.g.every((x,k)=>!f(k/n|0,k%n)||x===SD.sol[k]);
+    if(ok(y=>y===r)||ok((y,x)=>x===c)||ok((y,x)=>(y/br|0)===(r/br|0)&&(x/bc|0)===(c/bc|0))){yay(rnd(["SUPER! 🔥","MEGA! ⚡","WOW! 🤩","KOZAK! 😎"]));boom(bd,60);SD.pts+=500}}
+  sdDraw();
+  if(SD.o.lives&&SD.err>=SD.o.lives)sdEnd(false,"Koniec żyć!");else if(SD.g.every((x,k)=>x===SD.sol[k])){yay("BRAWO! 🦒");boom(bd,120);sdEnd(true,"Brawo! 🦒")}}
+function sdEnd(win,title){const{o,err,hint,time}=SD;const pts=SD.pts;sdStop();const bad=err+hint,s=!win?0:!bad?3:bad<=2?2:1;let info="Spróbuj jeszcze raz.";
+  if(win){const b=PR.b,k="sd:"+o.n+":"+o.d;b["sd:wins"]=(b["sd:wins"]||0)+1;if(!bad)b["sd:clean"]=(b["sd:clean"]||0)+1;if(o.n===9&&o.d>=3)b["sd:hard"]=1;if(o.n===16)b["sd:16"]=1;if(o.n===4&&time<=30&&!hint)b["sd:fast"]=1;
+    if(!hint&&(!PR.bt[k]||time<PR.bt[k]))PR.bt[k]=Math.max(1,time);if(o.id)PR.s[o.id]=Math.max(PR.s[o.id]||0,s);PR.p=(PR.p||0)+1;save();
+    info="Punkty: "+pts+" · czas: "+mmss(time)+" · błędy: "+err+" · podpowiedzi: "+hint+(PR.bt[k]?" · rekord: "+mmss(PR.bt[k]):"")}
+  const nx=win&&o.id?SDL[+o.id.slice(1)]:null;
+  document.body.classList.remove("sdon");$("#sdc").innerHTML='<div class="rcard" style="margin:auto"><h2>'+title+'</h2><div class="sn">'+"★".repeat(s)+"☆".repeat(3-s)+"</div><p>"+info+'</p><div class="rb">'+(nx?'<button type="button" class="btn pri" id="sdn">Następny poziom →</button>':"")+'<button type="button" class="btn" id="sda">Zagraj ponownie</button><button type="button" class="btn" id="sdm">Menu</button></div></div>';
+  if(nx)$("#sdn").onclick=()=>sdStart({...nx,t:0,lives:sdLv(nx.n)});$("#sda").onclick=()=>sdStart(o);$("#sdm").onclick=()=>sdMenu(!o.id)}
+addEventListener("keydown",e=>{if(!SD||!$("#prof").hidden||e.ctrlKey||e.metaKey)return;const n=SD.o.n,m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-n,ArrowDown:n}[e.key],v=e.key.length===1?parseInt(e.key,36):0;
+  if(m){e.preventDefault();SD.sel=(SD.sel+m+n*n)%(n*n);sdDraw()}else if(v>=1&&v<=n)sdPut(v);else if(e.key==="Backspace"||e.key==="Delete")sdPut(0)});
+$("#rx").onclick=()=>document.documentElement.classList.toggle("ro");
+document.querySelectorAll("#rail [data-t]").forEach(b=>b.onclick=()=>{if(!$("#prof").hidden&&PT===b.dataset.t)$("#prof").hidden=true;else if($("#prof").hidden)openProf(b.dataset.t);else{PT=b.dataset.t;profUI()}railOn()});
+function railOn(){document.querySelectorAll("#rail [data-t]").forEach(b=>b.classList.toggle("on",!$("#prof").hidden&&PT===b.dataset.t))}
+new MutationObserver(railOn).observe($("#prof"),{attributes:true,childList:true});
+let gw=0;function neck(){const s=$(".giraf"),r=s.getBoundingClientRect().height||1,e=Math.min(Math.max(scrollY,gw)*.7,Math.max(0,innerHeight-r))*300/r;$("#gh").setAttribute("transform","translate(0 "+-e+")");$("#gn").setAttribute("d","M88 "+(120-e)+"L140 "+(112-e)+"L170 320L95 320Z")}
+addEventListener("scroll",neck,{passive:true});addEventListener("resize",neck);
+addEventListener("wheel",e=>{gw=document.documentElement.scrollHeight>innerHeight+5?0:Math.max(0,Math.min(1200,gw+e.deltaY));neck()},{passive:true});
+/* ===== wordle ===== */
+let WG=null,wdTm=0;
+/* słowa: FrequencyWords (hermitdave, CC BY-SA 4.0) filtrowane słownikiem Morfeusz 2 / SGJP (BSD) */
+const WDW="ŻYCIE FACET MATKA ŚWIAT NUMER SERCE CIAŁO POMOC CZĘŚĆ TWARZ POKÓJ TEMAT RACJA SŁOWO PRACA KOLEŚ CÓRKA FRANK POWÓD OSOBA UWAGA OBIAD DOWÓD WYBÓR OGIEŃ ADRES BYCIE WOJNA LUNCH PANNA AGENT GRUPA BIURO KOLEJ OBRAZ GŁOWA ZGODA WIDOK PUNKT UMYSŁ FIRMA JAZDA WUJEK JĘZYK WALKA UKŁAD TEREN TATUŚ ALARM SZLAG TOWAR CISZA NIEBO NAKAZ KOLOR RADIO HOTEL WIATR BOMBA OKRES RAMIĘ MIECZ ŁÓŻKO PRÓBA KAWAŁ BILET ILOŚĆ WPŁYW MISJA POKAZ PALEC RANKA TEKST ARMIA WYROK TYTUŁ MLEKO LISTA MIĘSO WYNIK DUSZA KÓŁKO MAJOR KONTO ZAMEK AKCJA START SEZON ANIOŁ MORZE POŻAR MAGIA LINIA KARTA WZROK NAPAD MOTYW KUZYN TOAST NAZWA GNIEW ZBIEG OKRĘT WIRUS NAUKA EKIPA BURZA DOBRO PIŁKA MODEL GRANT HONOR SKÓRA ROZUM HAŁAS STRAŻ ŚNIEG CHLEB ZAKAZ HASŁO PILOT KLASA GLINA ZEGAR TUNEL KANAŁ SCENA SPUST DOMEK OCEAN ROWER KOSZT RYNEK EFEKT WIARA ZWROT GARŚĆ BINGO DEMON WOREK BANDA MARKA HUMOR DESER CHAOS WYSPA AWANS MASON FORSA BASEN WÓZEK WYRAZ TORBA SPORT GUZIK NARÓD DANIE ULICA PIZZA ALBUM URLOP WYPAD ZAWÓD PRASA PICIE STRES MEDAL DRINK OSCAR PUDŁO KWIAT WILLA ZAWAŁ BITWA SZKŁO PISMO PRZÓD POBYT STOPA DYWAN OGRÓD RANEK MASAŻ KRZYK RADAR KRZYŻ MAŁPA CZOŁO BAGAŻ POZEW FORMA TUZIN MINUS KUBEK SŁUCH KROWA ORZEŁ MASŁO SALON ROBOT URZĄD ZJAZD DELTA MOTOR EKRAN GRAND OPCJA LOKAL NINJA METAL PAŁAC TEMPO OBRÓT WIEŻA JAJKO TEATR SMRÓD WSTĘP STADO NAPIS MARSZ TĘTNO OHYDA AKTOR BICIE TAŚMA WIZJA ZAPIS PROCH GRACZ UCZEŃ LANIE WYNOS FRONT PASEK OBŁĘD DYŻUR WDECH BRZEG BABKA WINDA SKŁAD BLASK FLOTA KOPIA SKRÓT FOTEL ZAPAS BRAMA PIEŚŃ PIÓRO KARMA NAPĘD CEZAR BUŁKA GADKA LALKA RUNDA PORÓD WANNA MASKA SKAŁA RDZEŃ DOTYK REMIS PIERŚ MOTEL BEKON GWINT BAJKA BŁOTO METRO KABEL PIWKO NALOT PŁYTA REKIN MYDŁO AUTOR MORDA ŁOWCA FINAŁ WÓDKA GROSZ BYDŁO CHWYT ODWYK WDOWA SZLAK TRAWA GAMMA LASEK MAREK WKŁAD LIMIT ZIOŁO SERUM SZYFR UTWÓR SERIA ŚRODA ŚPIEW NORMA GARAŻ MOTTO OSIOŁ GRUNT SYNEK MAFIA SUFIT FARMA CYTAT DZWON SESJA OCENA TANGO FARBA PLAMA PASJA DAWKA TRASA KOREK WRZÓD BALON PAJĄK PLAŻA BŁYSK OTWÓR KCIUK NAWYK BARON PIĘŚĆ ODLOT TUPET OMEGA KOTKA JACHT LIDER OPIUM ZMYSŁ FLAGA DOLAR SŁAWA BAGNO BÓJKA CIĄŻA TATKO CZOŁG SEDNO KLAUN FUTRO POWÓZ POWER CHŁOP KAPPA CHATA NOTES SŁUGA PANEL SZACH WIDMO KAKAO SZYJA FORUM ROBAK BALET CECHA KWOTA OBWÓD KUBEŁ PYCHA INDYK SZNUR LASER SZMAT DILER GRYPA POSĄG LAMPA KUPON SZKIC BUŹKA BRODA SYROP GRILL SZAFA BONUS ŁOMOT WĘZEŁ HAŃBA POETA WYPAS ŻYWOT MUCHA KOTEK TOPÓR DESKA SONDA PŁUCO BLUES OMLET ODWET DIETA MAGIK MNICH COACH PIJAK WODZA REJON SENAT OPERA JĄDRO TRANS PLAGA POKER RYBKA ŻĄDZA STWÓR WYLEW ZAWÓR FLINT JELEŃ UCZTA ZWIAD WAGON NAŁÓG DRONA FILTR ZBIÓR TREŚĆ CHŁÓD BIUST PAWEŁ CRACK KULKA KOŁEK ZAJĄC SŁOIK ZAPAŁ PAGER ZAMĘT PATYK ZAKON KURTA TYTOŃ SKRĘT GAŁĄŹ BANAN HOKEJ PIRAT GOŁĄB NABÓJ ORGAN BUDKA SEANS WYKAZ MODUŁ RURKA SZTAB LOKUM MISKA KOGUT ŁÓDKA DAWCA ROBAL IDEAŁ SZOPA KATAR BETON FAŁSZ PASTA WOŹNY RINGO KONIK BUFET UBIÓR ŻEBRO TALIA WĄTEK ZATOR URODA KIRKA ZADEK LUZIK WGLĄD TRICK SETKA UCISK PANDA TARAS ISKRA OCZKO OGIER PAJAC CACKO AFERA SEKTA SZYBA GORYL DATEK DOŁEK MEDYK KUCYK LOKAJ SABAT CAŁUS DELIA PIACH GLEBA MUZYK GRZYB SPRAY POMPA FLORA SKECZ DOBÓR OKRĘG TRUST ŚLINA JOKER KOCYK ALEJA ŁOBUZ KOMIN BUDYŃ KLAPA POPYT RABIN NAWÓZ UGODA MAMUŚ STAND ŁĄCZE MUMIA HYDRA PÓŁKA MYCIE ISLAM BIEDA ZANIK KADET ŁYŻKA BARAN RĘKAW BUZIA ŁOSOŚ FLIRT PĘTLA PASKA SONAR ROSÓŁ PLEŚŃ PONCZ CZŁEK SOKÓŁ PYŁEK KOBRA DZBAN BĘBEN KLACZ SIANO OBAWA OPONA BATON CYWIL BRAND SZPIK KSERO FARSA RUBIN TĘCZA ZBOŻE CHINA DZIWO CEGŁA RYBAK MIANO WJAZD FUZJA HOMAR NOTKA OBIEG WELON NERKA IMAGE WEBER KOMIK WYMAZ TROLL ZARYS TYTAN FUCHA TESLA UPUST KOZAK WAZON SUTEK BURTA ZEBRA MASZT ANTYK GNIDA PATIO RYWAL MIEDŹ CHIEF DESEŃ KUFER ORDER KĄSEK BANAŁ KUFEL ELITA BAREK ZOMBI PORTO TWIST GRONO TENIS BONGO SZEJK HADES OKRĄG PŁACA SZEPT PERON NOSEK POKUS RAMEN PASMO MORAŁ KSYWA KOJOT POSAG EPOKA ETYKA MAMBO FANKA BRYZA PERŁA BUJDA DALIA JĘDZA TYRAN ARENA ŻONKA ŁAJNO ATLAS KPINA BLUZA UKŁON AKORD HONDA MELON REŻIM KĄCIK ZMROK CHLEW GĄBKA BAŃKA RUINA PUDER SMURF BIWAK LANCZ RABBI UPIÓR POPIS CYCEK ŻETON PĘPEK ŻNIWO LINKA TYPEK FURIA ORGIA FATUM BYDLĘ WZWÓD FIZYK DŹWIG ZJAWA KUPKA POLIO OBCAS SEDAN FAJKA KRZAK PAZUR SAHIB ŁAJZA BĄBEL TREND BERYL PUŁAP GANEK CNOTA ZRZUT DYNIA PIANA PAUZA WODÓR BERŁO WYCIE TRUCK ŁAWKA ALERT MANTO METAN SWING TYFUS WACEK SALSA TONIK SUSZA RABUŚ BULLA DONOS JATKA KAMYK DENAT DETAL KLAPS SZYLD KOWAL SMUGA TUŁÓW FILET RABAT PASSA KUREK KOKON LARGO KOMAR POPĘD SIGMA ŚRUBA CYGAN SKAZA CAŁUN JĘZOR APORT NUREK GETTO BERET WTOPA MALEC GREKA KLOWN BAJER WALET KEBAB ENZYM MATOŁ EBOLA SARIN STRYJ KIJEK SEREK KŁODA POTOK SZWED GLOCK TUREK SLANG SUTKA RADCA SAMAR LARWA GALON REWIR DZIAD OSADA POZÓR ASTMA MANIA FOTKA PASZA SPRYT ARDEN ŻĄDŁO FOLIA WEŁNA BEREK ŚLUZA PIKUŚ BEKSA CYKOR KOLEC ZŁOŻE DUKAT OLIMP ODZEW GAŁKA RAPER KRTAŃ CHLOR MÓWCA PSALM OKŁAD MACKA WAKAT LILIA CZORT AUTKO ZGUBA OBŁOK BURAK CHŁAM BLIND SAUNA IMPAS KAJAK WĄWÓZ BOŻKA AUDYT ODLEW STÓWA DRWAL TOKEN BARAK FILAR SALTO OLIWA TALON ENTER RANGA POTAS KREDA TĘPAK SZLAM TREFL KRACH POLKA CLOWN BAZAR SPLOT ZMOWA WARGA SALUT MODUS KOKOS LIZAK SZPON NĘDZA WABIK CHIPS WĄSIK SMOŁA ASTER ZIELE TRĄBA SZUJA CIZIA HORST WYPIS LUMEN SUWAK WYMÓG BUICK WOKAL ARBUZ WIEKO PUDEL UPŁYW NAFTA SUMKA MICWA ZORZA NOCKA AUGUR TREMA STYPA SOSNA BARDO OBRUS JOINT PSIAK ŻYŁKA CIUCH GUMKA FACIO LOTOS SALWA ESTER LIZUS IKONA WYWAR SZKOT TYBET FASON BIZON ŻURAW SZMER PEKIN MANNA ZMORA TARAN DEBET LASSO CYFRA BUTIK NIMFA USTĘP IMPRA CORSO RUSZT GENOM HIPIS SLASH KUTER IMBIR WAPNO NURKA NABÓR AORTA PALMA WINKO BOBAS WAŁEK MEBEL SZEWC HAREM ARGUS PETIT LANDO LOGIN REGAŁ LALUŚ BRZĘK SLAJD TOTEM MENEL POBÓR ŚWIST KAPEĆ GWIZD SPŁYW PACAN UTARG PIĘTA KOALA BOBEK WACIK PODAŻ KUKŁA TOROS FRAZA PIŁAT HORDA GRANA POSEŁ SKROŃ GMACH BŁONA MODEM SELER ŁÓZKA MIRZA GOLEM DŻUMA KIOSK SKAUT GROZA SKALP URAZA BLANK RESET MIĘTA LIMBO KASTA DYMKA WYRWA TASAK KREML KILOF FLARA SFERA HIENA SAMBA STRUŚ HABIT SZALA LWICA BAWÓŁ GUZEK SUPEŁ PAPKA RONDO WYDRA BUTLA SONET FOCUS POZER TĘŻEC LUZAK ŁAPKA HEROD ŁGARZ SOPEL BOŻEK USKOK ŁYSOL MEKKA KLOPS SEDES DRUID ELEKT CIERŃ BARKA TARTA NITKA METKA CREDO NAPAR HENNA PYTON KLATA KOCUR KRATA SYNOD SMERF WOTUM RAMPA NAGUS ŁAJBA KOLAŻ KLIMA BELKA NOŻYK MIRAŻ RENTA KOLOS MIARA KORKA NAWAŁ CERES URWIS BUFOR TWEET GROCH OWIES BLUFF ZAŁÓG POSTA DŁUTO LEJEK WIGOR SIERP RABAN SALDO FETOR ROLKA PSINA PASER MACAO NADIR GARDA CZŁON GROTA KITEL HAMAK ROŻEK DANKO JAREK TABOR NÓWKA PUZON ŚCISK BUCIK UMIAR DORSZ PCHŁA DYMEK PINDA KUSZA KUPER ŁAZIK GAMOŃ ZGAGA SMARK SZOSA LOTKA ROŻEN JUNGA PIANO WALEC KADRA RUMAK KULIS MAMUT TIARA ZEFIR NÓŻKA KIBIC SŁOMA RAMKA ZGRYZ JEANS TOJAD BADAN ANGAŻ MISIO CARGO MINOR FRESK MĘŻUŚ SILOS ŚLIZG DRAKA EDYKT BANIA GÓRAL FOBIA FARSZ ZĄBEK TAFTA KOLKA CHROM WĘDKA KIKUT SAGAN RYGOR HARFA ŻABKA CEWKA WYWÓZ SUSEŁ LEMUR WITKA DUDKA CHAŁA ŚCIEK KOMIS SFORA BANER CUDAK MANTA REWIA REGAL TIMER SROKA TOPAZ TRZON SHIFT KLEIK BARWA SKWAR ŻUCIE KOLBA ŻELEK LAMIA SKŁON WYBÓJ PLEBS RADŻA ANEKS STRIT CRAWL LANCA OGATA DOZÓR MAKAO PROCA FEBRA BURKA FAGAS BUFON MAMBA BRYŁA ROWEK DROZD KWARC LUGER MAGMA DIRKA BOLID ASTRA KABUL TOMIK FILIA JUKKA KAWKA STENT GOLAS UNCJA LINCZ WKRĘT PEGAZ LEGIA DRAFT FAUNA KREDO KAGAN CYSTA GODŁO SZKOP BURDA NAGAR CHART TANKA BIDET SIARA SOLID GUIDE SEDER PRACZ LAUDA DZIDA SAPER IBIZA KASZA KARPA TWEED SPREJ SKEET NOBEL BOLEC SZYCH MAHDI ZORBA MICHA RADON MAZDA HYCEL AMINA BREJA ZUPKA GOLEŃ TATAR PACHA WALEŃ NUTKA BARDA LAMUS LIANA FINKA SUTRA IMPET SARNA ALONA TUMAN KWOKA WAFEL TARKA AMANT TENOR ZOŁZA JUROR SZYNA SYNUŚ NYLON GUANO MINKA TATKA MINER ŚCIEG BUBEL IDIOM MITRA PASAŻ TONER LEMAN NACJA BOREK CYNIK CAMEL PROZA GOGUŚ HEBAN GĄSKA ŻELKA HALKA GZYMS PADÓŁ CZARA TRAKT BETKA FLUOR PALTO WINYL LANKA LÓŻKA ŁATKA RĄBEK RZEPA WYWÓD SZLIF PATKA KATON RODAK HUMUS ARGON CYNKA KONAR TUPOT KOSMA MURAL MOBIL ZENIT TRIAL TRAMP UŁUDA WYRKO LEGAT KRZEM KANON ZALEW MAHOŃ ANONS PIŻMO TYKWA DACIA GARUS ODPIS ŚLIWA WOJAK POLON SKWER BUTAN RUTKA ADRIA LINGA CZAPA SZRON TORUS GROOM MILKA USZKO BIGOS FELER SEPSA ŁEZKA IBLIS KLIPS PAROL SCHAB GOUDA DIUNA RZĘSA GBURA STOUT ZOŚKA RUMBA FLESZ ZNICZ AMEBA ZADRA SZPIC MENSA GMINA HURON BLAGA OGLĄD RUMOR LEJKA SINUS ARRAS AFISZ PIETA KOJEC SZPAN DROPS FRANS NUGAT JUNTA MOKKA BULWA KONUS TOMKA PISAK DWÓJA KLARK ZAMSZ GRABA DRAGA BZDET WIATA LISEK PATOS NAPÓR RUBEL ZGRED RULON PNIAK HALAL KUTWA KANAR GEKON GALOP ODPAŁ CZART MORES MAJKA MANGA POLAR SYFON DREAD AWERS NORKA SADŁO KANNA KODAK URYNA GNIOT DOGMA ARSEN TRIER GÓRKA FREON YACHT BOZIA TAROT BRYDŻ KOPER NOCEK RZĘCH KRUPA RĄSIA ELANA JARKA LAMER PAKER LINEK DŻINS MELAS TUBKA TETRA PIPKA MARŻA KORBA DUDEK DŻINN MIECH WZLOT GNOMA KLEKS TOKAJ PACKA TABUN DOWÓZ LUDEK WYMIĘ PUPIL HOSTA SITKO ŚWIĄD FERMA NAPPA DYSZA PSOTA HAFIZ REMIK SZPAK FLEJA MUREK MUŁŁA CIAPA METEK KLOSZ OPOKA RYNNA TALIB WNĘKA SKODA KOLIA HADŻI LEŻAK KOCIĘ KILER KIPER DIODA TACKA WOŁGA BILON PLOTA BIRET SAKWA BETEL RYJEK REMIZ DECHA FLOAT MELBA PRANA LENKA NAGAN LAGER ŁEPEK WARAN COSIK KURAK SOSIK ROBER FAGOT POLOT TAFLA KUBIK CHWAT SYJAM LENNO KARAT OGNIK CÓRUŚ SUMMA MAZUR TUMAK CLERK DENIM PORYW HEROS WAŁKA ANIMA GENUA ADEPT HAUST LENTO GUŁAG BIBKA CYCUŚ ŁUBIN WĘŻYK BEBOP SOBÓR AKTYW DĘTKA KAPKA KINOL SATYR SIKSA ADMIN ŁUPEK SELEN RATAN DAREK GYROS KOZIK KONTR DINAR TRÓJA PEJCZ TUKAN GAZIK ZIĘBA TEMBR DOKER MAZAK AMISZ ŚCIĄG WACHA ALOES LUFKA BIDON WRZUT MIRRA DENKO BUBEK SABRA CORSA MOHER PALIK GOTYK SÓJKA KRYPA AFEKT ŁYDKA KMIOT FOTON BUREK MĄTWA SUKUB BIGOT JAWOR SIWEK GRUDA KALIA SOCHA SCRUB MULAT BANTA TYLEC MAMKA AKWEN FLUID WEZYR PINTA WRZOS BRONA UMBRA SEZAM PARCH DUBEL NISZA KITLA KALIF STELA ZAGON DACZA KODER KALKA OCTAN SUKNO NIUCH KRAIK BOLAS AKRYL BADYL BOJKA ROBOL KURIA GLEJT HUSAR BOSAK FOKUS PĘTAK TONKA CYPEL STOIK POMÓR NIETO PILAF INKUB FAKIR FAŁDA PILAW KÓZKA KAPOK MUFTI ATEST CELLA WYDMA MIRTA LACHA RÓLKA ROGAL ATŁAS BITKA SUMAK POŁAĆ HOSSA FALKA PRION ZUMBA SORGO BAROK BOBER ŻUŻEL KAFAR DUNST HAMAN DYBUK REZON PUPKA MASYW SZLEM SKIFF CIUPA GOLEC CHUCH CZATA EKLER GACEK KUŚKA GRYPS DUBLA MOHEL ŻERDŹ RUTER TUSZA KLOMB JUCHA JUBEL PIKAP FATWA MLECZ ODEON HECKA MARON OPTYK FANGA FENOL FARAD ŁATEK PROSO BOLUS MYJKA KEFIR KAPAR PARÓW ZAĆMA JODEK TRYSK BRACH POLIP MANKO TABES ELFKA LULEK AWACS FIKUS MOTEK BECIK JODŁA SMUTA WUJAS ĆWIEK BALAS WALOR SALKA CAUSA TUTOR TKACZ LEWUS AGAWA GWARA ODPÓR PAŁĄK BEMOL GIBON AKSEL PAMPA WYJEC MANAT KITKA ŁYCHA PYSIO RESOR WIRAŻ WANTA KUŁAK SEPIA KĘPKA MAINA KULAS ROBUR DAMKA RĘBAK HYMEN LEWAR LORAN WASAL CYMES SYBIR KULIK TASZA TAJGA ZWADA GAMBA MAPKA SUITA TONDO WYLĘG KLASK ZULUS POLAN ODBÓJ PYLON BARAT SPAZM MELIA PEKAN URSUS PŁAZA KIBIĆ LAPIS FIORD WELUR LAZUR WANAD BOZON OBRYS ODMĘT DAINA WERWA BLANT RUPIA ONYKS JURTA TUNER JĘTKA SALAT SZELF AKCES PIJUS JOGIN PIGWA BASZA MERLA KRZTA LIBRA DRYFT IGREK ROTOR DEREŃ YERBA PLUSZ SIWKA DERMA GRENA HAJDA BALIA RYSIK ZUBER MLASK ŁAJKA LESER KAMEA PRĘGA KAFEL KORSO TOTUS MORKA AREAŁ ORYKS ZŁUDA KRYZA KWART PICKA SKARP SEMEN GUPIK POLEW KOBZA DĄBEK PICUŚ JEŻYK MÓWKA KWANT SZTOS BUMER METYS BOJAR KIBUC SZROT WOZIK SANZA GAZEL HALON BESSA HANZA OKTAW LOGOS AWIZO BINDA SZNYT RÓZGA KAZUS REBUS WIREK CAPEK NYGUS STRĄK TAPIR KIESA BAŚKA POWÓJ MAZER GUAWA SLUMS SIEJA KRAAL LIMAN MORIA FULAR LEPIK KACYK CYTRA WYŻEŁ ODWÓD ZROST BUHAJ INDOR SLAMS WOLTA KLERK MANCA WIDIA ŁOPOT KSZYK PLUTA STRUG POPAS ARION SŁOTA HALFA NARTA FRYZA AFGAN IMAGO ŁEBEK BONZA BACIK ŚNIEĆ MOPED WOŁEK WYŁAZ BEKAS ZABÓR KILAK AGONA KASAR PIRYT RAJCA COKÓŁ MILER OBIÓR NAWIS KLĘPA BULAJ ŻUREK DEBEL PIĘDŹ GIWER KREPA EPIKA KLANG UWIĄD FONIA BUSIK GAZAL BAZIA TONAŻ SKIBA CASUS ODBÓR FELGA BRYJA KULIG MORGA CEKIN WOŹNA SKAND BALOT ORANŻ PINKA FENYL KWARK BATIK ALLEL RETYK BULBA WYPAŁ DOLEC KAPER WSYPA KLUCH SITAR DUDUŚ PROTO RATEL ORLIK HEBEL MINÓG GODET CELTA STRYK PADOK SÓWKA BALSA KIANG BALIK DZETA TRZOS REŻYM WCZAS ABAKA DULKA KILIM DELFT NAIRA KOLET KATTA ESAUŁ KEGEL DYKTA MEROL SZTAG MALWA NIKOL MIZER MORWA LIZOL WYMYK ORNAT OCHRA ŁYŻWA RYLEC POŁEĆ STIUK PECET MESSA AGORA ŁYSEK ZMAZA SPÓŁA LANOS KODEK GAWOT GEODA PILCH".split(" ").filter(w=>w.length===5);
+const WDM={daily:["📅","Słowo dnia","Jedno słowo dziennie, to samo dla wszystkich."],inf:["♾️","Nieskończony","Kolejne słowo od razu po poprzednim."],blitz2:["⚡","Blitz 2 min","+12 s za każde trafione słowo."],blitz3:["⏱️","Blitz 3 min","+12 s za każde trafione słowo."],mar:["🏃","Maraton","3 życia. Ile słów pod rząd dasz radę?"],bomb:["💣","Bomba","45 s na słowo, inaczej wybuch i tracisz życie."],dual:["👯","Dwójka","Dwa słowa naraz, 7 prób."],quad:["🍀","Czwórka","Cztery słowa naraz, 9 prób."],snip:["🎯","Snajper","Tylko 4 próby."],hard:["😈","Hardkor","Odkryte litery musisz wykorzystać."],fog:["🌫️","Mgła","Widzisz kolory tylko ostatniej próby."],duel:["⚔️","Wyzwij znajomego","Ułóż słowo i wyślij link."]};
+function wdStop(){clearInterval(wdTm);WG=null;document.body.classList.remove("wdon")}
+function wdRoute(h){const d=h.split("-d=")[1];if(d){try{const w=dec(d);if(/^[A-ZĄĆĘŁŃÓŚŹŻ]{5}$/.test(w))return wdStart("duel",w)}catch(_){}}wdMenu()}
+function wdMenu(){wdStop();const b=PR.b;$("#wdc").innerHTML='<p class="hst">Trafione: '+(b["w:wins"]||0)+" · najlepszy maraton: "+(b["w:mar"]||0)+" · najlepszy blitz: "+(b["w:blitz"]||0)+'</p><div class="lvg">'+Object.entries(WDM).map(([k,v],i)=>'<button type="button" class="lt" data-k="'+k+'" style="--c:'+hc(i+2)+'"><span class="em">'+v[0]+"</span><b>"+v[1]+"</b><p>"+v[2]+"</p></button>").join("")+"</div>";
+  document.querySelectorAll("#wdc .lt").forEach(x=>x.onclick=()=>x.dataset.k==="duel"?wdDuel():wdStart(x.dataset.k))}
+function wdDuel(){$("#wdc").innerHTML='<div class="panel"><h2>⚔️ Twoje słowo</h2><div class="sr"><input id="wdi" maxlength="5" autocomplete="off" aria-label="Słowo z 5 liter" placeholder="5 liter"><button class="btn pri" id="wdl" type="button">Kopiuj link</button></div><p id="wdo" style="overflow-wrap:anywhere;margin:.8rem 0 0"></p></div>';
+  $("#wdl").onclick=()=>{const w=$("#wdi").value.trim().toUpperCase();if(!/^[A-ZĄĆĘŁŃÓŚŹŻ]{5}$/.test(w))return toast("Wpisz dokładnie 5 liter");const u=location.origin+location.pathname+"#wordle-d="+enc(w);$("#wdo").textContent=u;navigator.clipboard.writeText(u).then(()=>toast("Link skopiowany")).catch(()=>toast("Skopiuj link ręcznie"))}}
+async function wdDaily(){const d=day();let l={};try{const r=await fetch("slowa.json",{cache:"no-store"});if(r.ok)l=await r.json()}catch(_){}const w=String(l[d]||"").toUpperCase();return w.length===5?w:WDW[[...d].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%800]}
+function wdNew(G){G.ws=shuf(WDW).slice(0,G.nb);G.g=[];G.cur="";G.lock=false;if(G.m==="bomb")G.t=45}
+async function wdStart(m,word){wdStop();const blitz=m.startsWith("blitz"),nb=m==="dual"?2:m==="quad"?4:1,G=WG={m,blitz,nb,max:{snip:4,dual:7,quad:9}[m]||6,g:[],cur:"",n:0,pts:0,cb:0,lives:3,t:m==="blitz2"?120:m==="blitz3"?180:0,lock:true};
+  document.body.classList.add("wdon");scrollTo(0,0);
+  $("#wdc").innerHTML='<div class="wdw"><div class="wdL"><button class="btn" id="wdq" type="button">← Menu</button><div class="wdT"><i>'+WDM[m][0]+'</i><div><b>'+WDM[m][1]+'</b><small>'+WDM[m][2]+'</small></div></div><div class="wdS"><div class="w2 pts"><small>Punkty</small><b id="wdp">0</b></div><div><small>Trafione</small><b id="wds">0</b></div><div><small>Zostało prób</small><b id="wdr"></b></div><div class="w2" id="wdtc"><small>Czas</small><b id="wdt"></b></div><div class="w2" id="wdhc"><small>Życia</small><b id="wdh"></b></div></div><div id="wdcb"></div></div><div id="wdg" style="--c:'+(nb>1?2:1)+";--r:"+G.max+";--v:"+(nb===4?2:1)+'"></div><div class="wdR"><div id="wdm"></div><div id="wdk">'+["QWERTYUIOP","ASDFGHJKL","⏎ZXCVBNM⌫","ĄĆĘŁŃÓŚŹŻ"].map(r=>"<div>"+[...r].map(c=>'<button type="button" data-c="'+c+'">'+c+"</button>").join("")+"</div>").join("")+"</div></div></div>";
+  $("#wdq").onclick=()=>{if(location.hash!=="#wordle")location.hash="#wordle";else wdMenu()};
+  document.querySelectorAll("#wdk button").forEach(b=>b.onclick=()=>{b.blur();wdKey(b.dataset.c)});
+  const one=m==="daily"?await wdDaily():word;if(WG!==G)return;wdNew(G);if(one)G.ws=[one];
+  if(m==="daily"){G.day=day();try{const s=JSON.parse(localStorage.getItem("my55_wd"));if(s&&s.day===G.day&&s.w===one){G.g=s.g;if(s.g.includes(one)||s.g.length>5){G.lock=true;wdDraw();return wdDone(s.g.includes(one))}}}catch(_){}}
+  if(blitz||m==="bomb")wdTm=setInterval(()=>{if(document.hidden||(G.lock&&!blitz))return;if(--G.t<=0){if(blitz){clearInterval(wdTm);G.lock=true;PR.b["w:blitz"]=Math.max(PR.b["w:blitz"]||0,G.n);save();return wdEnd("Koniec czasu! Słowa: "+G.n)}
+        yay("💥 BUM!");buz(200);G.cb=0;toast("Słowo: "+G.ws[0]);if(!--G.lives){clearInterval(wdTm);G.lock=true;wdHud();return wdEnd("Wybuch! Trafione słowa: "+G.n)}wdNew(G);wdDraw()}wdHud()},1000);
+  wdDraw()}
+function wdMark(g,w){const r=Array(5).fill("x"),left=[...w];[...g].forEach((c,i)=>{if(c===w[i]){r[i]="g";left[i]=null}});[...g].forEach((c,i)=>{const k=left.indexOf(c);if(r[i]!=="g"&&k>=0){r[i]="y";left[k]=null}});return r}
+function wdHud(){const G=WG,hp=G.m==="mar"||G.m==="bomb",tm=G.blitz||G.m==="bomb";$("#wdhc").hidden=!hp;$("#wdtc").hidden=!tm;$("#wdh").textContent=hp?"❤️".repeat(G.lives)+"🖤".repeat(3-G.lives):"";
+  $("#wdp").textContent=G.pts;$("#wds").textContent=G.n;$("#wdr").textContent=G.max-G.g.length;$("#wdt").textContent=tm?mmss(G.t):"";$("#wdtc").classList.toggle("low",tm&&G.t<=10);$("#wdcb").hidden=G.cb<2;$("#wdcb").textContent="🔥 Combo x"+G.cb}
+function wdDraw(pop){const G=WG,keys={},rank={x:1,y:2,g:3};
+  $("#wdg").innerHTML=G.ws.map(w=>{const at=G.g.indexOf(w);let h="";for(let r=0;r<G.max;r++){const past=at>=0&&r>at,g=past?"":G.g[r]||"",t=g||(at<0&&r===G.g.length?G.cur:""),mk=g?wdMark(g,w):null,show=mk&&(G.m!=="fog"||r===G.g.length-1);
+      for(let i=0;i<5;i++)h+='<i class="'+(show?mk[i]:t[i]?"f"+(i===t.length-1&&!g?" in":""):"")+(pop&&g&&r===G.g.length-1?" flip":"")+'" style="animation-delay:'+(g?i*.12:0)+'s">'+(t[i]||"")+"</i>";
+      if(show&&(at<0||G.nb===1))[...g].forEach((c,i)=>{if(!keys[c]||rank[mk[i]]>rank[keys[c]])keys[c]=mk[i]})}
+    return'<div class="wb'+(at>=0?" done":"")+'">'+h+"</div>"}).join("");
+  document.querySelectorAll("#wdk button").forEach(b=>b.className=keys[b.dataset.c]||"");wdHud()}
+function wdNo(t){const e=$("#wdg");e.classList.remove("no");void e.offsetWidth;e.classList.add("no");buz([40,30,40]);toast(t)}
+function wdKey(c){const G=WG;if(!G||G.lock)return;if(c==="⌫")G.cur=G.cur.slice(0,-1);else if(c==="⏎"){if(G.cur.length<5)return wdNo("Za krótkie słowo");
+    if(G.m==="hard")for(const p of G.g){const mk=wdMark(p,G.ws[0]);if(mk.some((v,i)=>v==="g"&&G.cur[i]!==p[i]||v==="y"&&!G.cur.includes(p[i])))return wdNo("Użyj odkrytych liter!")}
+    return wdGuess()}else if(G.cur.length<5)G.cur+=c;else return;wdDraw()}
+function wdGuess(){const G=WG,g=G.cur;G.g.push(g);G.cur="";buz(15);if(G.m==="daily")try{localStorage.setItem("my55_wd",JSON.stringify({day:G.day,w:G.ws[0],g:G.g}))}catch(_){}
+  const hit=G.ws.includes(g),win=G.ws.every(w=>G.g.includes(w)),over=win||G.g.length>=G.max;
+  if(hit){const p=(G.max-G.g.length+1)*100*(G.cb+1);G.pts+=p;yay("+"+p+" "+rnd(["🔥","🤩","🧠","⚡"]));boom($("#wdg"),50+G.cb*15)}
+  else if(!over){const gr=Math.max(...G.ws.map(w=>wdMark(g,w).filter(v=>v==="g").length));G.pts+=gr*10;if(gr>=3)yay("BLISKO! 👀")}
+  wdDraw(true);if(!over)return;G.lock=true;
+  if(win){G.n++;G.cb++;PR.b["w:wins"]=(PR.b["w:wins"]||0)+1;if(G.blitz)G.t+=12}else{G.cb=0;if(G.m==="mar"||G.m==="bomb")G.lives--}
+  if(G.m==="mar")PR.b["w:mar"]=Math.max(PR.b["w:mar"]||0,G.n);PR.b["w:pts"]=Math.max(PR.b["w:pts"]||0,G.pts);PR.p=(PR.p||0)+1;save();wdHud();
+  if(!(G.blitz||["inf","mar","bomb"].includes(G.m)))return wdDone(win);
+  if(!G.lives){clearInterval(wdTm);return wdEnd("Koniec! Trafione: "+G.n+" · słowo: "+G.ws[0])}
+  $("#wdm").textContent=win?"✅ "+G.ws[0]:"Słowo: "+G.ws[0];setTimeout(()=>{if(WG!==G||(G.blitz&&G.t<=0))return;wdNew(G);$("#wdm").textContent="";wdDraw()},win?1100:1800)}
+function wdDone(win){const G=WG;wdEnd(win?"Brawo! "+G.g.length+"/"+G.max:"Rozwiązanie: "+G.ws.join(", "),G.m==="daily"?"Wordle "+G.day+" "+(win?G.g.length:"X")+"/6\n"+G.g.map(g=>wdMark(g,G.ws[0]).map(v=>v==="g"?"🟩":v==="y"?"🟨":"⬛").join("")).join("\n"):"")}
+function wdEnd(t,sh){const G=WG;$("#wdm").innerHTML="<p>"+esc(t)+" · "+G.pts+' pkt</p><button type="button" class="btn big pri" id="wda">'+(sh?"📤 Kopiuj wynik":"Zagraj jeszcze")+"</button>";$("#wda").onclick=()=>sh?navigator.clipboard.writeText(sh+"\nhttps://my55.pl/gry#wordle").then(()=>toast("Skopiowano")):wdStart(G.m==="duel"?"inf":G.m)}
+addEventListener("keydown",e=>{if(!WG||!$("#prof").hidden||e.metaKey||(e.ctrlKey&&!e.altKey))return;const c=e.key==="Enter"?"⏎":e.key==="Backspace"?"⌫":e.key.toUpperCase();if(c==="⏎"||c==="⌫"||/^[A-ZĄĆĘŁŃÓŚŹŻ]$/.test(c)){e.preventDefault();wdKey(c)}});
+/* ruchomy tytuł karty */
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){let tp=0;setInterval(()=>{const x=location.hash,n=x.startsWith("#sudoku")?"Sudoku":x.startsWith("#wordle")?"Wordle":x.startsWith("#kraj")?"Jaki to kraj?":"Gry",c=[..."🎮 "+n+" — my55.pl • "];tp=(tp+1)%c.length;document.title=c.slice(tp).concat(c.slice(0,tp)).join("")},300)}
 addEventListener("hashchange",route);
 if(location.hash.startsWith("#z=")){const c=location.hash.slice(3);history.replaceState(null,"",location.pathname);if(confirm("Wczytać zapis postępu z linku? Zostanie połączony z Twoim obecnym postępem."))toast(importCode(c)?"Zapis wczytany":"Nieprawidłowy kod zapisu")}
 route();
