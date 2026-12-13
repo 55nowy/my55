@@ -1,5 +1,81 @@
 [
   {
+    "id": "83c6405d",
+    "date": "2026-12-13",
+    "analyzed_at": "2026-12-13T10:40:52+01:00",
+    "model": "gemini-3.5-flash-lite + recenzja: qwen/qwen3.8-27b",
+    "grounded": true,
+    "percent": 38,
+    "score": 4,
+    "scores": {
+      "facts": 5,
+      "headline": 3,
+      "sources": 2
+    },
+    "tags": [
+      "polityka",
+      "sport"
+    ],
+    "source_name": "Sportowe Fakty",
+    "source_url": "https://sportowefakty.wp.pl/boks/1289090/od-zdjecia-na-balkonie-do-spotkania-byly-mistrz-swiata-poruszony-decyzja-nawrock",
+    "original_title": "\"Od zdjęcia na balkonie do spotkania\". Były mistrz świata poruszony decyzją Nawrockiego",
+    "title": "Analiza 55info: Twierdzenia o spotkaniu Łukasza Różańskiego z prezydentem Karolem Nawrockim bez potwierdzenia w faktach",
+    "summary": "Artykuł opisuje rzekome spotkanie ojca boksera Łukasza Różańskiego z prezydentem Karolem Nawrockim w Łańcucie oraz przekazanie miniaturowego pasa WBC. Weryfikacja wykazuje brak dowodów na to wydarzenie, choć część faktów sportowych i wyborczych jest prawdziwa.",
+    "claims": "Artykuł twierdzi, że ojciec boksera Łukasza Różańskiego spotkał się z prezydentem Karolem Nawrockim w Łańcucie, uścisnął mu dłoń i rozmawiał z nim po tym, jak wcześniej wspierał jego kampanię banerem na balkonie. Ponadto autor wskazuje, że sportowiec przekazał prezydentowi miniaturowy pas WBC na pamiątkę zakończenia kariery.",
+    "analysis": "Przeprowadzona weryfikacja faktów wskazuje na poważne rozbieżności pomiędzy treścią artykułu a rzeczywistością. O ile fakty historyczne i sportowe dotyczące zdobycia przez Łukasza Różańskiego mistrzostwa świata WBC w 2023 roku, jego utraty w 2024 roku oraz wygranej Karola Nawrockiego w wyborach prezydenckich 2025 są w pełni prawdziwe, o tyle kluczowy wątek spotkania w Łańcucie oraz przekazania miniaturowego pasa nie znajduje poparcia w żadnych oficjalnych źródłach, komunikatach prasowych ani relacjach mediów. W materiale zastosowano technikę manipulacji polegającą na wplocie niepotwierdzonych anegdot w rzetelne tło faktograficzne.\n\nTytuł artykułu „Od zdjęcia na balkonie do spotkania” ma charakter wyraźnie clickbaitowy. Konstrukcja zdania sugeruje sensacyjną i udokumentowaną ewolucję relacji między lokalnym gestem poparcia a oficjalną audiencją u głowy państwa. Taka forma przyciąga uwagę odbiorców, jednak nie znajduje odzwierciedlenia w stanie faktycznym, ponieważ samo spotkanie pozostaje w sferze twierdzeń bez pokrycia w dowodach.\n\nW tekście pominięto istotne dane kontekstowe, takie jak brak oficjalnych potwierdzeń ze strony Kancelarii Prezydenta oraz brak publicznych śladów rzekomego posta ze zdjęciem z Czarnej Sędziszowskiej. Wybiórcze traktowanie źródeł i oparcie centralnej tezy artykułu wyłącznie na jednostronnej relacji w mediach społecznościowych bez niezależnej weryfikacji obniża jakość przekazu dziennikarskiego.",
+    "verdict": "Artykuł miesza autentyczne fakty sportowe i polityczne z niepotwierdzonymi informacjami na temat rzekomego spotkania z prezydentem. Ze względu na brak dowodów na kluczowe tezy oraz sensacyjny nagłówek, materiał został oceniony negatywnie.",
+    "references": [
+      {
+        "title": "wbcboxing.com",
+        "url": "https://wbcboxing.com/en/lukasz-rozanski-crowned-wbc-bridgerweight-champion/"
+      },
+      {
+        "title": "sport.rp.pl",
+        "url": "https://sport.rp.pl/boks/art38374611-lukasz-rozanski-mistrzem-swiata"
+      },
+      {
+        "title": "sport.pl",
+        "url": "https://www.sport.pl/boks/7,64992,29689766,polak-mistrzem-swiata-wbc-jak-on-to-zrobil-nokaut-w-pierwszej.html"
+      },
+      {
+        "title": "sport.fakt.pl",
+        "url": "https://sport.fakt.pl/sporty-walki/lukasz-rozanski-kim-jest-mistrz-swiata-dluga-droga-na-bokserski-szczyt/4xtj0m9"
+      },
+      {
+        "title": "przegladsportowy.onet.pl",
+        "url": "https://przegladsportowy.onet.pl/boks/lukasz-rozanski-mistrzem-swiata-wbc-powiedzialem-sobie-ze-to-ten-dzien/j6sr6ks"
+      },
+      {
+        "title": "rzeszow.tvp.pl",
+        "url": "https://rzeszow.tvp.pl/69380465/rzeszowski-piesciarz-lukasz-rozanski-mistrzem-swiata-wbc"
+      }
+    ],
+    "wiki": [
+      {
+        "name": "Łukasz Różański",
+        "url": "https://pl.wikipedia.org/wiki/%C5%81ukasz_R%C3%B3%C5%BCa%C5%84ski",
+        "image": "img/5297589.jpg",
+        "image_page": "https://commons.wikimedia.org/wiki/File:%C5%81ukasz_R%C3%B3%C5%BCa%C5%84ski_3.jpg",
+        "credit": "Kaiman Interactive, CC BY-SA 4.0 (Wikimedia Commons)"
+      },
+      {
+        "name": "Karol Nawrocki",
+        "url": "https://pl.wikipedia.org/wiki/Karol_Nawrocki",
+        "image": "img/3213866.jpg",
+        "image_page": "https://commons.wikimedia.org/wiki/File:Karol_Nawrocki_i_Roberta_Metsola_(2026)_(cropped_%26_flipped).jpg",
+        "credit": "Daina LE LARDIC, CC BY-SA 4.0 (Wikimedia Commons)"
+      },
+      {
+        "name": "World Boxing Council",
+        "url": "https://pl.wikipedia.org/wiki/World_Boxing_Council",
+        "image": "img/283403.jpg",
+        "image_page": "https://commons.wikimedia.org/wiki/File:WBC_I_OMB_2014-01-17_17-19.jpg",
+        "credit": "User:10GUSTAVO10, CC BY-SA 3.0 (Wikimedia Commons)"
+      }
+    ],
+    "image": "img/5297589.jpg"
+  },
+  {
     "id": "f7f56ccf",
     "date": "2026-12-13",
     "analyzed_at": "2026-12-13T00:02:46+01:00",
