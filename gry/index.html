@@ -481,6 +481,30 @@ body.wdon main{max-width:none}body.wdon #wdv>.lh{display:none}body.wdon .giraf{o
 .lh h1+.hst,.lh h1{display:block}
 .tut{max-width:24rem;margin:0 auto;display:grid;gap:.8rem;text-align:center}.tut .panel{margin:0}.tut .sdg{width:min(100%,20rem);margin:0 auto}.tut .sdg button.hl{background:rgba(59,130,246,.3)}.tut .sdg button.sel{background:rgba(251,191,36,.55)}.tut .sdp{grid-template-columns:repeat(4,1fr)}
 @media(max-width:900px){.wdL{max-width:32rem;gap:.4rem}.wdT small{display:none}.wdT{padding:.4rem .8rem}.wdS{display:flex;gap:.3rem}.wdS>div{flex:1;padding:.25rem}.wdS small{font-size:.62rem}.wdS b,.wdS .pts b{font-size:1.1rem}}
+
+/* === v7: poprawki dla telefonów === */
+html{overflow-x:hidden}
+.row{min-width:0}.act{min-width:0}
+@media(max-width:560px){
+  .wrap,main{padding-left:.7rem;padding-right:.7rem}
+  .row{gap:.4rem;flex-wrap:wrap}
+  .logo{min-width:0;flex:0 1 auto}.logo img{height:2.1rem;max-width:100%;width:auto}.logo b{font-size:1.5rem}
+  .act{flex:1 1 auto;justify-content:flex-end;flex-wrap:wrap;gap:.3rem}
+  .act .btn{padding:0 .6rem}
+  .btn.hm{display:none}
+  .btn.dc{padding:0 .7rem}
+  #rec{width:min(23rem,calc(100% - var(--rw) - 1.5rem));right:.75rem}
+}
+@media(max-width:900px){
+  .wb{width:min(calc((100vw - var(--rw) - 3.6rem - 8px - (var(--c) - 1)*.8rem)/var(--c)),max(7rem,(100dvh - 22rem)*5/(var(--r)*var(--v))))}
+  #wdg{gap:.5rem;max-width:100%;box-sizing:border-box}
+  .wdw>*{min-width:0}
+}
+@media(max-width:360px){.act .btn,.btn.dc{padding:0 .5rem}.me{gap:.4rem}}
+#prof .box.pf{overflow-x:hidden}#prof .box.pf *{min-width:0}
+.pfs{grid-template-columns:repeat(4,minmax(0,1fr))}.pfs small{overflow-wrap:anywhere}
+.days{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(max-width:560px){.pfs{gap:.3rem}.pfs b{font-size:1.05rem}.days{gap:.2rem}.days>*{padding-left:.1rem;padding-right:.1rem;font-size:.9em}}
 </style>
 </head>
 <body>
@@ -903,7 +927,9 @@ function mergeIn(o){if(!o||typeof o.s!=="object")return false;
   for(const k in o.s){const v=+o.s[k];if(v>=0&&v<=3)PR.s[k]=Math.max(PR.s[k]||0,v)}
   for(const k in(o.b||{})){const v=+o.b[k];if(v>0)PR.b[k]=Math.max(PR.b[k]||0,v)}
   for(const k in(o.bt||{})){const v=+o.bt[k];if(v>0)PR.bt[k]=PR.bt[k]?Math.min(PR.bt[k],v):v}
-  for(const k in(o.a||{}))PR.a[k]=1;PR.p=Math.max(PR.p||0,+o.p||0);mergeDp(o.dp);return true}
+  for(const k in(o.a||{}))PR.a[k]=1;PR.p=Math.max(PR.p||0,+o.p||0);mergeDp(o.dp);
+  const w=o.wd;if(w&&typeof w.day==="string"&&Array.isArray(w.g)){const c=PR.wd;if(!c||w.day>c.day||(w.day===c.day&&w.g.length>c.g.length))PR.wd={day:w.day,w:String(w.w||""),g:w.g.map(String)}}
+  return true}
 function importCode(c){try{const o=dec(String(c).trim().replace(/^G2-/,"").replace(/\s/g,""));if(!mergeIn(o))throw 0;save();return true}catch(_){return false}}
 const BD=[["⭐","Pierwsza gwiazdka",t=>t>=1],["🌟","10 gwiazdek",t=>t>=10],["💫","25 gwiazdek",t=>t>=25],["🌠","50 gwiazdek",t=>t>=50],["🏆","Wszystkie gwiazdki",t=>t>=LV.length*3]];
 const RN={eu:"Europa",af:"Afryka",am:"Ameryki",as:"Azja",oc:"Oceania"};
@@ -1065,9 +1091,9 @@ function profUI(){
   const B=$("#pfb");
   if(PT==="p"){const s=dpState(),p=(s.next-1)%7+1;
     B.innerHTML='<div class="pfs"><div><b>'+c.st+"</b><small>GWIAZDKI</small></div><div><b>"+c.lv+"/"+c.nl+"</b><small>POZIOMY</small></div><div><b>"+c.p+"</b><small>GRY</small></div><div><b>"+c.sr+"</b><small>SERIA DNI</small></div></div>"+
-    '<div class="pc2"><h3>Pass codzienny</h3><div class="days">'+[1,2,3,4,5,6,7].map(i=>'<div class="dy'+((s.can?i<p:i<=p)?" d":"")+(s.can&&i===p?" n":"")+(i===7?" g":"")+'">Dzień '+i+"<b>"+(i===7?"+130":"+"+(25+i*5))+"</b>"+((s.can?i<p:i<=p)?"✓":"XP")+"</div>").join("")+"</div>"+(s.can?'<button class="btn pri big" id="dc" type="button">🎁 Odbierz +'+rw(s.next)+" XP</button>":"<p>Dzisiejsza nagroda odebrana. Wróć jutro po +"+rw(s.next+1)+" XP. Seria: "+s.sk+" dni.</p>")+"</div>"+
+    '<div class="pc2"><h3>Pass codzienny</h3><div class="days">'+[1,2,3,4,5,6,7].map(i=>'<div class="dy'+((s.can?i<p:i<=p)?" d":"")+(s.can&&i===p?" n":"")+(i===7?" g":"")+'">Dzień '+i+"<b>"+(i===7?"+130":"+"+(25+i*5))+"</b>"+((s.can?i<p:i<=p)?"✓":"XP")+"</div>").join("")+"</div>"+(s.can?'<button class="btn pri big" id="dcl" type="button">🎁 Odbierz +'+rw(s.next)+" XP</button>":"<p>Dzisiejsza nagroda odebrana. Wróć jutro po +"+rw(s.next+1)+" XP. Seria: "+s.sk+" dni.</p>")+"</div>"+
     '<div class="pc2"><h3>Konto i zapis</h3>'+(!CL.on?"<p>Postęp zapisuje się automatycznie w tej przeglądarce. Logowanie Discordem pojawi się, gdy serwer logowania będzie działał.</p>":!u?"<p>Postęp zapisuje się automatycznie w tej przeglądarce. Po zalogowaniu synchronizuje się też w chmurze na każdym urządzeniu, trafiasz do tabeli graczy i możesz dodawać znajomych. Zapisujemy tylko ID, nazwę i avatar z Discorda oraz wyniki w grach.</p>"+loginBtn:"<p>☁ Synchronizacja z chmurą działa automatycznie"+(CL.t?" · ostatnio "+new Date(CL.t).toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"}):"")+'. Jesteś widoczny w tabeli graczy.</p><div class="rb"><button class="btn" id="lo2" type="button">Wyloguj</button><button class="btn" id="dl2" type="button">🗑 Usuń konto z chmury</button></div>')+"</div>";
-    if(s.can)$("#dc").onclick=claimDaily;
+    if(s.can)$("#dcl").onclick=claimDaily;
     if(u){$("#lo2").onclick=async()=>{try{await api("/logout",{method:"POST"})}catch(_){}CL.user=null;CL.fr=[];meUI();toast("Wylogowano");profUI()};
       $("#dl2").onclick=async()=>{if(confirm("Usunąć konto z chmury, znajomych i miejsce w tabeli? Postęp w tej przeglądarce zostanie."))try{await api("/save",{method:"DELETE"});await api("/logout",{method:"POST"});CL.user=null;CL.fr=[];meUI();toast("Konto z chmury usunięte");profUI()}catch(_){toast("Nie udało się usunąć")}}}}
   else if(PT==="b"){const n=BG.filter(b=>b[2](c)).length;
@@ -1638,7 +1664,7 @@ async function wdStart(m,word){wdStop();const blitz=m.startsWith("blitz"),nb=m==
   $("#wdq").onclick=()=>{if(location.hash!=="#wordle")location.hash="#wordle";else wdMenu()};
   document.querySelectorAll("#wdk button").forEach(b=>b.onclick=()=>{b.blur();wdKey(b.dataset.c)});
   const one=m==="daily"?await wdDaily():word;if(WG!==G)return;wdNew(G);if(one)G.ws=[one];
-  if(m==="daily"){G.day=day();try{const s=JSON.parse(localStorage.getItem("my55_wd"));if(s&&s.day===G.day&&s.w===one){G.g=s.g;if(s.g.includes(one)||s.g.length>5){G.lock=true;wdDraw();return wdDone(s.g.includes(one))}}}catch(_){}}
+  if(m==="daily"){G.day=day();try{let s=PR.wd&&PR.wd.day===G.day?PR.wd:null;if(!s){const x=JSON.parse(localStorage.getItem("my55_wd"));if(x&&x.day===G.day&&Array.isArray(x.g)){s=x;PR.wd={day:x.day,w:x.w,g:x.g.slice()};save()}}if(s&&s.w===one&&Array.isArray(s.g)){G.g=s.g.slice();if(s.g.includes(one)||s.g.length>5){G.lock=true;wdDraw();return wdDone(s.g.includes(one))}}}catch(_){}}
   if(blitz||m==="bomb")wdTm=setInterval(()=>{if(document.hidden||(G.lock&&!blitz))return;if(--G.t<=0){if(blitz){clearInterval(wdTm);G.lock=true;PR.b["w:blitz"]=Math.max(PR.b["w:blitz"]||0,G.n);save();return wdEnd("Koniec czasu! Słowa: "+G.n)}
         yay("💥 BUM!");buz(200);G.cb=0;toast("Słowo: "+G.ws[0]);if(!--G.lives){clearInterval(wdTm);G.lock=true;wdHud();return wdEnd("Wybuch! Trafione słowa: "+G.n)}wdNew(G);wdDraw()}wdHud()},1000);
   wdDraw()}
@@ -1655,7 +1681,7 @@ function wdNo(t){const e=$("#wdg");e.classList.remove("no");void e.offsetWidth;e
 function wdKey(c){const G=WG;if(!G||G.lock)return;if(c==="⌫")G.cur=G.cur.slice(0,-1);else if(c==="⏎"){if(G.cur.length<5)return wdNo("Za krótkie słowo");
     if(G.m==="hard")for(const p of G.g){const mk=wdMark(p,G.ws[0]);if(mk.some((v,i)=>v==="g"&&G.cur[i]!==p[i]||v==="y"&&!G.cur.includes(p[i])))return wdNo("Użyj odkrytych liter!")}
     return wdGuess()}else if(G.cur.length<5)G.cur+=c;else return;wdDraw()}
-function wdGuess(){const G=WG,g=G.cur;G.g.push(g);G.cur="";buz(15);if(G.m==="daily")try{localStorage.setItem("my55_wd",JSON.stringify({day:G.day,w:G.ws[0],g:G.g}))}catch(_){}
+function wdGuess(){const G=WG,g=G.cur;G.g.push(g);G.cur="";buz(15);if(G.m==="daily"){PR.wd={day:G.day,w:G.ws[0],g:G.g.slice()};try{localStorage.setItem("my55_wd",JSON.stringify(PR.wd))}catch(_){}save()}
   const hit=G.ws.includes(g),win=G.ws.every(w=>G.g.includes(w)),over=win||G.g.length>=G.max;
   if(hit){const p=(G.max-G.g.length+1)*100*(G.cb+1);G.pts+=p;yay("+"+p+" "+rnd(["🔥","🤩","🧠","⚡"]));boom($("#wdg"),50+G.cb*15)}
   else if(!over){const gr=Math.max(...G.ws.map(w=>wdMark(g,w).filter(v=>v==="g").length));G.pts+=gr*10;if(gr>=3)yay("BLISKO! 👀")}
