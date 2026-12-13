@@ -496,8 +496,8 @@ html{overflow-x:hidden}
   #rec{width:min(23rem,calc(100% - var(--rw) - 1.5rem));right:.75rem}
 }
 @media(max-width:900px){
-  .wb{width:min(calc((100vw - var(--rw) - 3.6rem - 8px - (var(--c) - 1)*.8rem)/var(--c)),max(7rem,(100dvh - 22rem)*5/(var(--r)*var(--v))))}
-  #wdg{gap:.5rem;max-width:100%;box-sizing:border-box}
+  #wdg{grid-template-columns:repeat(var(--c),minmax(0,1fr));justify-items:center;gap:.5rem;max-width:100%;box-sizing:border-box}
+  .wb{grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:max(7rem,(100dvh - 22rem)*5/(var(--r)*var(--v)))}
   .wdw>*{min-width:0}
 }
 @media(max-width:360px){.act .btn,.btn.dc{padding:0 .5rem}.me{gap:.4rem}}
