@@ -1,5 +1,76 @@
 [
   {
+    "id": "e141475b",
+    "date": "2026-12-15",
+    "analyzed_at": "2026-12-15T10:43:36+01:00",
+    "model": "qwen/qwen3.8-27b + recenzja: openai/gpt-oss-120b",
+    "grounded": true,
+    "percent": 70,
+    "score": 7,
+    "scores": {
+      "facts": 7,
+      "headline": 6,
+      "sources": 8
+    },
+    "tags": [
+      "polityka",
+      "wypowiedź",
+      "viral",
+      "świat"
+    ],
+    "source_name": "WP",
+    "source_url": "https://wiadomosci.wp.pl/afera-po-nagraniu-przydacza-z-usa-zaskakujaca-reakcja-wiceszefa-mon-7361819328743456v",
+    "original_title": "Afera po nagraniu Przydacza z USA. Zaskakująca reakcja wiceszefa MON",
+    "title": "55info: Przydacz i Zalewski – weryfikacja faktów w kontekście afery z Miami",
+    "summary": "Artykuł opisuje kontrowersje wokół nagrania Marcina Przydacza z USA oraz reakcję wiceszefa MON Pawła Zalewskiego. Analiza wykazuje, że cytaty są poprawne, ale tytuł i wstęp nadinterpretują intencje polityczne, sugerując bezpośredni atak, którego w nagraniu nie było.",
+    "claims": "Artykuł twierdzi, że Marcin Przydacz na nagraniu z USA „wbija szpilę” koalicji rządzącej i Donaldowi Tuskowi, co wywołało oburzenie władzy. Jednocześnie przedstawia słowa Pawła Zalewskiego, który nie oburza się na to zachowanie i chwali prezydenta Karola Nawrockiego za rozumienie swojej roli.",
+    "analysis": "Weryfikacja faktów wskazuje na mieszany obraz rzetelności publikacji. Z jednej strony, cytaty Pawła Zalewskiego z programu „Tłit” są przytoczone poprawnie i zgodne z treścią wywiadu. Zalewski rzeczywiście stwierdził, że nie oburza się na nagranie Przydacza oraz wyraził uznanie dla prezydenta Nawrockiego, podkreślając jego zrozumienie roli głowy państwa. Te elementy artykułu są w pełni potwierdzone źródłami.\n\nZ drugiej strony, kluczowy zarzut dotyczy interpretacji nagrania Marcina Przydacza. Artykuł używa sformułowania, że minister „wbija szpilę koalicji rządzącej i Donaldowi Tuskowi”. Analiza samego klipu (ok. 10 sekund) wykazuje, że Przydacz zadaje retoryczne pytania o obecność przedstawicieli Polski na szczycie G20 w Miami, nie wymieniając przy tym ani nazwiska Tuska, ani nazwy koalicji. Użycie frazy „wbija szpilę” oraz przypisanie konkretnego celu ataku (Tusk/koalicja) jest nadinterpretacją i wyrwaniem wypowiedzi z kontekstu. Przydacz nie użył języka wrogości ani bezpośrednich oskarżeń, co czyni tytuł i wstęp artykułu manipulacyjnym w sensie sugerowania intencji, które nie zostały wprost wyrażone.\n\nDodatkowo artykuł pomija istotne detale kontekstowe, takie jak fakt, że nagranie było krótkie i opublikowane przez samego ministra, a nie jako oficjalne stanowisko resortu. Brak jest również informacji o tym, że wypowiedź miała charakter retoryczny, a nie formalnego ataku politycznego. Choć opis reakcji mediów społecznościowych i zarzutów ze strony opozycji (ośmieszanie Polski) jest zgodny z doniesieniami innych redakcji, sposób przedstawienia wypowiedzi Przydacza jako bezpośredniego ataku na Tuska jest nieprecyzyjny i może wprowadzać czytelnika w błąd co do charakteru wypowiedzi.",
+    "verdict": "Artykuł zawiera poprawne cytaty z wywiadu Zalewskiego, ale nadinterpretuje nagranie Przydacza, sugerując bezpośredni atak na Tuska, którego w nagraniu nie było. To przykład manipulacji przez nadinterpretację intencji i wyrwanie krótkiej wypowiedzi z kontekstu.",
+    "references": [
+      {
+        "title": "polskieradio24.pl",
+        "url": "https://polskieradio24.pl/swiat/przydacz-zaczepil-tuska-z-pola-golfowego-trumpa-nagranie-wywolalo-burze"
+      },
+      {
+        "title": "jedynka.polskieradio.pl",
+        "url": "https://jedynka.polskieradio.pl/publicystyka/przydacz-zaczepia-tuska-wprost-z-miami-loboda-malostkowe-gierki"
+      },
+      {
+        "title": "wprost.pl",
+        "url": "https://www.wprost.pl/kraj/12532516/adam-szlapka-uderza-w-marcina-przydacza-kompromitujacy-filmik-z-miami.html"
+      },
+      {
+        "title": "dorzeczy.pl",
+        "url": "https://dorzeczy.pl/opinie/987195/przydacz-wbil-szpile-tuskowi-w-miamia-wiecie-kogo-tu-nie-ma-wiecie.html"
+      },
+      {
+        "title": "crowdmedia.pl",
+        "url": "https://crowdmedia.pl/zenada-byla-1453-gdy-przydacz-opublikowal-nagranie-meleksa-z-miami-wiecie-kogo-nie-bedzie/"
+      },
+      {
+        "title": "kiosknews.app",
+        "url": "https://kiosknews.app/article/e6ebd84b27ba95cd"
+      }
+    ],
+    "wiki": [
+      {
+        "name": "Marcin Przydacz",
+        "url": "https://pl.wikipedia.org/wiki/Marcin_Przydacz",
+        "image": "img/4459163.jpg",
+        "image_page": "https://commons.wikimedia.org/wiki/File:Marcin_Przydacz.jpg",
+        "credit": "MSZ, CC BY 3.0 pl (Wikimedia Commons)"
+      },
+      {
+        "name": "Karol Nawrocki",
+        "url": "https://pl.wikipedia.org/wiki/Karol_Nawrocki",
+        "image": "img/3213866.jpg",
+        "image_page": "https://commons.wikimedia.org/wiki/File:Karol_Nawrocki_i_Roberta_Metsola_(2026)_(cropped_%26_flipped).jpg",
+        "credit": "Daina LE LARDIC, CC BY-SA 4.0 (Wikimedia Commons)"
+      }
+    ],
+    "image": "img/4459163.jpg"
+  },
+  {
     "id": "83c6405d",
     "date": "2026-12-13",
     "analyzed_at": "2026-12-13T10:40:52+01:00",
