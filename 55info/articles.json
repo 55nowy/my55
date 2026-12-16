@@ -1,5 +1,83 @@
 [
   {
+    "id": "c8c93430",
+    "date": "2026-12-17",
+    "analyzed_at": "2026-12-17T00:56:41+01:00",
+    "model": "gemini-3.5-flash-lite + recenzja: qwen/qwen3.8-27b",
+    "grounded": true,
+    "percent": 78,
+    "score": 8,
+    "scores": {
+      "facts": 7,
+      "headline": 9,
+      "sources": 8
+    },
+    "tags": [
+      "polityka",
+      "wypowiedź",
+      "manipulacja",
+      "świat"
+    ],
+    "source_name": "WP",
+    "source_url": "https://wiadomosci.wp.pl/sikorski-o-reakcji-europy-na-klamstwa-putina-podczas-g20-jestem-dumny-7362379600869504a",
+    "original_title": "Sikorski o reakcji Europy na kłamstwa Putina podczas G20. \"Jestem dumny\"",
+    "title": "Analiza wypowiedzi Radosława Sikorskiego w włoskiej telewizji RAI na temat bezpieczeństwa Europy i relacji z Rosją",
+    "summary": "Artykuł omawia wystąpienie Radosława Sikorskiego w mediach włoskich dotyczące stanowiska Europy wobec Rosji i współpracy z Włochami. Większość faktów jest poprawna, jednak materiał pomija istotny kontekst niektórych incydentów i wypowiedzi.",
+    "claims": "Artykuł twierdzi, że Radosław Sikorski w wywiadzie dla stacji RAI chwalił postawę europejskich liderów na szczycie G20 wobec Rosji oraz wskazywał na rosyjskie prowokacje, takie jak ataki na pociągi i podpalenia. Podkreślił także konieczność współpracy Polski i Włoch przy ochronie strefy Schengen i gotowości obronnej Europy.",
+    "analysis": "Większość kluczowych wypowiedzi Radosława Sikorskiego oraz faktów dotyczących potępienia działań Rosji czy współpracy z Włochami znajduje potwierdzenie w oficjalnych źródłach i relacjach mediów. Minister poprawnie odniósł się do kwestii poparcia dla Ukrainy oraz strategicznej gotowości europejskiej.\n\nJednak artykuł zawiera pewne uproszczenia i nieścisłości w warstwie opisu zagrożeń. Przypisanie do rosyjskich prowokacji ataków na pociągi w Polsce nie ma poparcia w oficjalnych ustaleniach rządowych ani policyjnych, w przeciwieństwie do udowodnionych spraw podpaleń obiektów handlowych. Brakuje również szerszego kontekstu geopolitycznego oraz precyzyjnego osadzenia niektórych tez w czasie.\n\nPod względem formy materiał jest rzetelny. Tytuł artykułu nie nosi znamion silnego clickbaitu i wiernie oddaje główny wątek wypowiedzi polskiego dyplomaty w rzymskiej telewizji.",
+    "verdict": "Artykuł jest w większości zgodny z faktami i poprawnie relacjonuje wypowiedzi polskiego ministra spraw zagranicznych. Wymaga jednak korekty w obszarze przypisywania niepotwierdzonych dowodami incydentów kolejowych na rzecz rosyjskich prowokacji.",
+    "references": [
+      {
+        "title": "rp.pl",
+        "url": "https://www.rp.pl/dyplomacja/art45649631-radoslaw-sikorski-we-wloskiej-telewizji-jesli-chcesz-pokoju-szykuj-sie-do-wojny"
+      },
+      {
+        "title": "wnp.pl",
+        "url": "https://www.wnp.pl/rynki/wlochy-wicepremier-sikorski-w-tv-rai-jestem-dumny-z-tego-co-europejscy-przywodcy-zrobili-na-g20,1130737.html"
+      },
+      {
+        "title": "dorzeczy.pl",
+        "url": "https://dorzeczy.pl/kraj/988422/sikorski-jeszcze-europa-nie-zginela-poki-my-zyjemy.html"
+      },
+      {
+        "title": "rp.pl",
+        "url": "https://www.rp.pl/polityka/art45646181-europa-odrzucila-klamstwa-putina-sikorski-chwali-postawe-meloni-na-szczycie-g20"
+      },
+      {
+        "title": "wiadomosci.wp.pl",
+        "url": "https://wiadomosci.wp.pl/sikorski-chwali-postawe-europy-na-g20-odrzucili-klamstwa-putina-7362259295992000a"
+      },
+      {
+        "title": "wiadomosci.wp.pl",
+        "url": "https://wiadomosci.wp.pl/brednie-putina-na-g20-sikorski-ocenil-postawe-europejskich-liderow-7362214044027008a"
+      }
+    ],
+    "wiki": [
+      {
+        "name": "Radosław Sikorski",
+        "url": "https://pl.wikipedia.org/wiki/Rados%C5%82aw_Sikorski",
+        "image": "img/180103.jpg",
+        "image_page": "https://commons.wikimedia.org/wiki/File:Min._Rados%C5%82aw_Sikorski_2024_(cropped).jpg",
+        "credit": "Ministry of Foreign Affairs of Poland, CC BY 3.0 pl (Wikimedia Commons)"
+      },
+      {
+        "name": "Władimir Putin",
+        "url": "https://pl.wikipedia.org/wiki/W%C5%82adimir_Putin",
+        "image": "img/37202.jpg",
+        "image_page": "https://commons.wikimedia.org/wiki/File:Vladimir_Putin_(2026_02_23).jpg",
+        "credit": "Kremlin.ru, CC BY 4.0 (Wikimedia Commons)"
+      },
+      {
+        "name": "Strefa Schengen",
+        "url": "https://pl.wikipedia.org/wiki/Strefa_Schengen",
+        "image": "img/4283915.png",
+        "image_page": "https://commons.wikimedia.org/wiki/File:Map_of_the_Schengen_Area.svg",
+        "credit": "Rob984, CC BY-SA 4.0 (Wikimedia Commons)"
+      }
+    ],
+    "image": "img/180103.jpg"
+  },
+  {
     "id": "e141475b",
     "date": "2026-12-15",
     "analyzed_at": "2026-12-15T10:43:36+01:00",
