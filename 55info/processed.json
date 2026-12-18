@@ -95,6 +95,18 @@
     "title": "Kaczyński o koalicji z Braunem. Padła jasna deklaracja",
     "id": "57b21cae"
   },
+  "https://www.polsatnews.pl/wiadomosc/2026-12-18/krzysztof-bosak-w-gosciu-wydarzen-ogladaj-od-godz-1915-1": {
+    "date": "2026-12-18",
+    "status": "skipped",
+    "title": "Krzysztof Bosak w \"Gościu Wydarzeń\" [OGLĄDAJ]",
+    "reason": "brak treści / paywall"
+  },
+  "https://www.polsatnews.pl/wiadomosc/2026-12-18/ochrona-nieletnich-w-sieci-sejm-przyjal-ustawe": {
+    "date": "2026-12-18",
+    "status": "analyzed",
+    "title": "Ochrona nieletnich w sieci. Sejm przyjął ustawę",
+    "id": "f82688bc"
+  },
   "https://wydarzenia.interia.pl/kraj/news-bosak-reaguje-na-spotkanie-psl-i-nowej-nadziei-dla-wiernosci,nId,23583618": {
     "date": "2026-12-05",
     "status": "analyzed",
