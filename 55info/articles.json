@@ -1,5 +1,73 @@
 [
   {
+    "id": "f82688bc",
+    "date": "2026-12-18",
+    "analyzed_at": "2026-12-18T22:43:24+01:00",
+    "model": "gemini-3.5-flash-lite + recenzja: openai/gpt-oss-120b",
+    "grounded": true,
+    "percent": 98,
+    "score": 10,
+    "scores": {
+      "facts": 10,
+      "headline": 10,
+      "sources": 9
+    },
+    "tags": [
+      "polityka"
+    ],
+    "source_name": "Polsat News",
+    "source_url": "https://www.polsatnews.pl/wiadomosc/2026-12-18/ochrona-nieletnich-w-sieci-sejm-przyjal-ustawe/",
+    "original_title": "Ochrona nieletnich w sieci. Sejm przyjął ustawę",
+    "title": "Analiza 55info: Ochrona nieletnich w sieci. Sejm przyjął ustawę",
+    "summary": "Sejm uchwalił ustawę nakładającą na dostawców treści pornograficznych obowiązek weryfikacji wieku użytkowników. Artykuł rzetelnie przedstawia wyniki głosowań i założenia nowych przepisów, choć pomija szerszą debatę polityczną.",
+    "claims": "Artykuł twierdzi, że Sejm przyjął ustawę o ochronie małoletnich przed dostępem do pornografii oraz nowelizację wprowadzającą Europejski Portfel Tożsamości Cyfrowej. Wskazuje również na konkretne wyniki głosowań, mechanizmy weryfikacji wieku oraz kompetencje Prezesa UKE i Krajowej Rady Radiofonii i Telewizji.",
+    "analysis": "Przedstawione w artykule fakty dotyczące przebiegu i wyników głosowań w Sejmie, a także założeń nowej ustawy, są w pełni zgodne z oficjalnymi komunikatami rządowymi oraz doniesieniami agencji prasowych. Informacje o wymogu weryfikacji wieku, rejestrze domen prowadzonym przez Prezesa UKE oraz terminie wejścia przepisów w życie (1 stycznia 2028 r.) zostały zweryfikowane pozytywnie.\n\nNagłówek artykułu ma charakter informacyjny i rzetelny, dokładnie odzwierciedlając główny temat tekstu bez stosowania clickbaitu. Tytuł nie wywołuje sztucznych emocji ani nie sugeruje sensacji, co pozytywnie wpływa na wartość merytoryczną publikacji.\n\nMimo wysokiej rzetelności faktograficznej, materiał charakteryzuje się pewną wybiórczością poprzez pominięcie głosów krytycznych opozycji oraz debat dotyczących potencjalnych kosztów wdrożenia systemu i kwestii ochrony prywatności obywateli. Brak tych elementów sprawia, że obraz procesu legislacyjnego jest jednostronny, choć same podane dane liczbowe i prawne nie budzą zastrzeżeń.",
+    "verdict": "Artykuł jest rzetelny i w pełni zgodny z faktami, poprawnie relacjonuje decyzje Sejmu. Pominięcie szerszego kontekstu debaty nie wpływa na prawdziwość zawartych w nim informacji.",
+    "references": [
+      {
+        "title": "tvp.info",
+        "url": "https://www.tvp.info/97113858/sejm-uchwalil-ustawe-dotyczaca-ograniczenia-dzieciom-dostepu-do-pornografii-nowe-obowiazki-dla-serwisow"
+      },
+      {
+        "title": "atlaspolityczny.pl",
+        "url": "https://atlaspolityczny.pl/glosowanie/5829"
+      },
+      {
+        "title": "sejmomat.pl",
+        "url": "https://sejmomat.pl/glosowanie/72-95.html"
+      },
+      {
+        "title": "wprost.pl",
+        "url": "https://www.wprost.pl/polityka/12537619/ustawa-o-ochronie-maloletnich-przed-dostepem-do-tresci-pornograficznych-tak-glosowali-poslowie.html"
+      },
+      {
+        "title": "gov.pl",
+        "url": "https://www.gov.pl/web/cyfryzacja/sejm-uchwalil-ustawe-o-ochronie-maloletnich-przed-dostepem-do-tresci-pornograficznych"
+      },
+      {
+        "title": "polskieradio24.pl",
+        "url": "https://polskieradio24.pl/polska/ograniczenie-dostepu-dzieci-do-pornografii-sejm-zdecydowal"
+      }
+    ],
+    "wiki": [
+      {
+        "name": "Krzysztof Gawkowski",
+        "url": "https://pl.wikipedia.org/wiki/Krzysztof_Gawkowski",
+        "image": "img/3576026.jpg",
+        "image_page": "https://commons.wikimedia.org/wiki/File:Krzysztof_Gawkowski_2022_2_(cropped).jpg",
+        "credit": "Klub Lewicy, CC BY-SA 2.0 (Wikimedia Commons)"
+      },
+      {
+        "name": "Sejm Rzeczypospolitej Polskiej",
+        "url": "https://pl.wikipedia.org/wiki/Sejm_Rzeczypospolitej_Polskiej",
+        "image": "img/2797003.png",
+        "image_page": "https://commons.wikimedia.org/wiki/File:Sejm_RP_logo_and_wordmark.svg",
+        "credit": "Jerzy Janiszewski, Public domain (Wikimedia Commons)"
+      }
+    ],
+    "image": "img/3576026.jpg"
+  },
+  {
     "id": "615b3680",
     "date": "2026-12-18",
     "analyzed_at": "2026-12-18T13:18:26+01:00",
