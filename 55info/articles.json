@@ -1,5 +1,69 @@
 [
   {
+    "id": "aebd3b6a",
+    "date": "2026-12-20",
+    "analyzed_at": "2026-12-20T05:06:00+01:00",
+    "model": "gemini-3.5-flash-lite + recenzja: qwen/qwen3.8-27b",
+    "grounded": true,
+    "percent": 90,
+    "score": 9,
+    "scores": {
+      "facts": 9,
+      "headline": 10,
+      "sources": 8
+    },
+    "tags": [
+      "polityka",
+      "viral",
+      "manipulacja",
+      "tech"
+    ],
+    "source_name": "Antyweb",
+    "source_url": "https://antyweb.pl/google-pixel-11a-wyciekl-kilka-miesiecy-przed-premiera-dostanie-nowy-procesor",
+    "original_title": "Google Pixel 11a wyciekł kilka miesięcy przed premierą. Dostanie nowy procesor",
+    "title": "Analiza doniesień o przedpremierowym wycieku specyfikacji smartfona Google Pixel 11a",
+    "summary": "Analiza artykułu dotyczącego przedpremierowego pojawienia się smartfona Google Pixel 11a w australijskim sklepie. Większość przedstawionych danych technicznych znajduje potwierdzenie w niezależnych raportach branżowych.",
+    "claims": "Artykuł twierdzi, że specyfikacja i materiały promocyjne smartfona Google Pixel 11a przedwcześnie trafiły do australijskiego salonu sieci JB Hi-Fi. Wskazuje również, że urządzenie otrzyma procesor Tensor G6, 6,3-calowy ekran o jasności 3300 nitów oraz aparat z autofokusem.",
+    "analysis": "Przeanalizowany materiał opisuje wyciek danych dotyczących nadchodzącego urządzenia Pixel 11a, który miał miejsce w australijskim sklepie sieci JB Hi-Fi. Twierdzenia o obecności procesora Tensor G6, ekranu Actua o jasności 3300 nitów oraz udoskonalonym aparacie selfie z autofokusem są w pełni lub częściowo zgodne z ustaleniami serwisów technologicznych, takich jak Digital Trends czy 9to5Google. Zauważono jednak pewne uproszczenia, na przykład traktowanie zapowiadanego 60-procentowego wzrostu wydajności procesora jako pewnika, podczas gdy jest to deklaracja o charakterze marketingowym.\n\nPod względem warsztatowym artykuł rzetelnie relacjonuje źródło wycieku, wskazując konkretnego użytkownika serwisu Reddit oraz lokalizację zdarzenia. Tytuł publikacji jest poprawny, rzeczowy i wolny od cech clickbaitu, wiernie oddając sens tekstu. Warto jednak zauważyć, że w artykule pominięto niektóre szczegóły techniczne, takie jak dokładna pojemność baterii czy częstotliwość odświeżania ekranu, a także fakt, że producent nie potwierdził jeszcze oficjalnie tych informacji.\n\nPodsumowując, materiał cechuje się wysoką rzetelnością informacyjną i bazuje na sprawdzonych doniesieniach z branży mobilnej. Brak oficjalnego stanowiska Google został zrównoważony powołaniem się na wiarygodne dowody w postaci materiałów z ekspozycji sklepowej, co czyni analizowany tekst solidnym źródłem informacji o nadchodzącym produkcie.",
+    "verdict": "Przedstawione w artykule informacje o przedpremierowym wycieku modelu Pixel 11a są rzetelne i znajdują poparcie w niezależnych źródłach branżowych. Tekst nie zawiera manipulacji ani wyolbrzymień.",
+    "references": [
+      {
+        "title": "theverge.com",
+        "url": "https://www.theverge.com/tech/1059042/google-pixel-11a-tensor-g6-processor-battery-life-leak"
+      },
+      {
+        "title": "gsmarena.com",
+        "url": "https://www.gsmarena.com/google_pixel_11a_makes_a_surprising_appearance_in_an_electronics_store_in_australia-news-75993.php"
+      },
+      {
+        "title": "gadgets.beebom.com",
+        "url": "https://gadgets.beebom.com/news/pixel-11a-details-leaks-via-offline-retailer"
+      },
+      {
+        "title": "digitaltrends.com",
+        "url": "https://www.digitaltrends.com/phones/googles-surprise-got-ruined-yet-again-pixel-11a-shows-up-at-a-retail-store-months-before-the-official-launch/"
+      },
+      {
+        "title": "tech.sportskeeda.com",
+        "url": "https://tech.sportskeeda.com/mobiles/news-google-pixel-11a-specifications-accidentally-leaked-australian-retailer"
+      },
+      {
+        "title": "120hertz.com",
+        "url": "https://120hertz.com/pixel-11a-leaks-jb-hi-fi-demo-screen-tensor-g6-3300-nits-36-hour-battery/"
+      }
+    ],
+    "wiki": [
+      {
+        "name": "Google Pixel",
+        "url": "https://pl.wikipedia.org/wiki/Google_Pixel",
+        "image": "img/5977162.png",
+        "image_page": "https://commons.wikimedia.org/wiki/File:Pixel_9_%26_Pixel_9_Pro_Hands-On_Impressions_(ShoAndTech)_(2160p_24fps_VP9_LQ-160kbit_Opus)-00.02.08.000.png",
+        "credit": "ShoAndTech, CC BY 3.0 (Wikimedia Commons)"
+      }
+    ],
+    "image": "img/5977162.png"
+  },
+  {
     "id": "f82688bc",
     "date": "2026-12-18",
     "analyzed_at": "2026-12-18T22:43:24+01:00",
