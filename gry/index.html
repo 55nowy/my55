@@ -3,18 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gry — my55.pl</title>
-<meta name="description" content="Gry my55.pl: Jaki to kraj? — 240 poziomów i 24 tryby z mapą świata, Wordle oraz Sudoku.">
+<title>Gry online — my55.pl</title>
+<meta name="description" content="Graj w 55sekund, Jaki to kraj?, Wordle, Sudoku i inne gry my55.pl. Zaproś znajomych jednym linkiem.">
 <meta name="theme-color" content="#050505">
 <link rel="canonical" href="https://my55.pl/gry">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="my55.pl">
 <meta property="og:locale" content="pl_PL">
-<meta property="og:title" content="Gry — my55.pl">
-<meta property="og:description" content="Jaki to kraj? Poziomy, zagadki, podróże przez granice i blitz na mapie świata.">
+<meta property="og:title" content="Gry online — my55.pl">
+<meta property="og:description" content="Wybierz grę, zaproś znajomych i zagrajcie razem. 55sekund, Jaki to kraj?, Wordle, Sudoku i więcej.">
 <meta property="og:url" content="https://my55.pl/gry">
-<meta property="og:image" content="https://my55.pl/my55.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://my55.pl/share/gry.png">
+<meta property="og:image:secure_url" content="https://my55.pl/share/gry.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gry my55.pl — wybierz grę i zaproś znajomych">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gry online — my55.pl">
+<meta name="twitter:description" content="Wybierz grę, zaproś znajomych i zagrajcie razem.">
+<meta name="twitter:image" content="https://my55.pl/share/gry.png">
 <link rel="icon" type="image/png" href="my55.png">
 <link rel="alternate" type="application/rss+xml" title="55info — nowe analizy" href="55info/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3254,7 +3262,8 @@ function gxEnd(r,win,st,o){o=o||{};const g=r.g,k="g:"+g.id;
   if($("#gxn"))$("#gxn").onclick=()=>{q.hidden=true;gxPlay(g,gxRun(g,r.lvl+1))};$("#gxr").onclick=()=>{q.hidden=true;gxPlay(g,r)};$("#gxm").onclick=()=>{q.hidden=true;route()}}
 function gxPlay(g,r){gxStop();r.g=g;$("#gxtb").hidden=true;document.body.classList.toggle("gxfs",!!g.fs);$("#gxb").innerHTML='<div class="gxw'+(g.fs?" fs":"")+'"><div class="gxbar"><button class="btn" id="gxx" type="button">'+(g.fs?"✕ Opuść grę":"← Wyjdź")+'</button><b>'+g.e+" "+r.t+'</b></div><div class="gxstage" id="gxg"></div></div>';
   $("#gxx").onclick=()=>route();scrollTo(0,0);GS=g.f($("#gxg"),r.cfg,r)||null}
-const gxCard=x=>{const a=x.st?x.st():[gxSt(x),x.n*3],ch=x.ch||[x.n+" poziomów",x.modes.length+" trybów"];return'<a class="gxk" data-k="'+(x.id||(x.h||"").slice(1))+'" style="--c:'+x.c+'" href="'+(x.h||"#g-"+x.id)+'"><span class="gh" aria-hidden="true">'+x.e+"</span><b>"+x.t+"</b><p>"+x.d+'</p><span class="chips">'+ch.map(c=>"<i>"+c+"</i>").join("")+"</span>"+(a[1]?'<span class="gp"><u style="width:'+Math.round(a[0]/a[1]*100)+'%"></u></span><small>⭐ '+a[0]+"/"+a[1]+"</small>":"")+'<span class="go">Zagraj →</span></a>'};
+const gxSlug=x=>{const h=(x.h||"").replace(/^#/,"");if(h==="55sekund")return"55sekund";if(h==="kraj-tryby")return"jaki-to-kraj";if(h==="wordle"||h==="sudoku")return h;const id=x.id||h.replace(/^g-/,"");return({chin:"chinczyk",sap:"saper",xo:"kolko-i-krzyzyk",c4:"polacz-4",g2048:"2048",snk:"waz"})[id]||id};
+const gxCard=x=>{const a=x.st?x.st():[gxSt(x),x.n*3],ch=x.ch||[x.n+" poziomów",x.modes.length+" trybów"];return'<a class="gxk" data-k="'+(x.id||(x.h||"").slice(1))+'" style="--c:'+x.c+'" href="/gra/'+encodeURIComponent(gxSlug(x))+'"><span class="gh" aria-hidden="true">'+x.e+"</span><b>"+x.t+"</b><p>"+x.d+'</p><span class="chips">'+ch.map(c=>"<i>"+c+"</i>").join("")+"</span>"+(a[1]?'<span class="gp"><u style="width:'+Math.round(a[0]/a[1]*100)+'%"></u></span><small>⭐ '+a[0]+"/"+a[1]+"</small>":"")+'<span class="go">Zagraj →</span></a>'};
 const GXX=[{h:"#55sekund",e:"🦒",t:"55sekund",d:"Wydłużaj szyję żyrafy poprawnymi odpowiedziami, łap serie i dosięgnij korony wielkiego drzewa. Codziennie nowe Pytania Dnia!",c:"#84cc16",ch:["55 sekund","📅 Pytania Dnia"],st:()=>{let t=0;for(let i=1;i<=10;i++)t+=PR.s["gs55_"+i]||0;return[t,12]}},{h:"#kraj-tryby",e:"🌍",t:"Jaki to kraj?",d:"Mapa świata, flagi, zagadki i wyzwanie dnia.",c:"#22c55e",ch:["240 poziomów","24 tryby"],st:()=>[tot(),LV.length*3]},{h:"#wordle",e:"🔤",t:"Wordle",d:"Zgadnij polskie słowo: słowo dnia, blitz, bomba i więcej.",c:"#f59e0b",ch:["12 trybów","Słowo dnia"]},{h:"#sudoku",e:"5️⃣",t:"Sudoku",d:"Plansze od 4×4 do 25×25, kampania i gra na czas.",c:"#3b82f6",ch:["1000 poziomów","5 rozmiarów"],st:()=>[sdTot(),SD_L.length*3]}];
 function gxHub(){const e=$("#gxt");if(e)try{e.innerHTML=GXX.concat(GXL).map(gxCard).join("")}catch(_){}}
 function gxRoute(h){const C=$("#gxc"),m=h.match(/^#g-([a-z0-9]+)(?:-(tryby|samouczek))?$/),g=m&&GXL.find(x=>x.id===m[1]);
@@ -3729,8 +3738,8 @@ function s5Shop(){s5Stop();var C=$("#s5c"),y=window.scrollY||0,cat=S5scat,bg=cat
   C.innerHTML=s5Tabs(S5tab==="wardrobe"?"wardrobe":"shop")+p5Bar()+'<div class="s5shp"><div class="s5prev">'+(cat==="przyciski"||cat==="pasek"?s5UiPrev(1):'<div class="s5sc s5zsc">'+s5Scene()+'<div class="s5lv">'+(B?s5e(B.n):"")+'</div></div>'+s5ZoomUI())+s5CartHint()+'</div><div class="s5lst">'+s5FitHTML()+'<div class="s5pills">'+
    S5SC.map(function(c){var X=c[0]==="bg"?s5TLA():s5UB().filter(function(x){return x.slot===c[0]});return'<button type="button" data-scat="'+c[0]+'" class="'+(cat===c[0]?"on":"")+'">'+c[1]+'<em>'+X.filter(s5Own).length+'/'+X.length+'</em></button>'}).join("")+'</div><div class="s5grid">'+L.map(function(x){return s5Card(x,bg)}).join("")+'</div>'+(L.length?"":'<p class="s5emp">Nic tu jeszcze nie masz. <button type="button" class="btn" data-tab="shop">🛍️ Idź do sklepu</button></p>')+s5Pager(pg,pages)+'</div></div>'+s5CartHTML();
   C.onclick=s5Click;C.oninput=function(e){if(e.target&&e.target.id==="s5fn")S5fn=e.target.value};C.onkeydown=function(e){if(e.key==="Enter"&&e.target&&e.target.id==="s5fn"){e.preventDefault();S5fn=e.target.value;s5FitSave()}};s5Draw(S5SHL);if(!S5Z)s5ZoomFocus(S5FOC[cat]||"fit",1);s5ZoomInit();s5ZoomApply();if(!window.S5RS){window.S5RS=1;window.addEventListener("resize",function(){if(document.querySelector(".s5zsc svg"))s5ZoomApply()})}scrollTo(0,y);$("#s5st").textContent="🍎 "+s5Bal()}
-function s5Route(){var hh=location.hash;
-  if(hh.indexOf("#55sekund-party=")===0){var cd=hh.slice(16).toUpperCase();if(p5Live()){if(P5.code===cd){try{history.replaceState(null,"",location.pathname+location.search+"#55sekund")}catch(_){}S5tab="play";return p5Restore()}if(!confirm("Jesteś już w party. Opuścić je i dołączyć do nowego?")){try{history.replaceState(null,"",location.pathname+location.search+"#55sekund")}catch(_){}S5tab="play";return p5Restore()}}S5tab="play";return p5Join(cd)}
+function s5Route(){var hh=location.hash,invite=p5PartyFromUrl();
+  if(invite){var cd=invite;if(p5Live()){if(P5.code===cd){try{history.replaceState(null,"",location.pathname+location.search.replace(/([?&])party=[A-Z2-9]{6}(&?)/i,function(_,a,b){return b?a:""}).replace(/[?&]$/ ,"")+"#55sekund")}catch(_){}S5tab="play";return p5Restore()}if(!confirm("Jesteś już w party. Opuścić je i dołączyć do nowego?")){try{history.replaceState(null,"",location.pathname+location.search.replace(/([?&])party=[A-Z2-9]{6}(&?)/i,function(_,a,b){return b?a:""}).replace(/[?&]$/ ,"")+"#55sekund")}catch(_){}S5tab="play";return p5Restore()}}S5tab="play";return p5Join(cd)}
   var tut=hh==="#55sekund-samouczek",quiz=hh.indexOf("#55sekund-quiz=")===0;
   if(!tut&&!quiz&&p5Live()){if(S5tab==="shop"||S5tab==="wardrobe")return s5Shop();return p5Restore()}
   p5Close();if(quiz)return s5QIntro(hh.slice(15));if((S5tab==="shop"||S5tab==="wardrobe")&&!tut)return s5Shop();return s5Menu()}
@@ -3951,7 +3960,9 @@ function qrSvg(text,px){var q=qrMat(text);if(!q)return"";var b=4,N=q.n+b*2,d="",
 
 var S5CQ=null,P5=null,P5S=null;
 function s5Home(){try{history.replaceState(null,"",location.pathname+location.search+"#55sekund")}catch(_){}S5tab="play";s5Route()}
-function p5Link(h){return location.origin+location.pathname+location.search+"#55sekund-"+h}
+function p5Link(h){var m=String(h||"").match(/^party=([A-Z2-9]{6})$/i);if(m)return location.origin+"/party/"+m[1].toUpperCase();return location.origin+location.pathname+location.search+"#55sekund-"+h}
+function p5Share(){var code=(P5&&(P5.code||P5.hid)||"").toUpperCase(),url=P5&&P5.link?P5.link:p5Link("party="+code),data={title:"55sekund — dołącz do party",text:"🦒 Dołącz do mojego party w 55sekund! Kod: "+code+". Kliknij link i wskakuj do gry:",url:url};if(navigator.share){navigator.share(data).then(function(){toast("📤 Zaproszenie udostępnione!")}).catch(function(e){if(e&&e.name!=="AbortError")p5Copy(url,"🔗 Link do party skopiowany!")});return}p5Copy(url,"🔗 Link do party skopiowany!")}
+function p5PartyFromUrl(){var q=new URLSearchParams(location.search).get("party");if(q&&/^[A-Z2-9]{6}$/i.test(q))return q.toUpperCase();var h=location.hash.match(/^#55sekund-party=([A-Z2-9]{6})$/i);return h?h[1].toUpperCase():""}
 function p5Copy(t,ok){try{navigator.clipboard.writeText(t).then(function(){toast(ok)},function(){prompt("Skopiuj link:",t)})}catch(_){prompt("Skopiuj link:",t)}}
 function p5Name(v){return String(v||"").replace(/[<>]/g,"").trim().slice(0,16)}
 /* --- własny quiz --- */
@@ -3995,7 +4006,7 @@ function p5Click(b){var A=b.dataset.px,d=b.dataset;
   if(A==="pcol")return p5Pick(d.id);
   if(A==="pcreate")return p5Create();
   if(A==="pjoin")return p5JoinGo();
-  if(A==="pcopy")return p5Copy(P5.link,"🔗 Link do party skopiowany!");
+  if(A==="pcopy")return p5Share();
   if(A==="pcopyc")return p5Copy(P5.code||P5.hid||"","📋 Kod party skopiowany!");
   if(A==="phide"){p5HidSet();toast(p5Hid()?"🙈 Kod ukryty — nie pokaże się na streamie":"👁 Kod widoczny");return}
   if(A==="pstart")return p5Start();
@@ -4225,7 +4236,7 @@ function p5LobH(m,wait){var n=m.pl.length,isH=!!P5.host,ho=null,mine=null,rd=0,n
   var hu=ho?p5U(ho.u):null,hn=hu?hu.name:(ho?ho.n:""),code=esc(P5.code||P5.hid||""),all=rd>=n,myr=!!(mine&&mine.r),pct=n?Math.round(rd*100/n):0;
   var h='<div class="pz"><div class="pzc pzlob"><div class="pzh"><span class="pzi">'+(wait?"🏳️":"🎉")+'</span><div><h2>'+(wait?"Poddałeś się":(isH?"Twoje party":"Lobby party"))+'</h2><p class="pzsub">'+(wait?"Gra trwa bez Ciebie — gdy się skończy, wrócisz z innymi do lobby. Gospodarz: <b>"+esc(hn)+"</b>":"Gospodarz: <b>"+esc(hn)+"</b> · "+(isH?"gra ruszy, gdy wszyscy będą gotowi i klikniesz Start":"gra ruszy, gdy wszyscy będą gotowi, a gospodarz kliknie Start")+"</p>")+'</div></div>';
   var hd=p5Hid();
-  if(!wait){h+='<div class="pzinv'+(hd?' pzhid':'')+'">'+(hd?'<div class="pzqrw"><div class="pzqx">🙈</div><small>QR ukryty</small></div>':'<div class="pzqrw">'+qrSvg(p5Link("party="+(P5.code||P5.hid||"")),150)+'<small>📱 Zeskanuj, aby dołączyć</small></div>')+'<div class="pzinf"><div class="pzcode"><small>KOD PARTY'+(hd?' · UKRYTY':'')+'</small><b>'+(hd?'••••••':code)+'</b></div>'+(isH?(hd?'<div class="pzlk"><button class="btn pri" type="button" data-px="pcopy">🔗 Kopiuj link</button><button class="btn" type="button" data-px="pcopyc">📋 Kopiuj kod</button></div>':'<div class="pzlk"><input readonly value="'+esc(P5.link)+'" onclick="this.select()"><button class="btn pri" type="button" data-px="pcopy">🔗 Kopiuj</button></div>'):(hd?'':''))+'<button class="btn pzeye" type="button" data-px="phide" aria-pressed="'+hd+'">'+(hd?"👁 Pokaż kod":"🙈 Ukryj kod (tryb streamera)")+'</button></div></div>'}
+  if(!wait){h+='<div class="pzinv'+(hd?' pzhid':'')+'">'+(hd?'<div class="pzqrw"><div class="pzqx">🙈</div><small>QR ukryty</small></div>':'<div class="pzqrw">'+qrSvg(p5Link("party="+(P5.code||P5.hid||"")),150)+'<small>📱 Zeskanuj, aby dołączyć</small></div>')+'<div class="pzinf"><div class="pzcode"><small>KOD PARTY'+(hd?' · UKRYTY':'')+'</small><b>'+(hd?'••••••':code)+'</b></div>'+(isH?(hd?'<div class="pzlk"><button class="btn pri" type="button" data-px="pcopy">📤 Udostępnij party</button><button class="btn" type="button" data-px="pcopyc">📋 Kopiuj kod</button></div>':'<div class="pzlk"><input readonly value="'+esc(P5.link)+'" onclick="this.select()"><button class="btn pri" type="button" data-px="pcopy">📤 Udostępnij party</button></div>'):(hd?'':''))+'<button class="btn pzeye" type="button" data-px="phide" aria-pressed="'+hd+'">'+(hd?"👁 Pokaż kod":"🙈 Ukryj kod (tryb streamera)")+'</button></div></div>'}
   h+=p5Chips(m.cfg)+'<div class="pzrdh"><div class="pzs">Gracze · '+n+'/12</div><div class="pzrdc'+(all?" all":"")+'">✅ Gotowi '+rd+'/'+n+'</div></div><div class="pzrdb"><i style="width:'+pct+'%"></i></div>';
   if(!all&&m.rt>0)h+='<div class="pzcd" id="p5rd">⏱ Większość jest gotowa — pozostali zostaną ustawieni jako gotowi za <b>2:00</b></div>';
   h+='<div class="pzpl">'+m.pl.map(function(r){var u=p5U(r.u),act="",st;
