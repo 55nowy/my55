@@ -1144,6 +1144,28 @@ body.gxfs main{z-index:90}
 .gxk[data-k="55sekund"]::after{background-size:contain;background-position:right bottom}
 @media(max-width:560px){.gxk[data-k="55sekund"]{min-height:17rem;overflow:hidden}.gxk[data-k="55sekund"]>*{max-width:60%}.gxk[data-k="55sekund"]::after{width:38%;height:88%}.gxk[data-k="55sekund"] b{font-size:1.9rem}}
 
+/* pasek górny na telefonie: jedna linia, bez zawijania (także dla gościa) */
+@media(max-width:700px){
+ .top .row{flex-wrap:nowrap;gap:.35rem;padding:.5rem 0}
+ .top .rtg{margin-right:0;width:2.6rem;height:2.6rem;flex:none}
+ .top .logo{flex:0 1 auto;min-width:0}.top .logo img{height:1.9rem;width:auto;max-width:100%;object-fit:contain}.top .logo b{font-size:1.35rem}
+ .top .act{flex:1 1 0;min-width:0;justify-content:flex-end;gap:.3rem;flex-wrap:nowrap}
+ .top .act .btn{flex:none;height:2.6rem;min-height:2.6rem;padding:0 .55rem}
+ .top .act .btn.hm{display:none}
+ .top .me{flex:0 1 auto;min-width:0;height:2.6rem;padding:0 .75rem .1rem .25rem;gap:.4rem}
+ .top .me .mav{width:2rem;height:2rem;font-size:.95rem}
+ .top .me .mt{min-width:0}.top .me .mt b{display:none}.top .me .mt small{font-size:.72rem;white-space:nowrap}
+ .top .me .mb{left:2.5rem;right:.75rem;bottom:.3rem}
+ /* baner „zaloguj się” nie zasłania gry */
+ #rec{padding:.7rem;gap:.5rem;bottom:.6rem}#rec p{font-size:.78rem;line-height:1.4}#rec .btn{min-height:2.4rem;padding:0 .6rem}
+ body:has(.s5w) #rec,body:has(.gxw.fs) #rec{display:none}
+}
+@media(max-width:400px){
+ .top .logo img{height:1.6rem}
+ .top .act .btn.dc{display:none}
+ .top .act .btn{padding:0 .45rem}
+}
+
 </style>
 </head>
 <body>
