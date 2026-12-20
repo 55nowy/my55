@@ -1119,6 +1119,24 @@ body.gxfs main{z-index:90}
 .s5hero>*{position:relative}
 .s5ht em{background:linear-gradient(90deg,#a3e635,#facc15);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 
+/* party: gotowość, lobby v3 */
+.pzinv{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;padding:.8rem;border-radius:18px;background:linear-gradient(135deg,#84cc1618,#facc1510);border:1px solid var(--bd)}.pzinf{display:grid;gap:.6rem;min-width:0}.pzinv .pzqrw{padding:.4rem}.pzinv .pzcode{background:transparent;border:1px dashed #84cc1699}
+.pzcode{cursor:pointer}.pzcode b{user-select:all}
+.pzrdh{display:flex;align-items:center;justify-content:space-between;gap:.6rem}.pzrdc{font:800 .8rem var(--mo);padding:.25rem .7rem;border-radius:99px;background:#ffffff0f;border:1px solid var(--bd)}.pzrdc.all{background:#22c55e30;border-color:#22c55e99;color:#86efac}
+.pzrdb{height:.55rem;border-radius:99px;background:#ffffff12;overflow:hidden;margin-top:-.35rem}.pzrdb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#84cc16,#22c55e);transition:width .35s}
+.pzcd{padding:.6rem .85rem;border-radius:14px;background:#facc1520;border:1px solid #facc1577;font-weight:700;font-size:.88rem;line-height:1.4}.pzcd b{font:800 1rem var(--mo);color:#fde047}
+.pzrd{margin-left:auto;flex:none;font:800 .68rem var(--mo);padding:.2rem .55rem;border-radius:99px;background:#ffffff10;border:1px solid var(--bd);color:var(--mu);white-space:nowrap}.pzrd.ok{background:#22c55e26;border-color:#22c55e88;color:#86efac}.pzrd.host{background:#facc1526;border-color:#facc1588;color:#fde047}
+.pzrd+.pzpa{margin-left:.35rem}
+.pzp{transition:border-color .2s,background .2s}
+.pzpl{grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))}
+.pzrdy{min-height:3.4rem;font-size:1.05rem}.pzrdy.on{background:#22c55e;border-color:#16a34a;color:#052e12}
+.pzhint{margin:0;text-align:center;color:var(--mu);font-size:.85rem;line-height:1.4}.pzhint b{color:var(--ink)}.pzhint.ok{color:#86efac;font-weight:700}
+.pzlob .s5acts{justify-content:center}
+.pzbn{display:flex;align-items:center;gap:.8rem;margin:0 0 1rem;padding:.7rem .9rem;border-radius:18px;background:linear-gradient(135deg,#84cc1626,#facc1518);border:1px solid #84cc1688}.pzbn>span{font-size:1.6rem}.pzbn>div{flex:1;min-width:0}.pzbn small{display:block;color:var(--mu);font-size:.78rem;line-height:1.35}.pzbn small b{display:inline;color:var(--ink);font-family:var(--mo);letter-spacing:.08em}.pzbn .btn{flex:none}
+.pzdot{display:inline-block;width:.55rem;height:.55rem;margin-left:.4rem;border-radius:50%;background:#facc15;box-shadow:0 0 0 3px #facc1544;vertical-align:middle;animation:pzp 1.4s infinite}@keyframes pzp{50%{transform:scale(1.35)}}
+.pzr{grid-template-columns:2rem 2.4rem 1fr;grid-auto-flow:column;grid-auto-columns:auto}
+@media(max-width:560px){.pzinv{grid-template-columns:1fr;justify-items:center}.pzinf{width:100%}.pzbn{flex-wrap:wrap}.pzbn .btn{width:100%}.pzpl{grid-template-columns:1fr}.pzr{grid-template-columns:1.6rem 2.2rem 1fr;grid-auto-flow:column;grid-auto-columns:auto}}
+
 </style>
 </head>
 <body>
@@ -2969,7 +2987,7 @@ function s5ZoomUI(){return'<div class="s5zbar"><div class="s5zm"><button type="b
 var S5FOC={bg:"fit",glowa:"head",twarz:"face",szyja:"neck",cialo:"body",buty:"feet",farba:"fit"};
 
 /* ---- lista, karty, strony ---- */
-function s5Tabs(a){return'<div class="s5tabs"><button type="button" data-tab="play" class="'+(a==="play"?"on":"")+'">🎮 Graj</button><button type="button" data-tab="shop" class="'+(a==="shop"?"on":"")+'">🛍️ Sklep</button><button type="button" data-tab="wardrobe" class="'+(a==="wardrobe"?"on":"")+'">👗 Szafa</button><span class="s5bal" title="Twoje jabłka">🍎 '+s5Bal()+'</span></div>'}
+function s5Tabs(a){return'<div class="s5tabs"><button type="button" data-tab="play" class="'+(a==="play"?"on":"")+'">🎮 Graj'+(p5Live()?'<i class="pzdot" title="Jesteś w party"></i>':'')+'</button><button type="button" data-tab="shop" class="'+(a==="shop"?"on":"")+'">🛍️ Sklep</button><button type="button" data-tab="wardrobe" class="'+(a==="wardrobe"?"on":"")+'">👗 Szafa</button><span class="s5bal" title="Twoje jabłka">🍎 '+s5Bal()+'</span></div>'}
 function s5Card(it,bg){var sh=s5Sh(),own=s5Own(it),key=bg?"bg":s5SK(it),eq=bg?s5EqBg()===it.id:sh.w[key]===it.id&&own,tr=S5try[key]===it.id,rm=eq&&S5try[key]==="",
   pv=bg?'<i class="s5sw" style="background:linear-gradient('+(it.niebo||S5DEF.niebo).join(",")+');--g:'+(it.ziemia?it.ziemia[0]:S5DEF.ziemia[0])+';--k:'+(it.korona?it.korona[3]:S5DEF.korona[3])+'"></i>':s5Mini(it),
   tg=tr?(own?"👀 Przymierzasz":"🛒 W koszyku"):rm?"Zdejmujesz":eq?(bg?"✓ Aktywne":"✓ Założone"):own?"Twoje":"🍎 "+it.cena;
@@ -2977,10 +2995,14 @@ function s5Card(it,bg){var sh=s5Sh(),own=s5Own(it),key=bg?"bg":s5SK(it),eq=bg?s5
 function s5Pager(pg,pages){if(pages<2)return"";return'<div class="s5pg"><button type="button" class="btn" data-pg="-1"'+(pg<=0?" disabled":"")+'>‹ Wstecz</button><span>Strona <b>'+(pg+1)+'</b> / '+pages+'</span><button type="button" class="btn" data-pg="1"'+(pg>=pages-1?" disabled":"")+'>Dalej ›</button></div>'}
 function s5Shop(){s5Stop();var C=$("#s5c"),y=window.scrollY||0,cat=S5scat,bg=cat==="bg",A=(bg?s5TLA():s5UB().filter(function(x){return x.slot===cat})).map(function(x,i){return[x,i]}).sort(function(a,b){return(a[0].cena-b[0].cena)||(a[1]-b[1])}).map(function(p){return p[0]}).filter(function(x){return S5tab!=="wardrobe"||s5Own(x)}),
   pages=Math.max(1,Math.ceil(A.length/S5PS)),pg=Math.min(Math.max(0,S5page[cat]||0),pages-1),B=s5Bg(),L;S5page[cat]=pg;L=A.slice(pg*S5PS,pg*S5PS+S5PS);
-  C.innerHTML=s5Tabs(S5tab==="wardrobe"?"wardrobe":"shop")+'<div class="s5shp"><div class="s5prev">'+(cat==="przyciski"||cat==="pasek"?s5UiPrev(1):'<div class="s5sc s5zsc">'+s5Scene()+'<div class="s5lv">'+(B?s5e(B.n):"")+'</div></div>'+s5ZoomUI())+s5CartHint()+'</div><div class="s5lst">'+s5FitHTML()+'<div class="s5pills">'+
+  C.innerHTML=s5Tabs(S5tab==="wardrobe"?"wardrobe":"shop")+p5Bar()+'<div class="s5shp"><div class="s5prev">'+(cat==="przyciski"||cat==="pasek"?s5UiPrev(1):'<div class="s5sc s5zsc">'+s5Scene()+'<div class="s5lv">'+(B?s5e(B.n):"")+'</div></div>'+s5ZoomUI())+s5CartHint()+'</div><div class="s5lst">'+s5FitHTML()+'<div class="s5pills">'+
    S5SC.map(function(c){var X=c[0]==="bg"?s5TLA():s5UB().filter(function(x){return x.slot===c[0]});return'<button type="button" data-scat="'+c[0]+'" class="'+(cat===c[0]?"on":"")+'">'+c[1]+'<em>'+X.filter(s5Own).length+'/'+X.length+'</em></button>'}).join("")+'</div><div class="s5grid">'+L.map(function(x){return s5Card(x,bg)}).join("")+'</div>'+(L.length?"":'<p class="s5emp">Nic tu jeszcze nie masz. <button type="button" class="btn" data-tab="shop">🛍️ Idź do sklepu</button></p>')+s5Pager(pg,pages)+'</div></div>'+s5CartHTML();
   C.onclick=s5Click;C.oninput=function(e){if(e.target&&e.target.id==="s5fn")S5fn=e.target.value};C.onkeydown=function(e){if(e.key==="Enter"&&e.target&&e.target.id==="s5fn"){e.preventDefault();S5fn=e.target.value;s5FitSave()}};s5Draw(S5SHL);if(!S5Z)s5ZoomFocus(S5FOC[cat]||"fit",1);s5ZoomInit();s5ZoomApply();if(!window.S5RS){window.S5RS=1;window.addEventListener("resize",function(){if(document.querySelector(".s5zsc svg"))s5ZoomApply()})}scrollTo(0,y);$("#s5st").textContent="🍎 "+s5Bal()}
-function s5Route(){p5Close();var hh=location.hash;if(hh.indexOf("#55sekund-quiz=")===0)return s5QIntro(hh.slice(15));if(hh.indexOf("#55sekund-party=")===0)return p5Join(hh.slice(16).toUpperCase());if((S5tab==="shop"||S5tab==="wardrobe")&&location.hash!=="#55sekund-samouczek")return s5Shop();return s5Menu()}
+function s5Route(){var hh=location.hash;
+  if(hh.indexOf("#55sekund-party=")===0){var cd=hh.slice(16).toUpperCase();if(p5Live()){if(P5.code===cd){try{history.replaceState(null,"",location.pathname+location.search+"#55sekund")}catch(_){}S5tab="play";return p5Restore()}if(!confirm("Jesteś już w party. Opuścić je i dołączyć do nowego?")){try{history.replaceState(null,"",location.pathname+location.search+"#55sekund")}catch(_){}S5tab="play";return p5Restore()}}S5tab="play";return p5Join(cd)}
+  var tut=hh==="#55sekund-samouczek",quiz=hh.indexOf("#55sekund-quiz=")===0;
+  if(!tut&&!quiz&&p5Live()){if(S5tab==="shop"||S5tab==="wardrobe")return s5Shop();return p5Restore()}
+  p5Close();if(quiz)return s5QIntro(hh.slice(15));if((S5tab==="shop"||S5tab==="wardrobe")&&!tut)return s5Shop();return s5Menu()}
 function s5Earn(me,win){if(me.mode==="p"||me.mode==="c")return 0;var ap=win?(me.mode==="h"?2:1):0;if(ap>0){var sh=s5Sh();sh.e=(+sh.e||0)+ap;save()}return ap}
 var S5E={Geografia:"🌍",Historia:"🏛️",Kultura:"🎭",Matematyka:"➕",Nauka:"🔬","Ogólne":"🎲",Sport:"⚽","Zwierzęta":"🐾",Ciekawostki:"💡",Polska:"🇵🇱",Wigilia:"🎄","Święta":"🎁",Memy:"🐸","Piłka nożna":"⚽",Koszykówka:"🏀",Gry:"🎮",Minecraft:"⛏️",Motoryzacja:"🚗",Wynalazki:"🛠️",Rekordy:"🥇",Prawo:"⚖️",Muzyka:"🎵",Kuchnia:"🍳"};
 function s5Sum(){var el=$("#s5sum span");if(!el)return;var q=0;s5map(window.PYTANIA_55S).forEach(function(x){if(S5sel.has(x.k))q++});el.textContent="Wybrano "+S5sel.size+" z "+S5names.length+" kategorii · "+q+" pytań";var n=$("#s5qsn");if(n)n.textContent=S5sel.size===S5names.length?"Wszystkie kategorie · "+q+" pytań (zmień wybór niżej)":"Kategorie: "+S5sel.size+" z "+S5names.length+" · "+q+" pytań"}
@@ -3222,10 +3244,10 @@ function p5Me(){var u=typeof CL!=="undefined"?CL.user:null;return u?p5U({id:u.id
 function p5MyName(){var u=typeof CL!=="undefined"?CL.user:null,s="";try{s=localStorage.getItem("my55_pn")||""}catch(_){}return p5Name((u&&u.name)||s)}
 function p5OnClick(e){var b=e.target.closest("button");if(!b){var a=e.target.closest("[data-u]");if(a)openUser(a.dataset.u);return}if(b.dataset.px)p5Click(b);else s5Click(e)}
 function p5Av(n,u){return av(u||{name:n},u?"#84cc16":"#64748b")}
-function p5Pc(n,u,x){x=x||{};return'<div class="pzp'+(x.me?" pzme":"")+(x.gone?" gone":"")+'"'+(u?' data-u="'+esc(u.id)+'"':'')+'>'+p5Av(n,u)+'<div><b>'+esc(n)+(u?vb(u):"")+(x.host?' <i title="Gospodarz">👑</i>':"")+'</b><small>'+(u?(u.h?"@"+esc(u.h):"konto my55"):"gość")+'</small></div>'+(x.act||"")+'</div>'}
+function p5Pc(n,u,x){x=x||{};return'<div class="pzp'+(x.me?" pzme":"")+(x.gone?" gone":"")+'"'+(u?' data-u="'+esc(u.id)+'"':'')+'>'+p5Av(n,u)+'<div><b>'+esc(n)+(u?vb(u):"")+(x.host?' <i title="Gospodarz">👑</i>':"")+'</b><small>'+(u?(u.h?"@"+esc(u.h):"konto my55"):"gość")+'</small></div>'+(x.st||"")+(x.act||"")+'</div>'}
 /* --- kliknięcia --- */
 function p5Click(b){var A=b.dataset.px,d=b.dataset;
-  if(A==="home")return s5Home();
+  if(A==="home")return p5Leave();
   if(A==="qedit")return s5QEdit();
   if(A==="qplay"||A==="qcopy"){var o=cqRead(),p=cqPack(o);if(p.P.length<10)return toast("Uzupełnij wszystkie 10 pytań (pytanie, poprawna i min. 1 błędna) — masz "+p.P.length+"/10");
     if(A==="qcopy")return p5Copy(p5Link("quiz="+cqEnc({t:p.t,q:p.P.map(function(q){return[q.p,q.a].concat(q.w)})})),"🔗 Link skopiowany — wyślij go koledze!");
@@ -3244,6 +3266,7 @@ function p5Click(b){var A=b.dataset.px,d=b.dataset;
   if(A==="pjoin")return p5JoinGo();
   if(A==="pcopy")return p5Copy(P5.link,"🔗 Link do party skopiowany!");
   if(A==="pstart")return p5Start();
+  if(A==="prdy")return p5Ready(+d.v);
   if(A==="next")return p5Adv();
   if(A==="again")return p5Again();
   if(A==="ans")return p5Ans(+d.i);
@@ -3267,10 +3290,21 @@ function p5Click(b){var A=b.dataset.px,d=b.dataset;
   if(A==="kzrm"){kzRead();KZ.ed.q.splice(+d.i,1);return kzForm()}
   if(A==="kzimp")return kzImport();
   if(A==="kzloc")return kzLocal()}
-function p5Key(e){if(!P5||!P5.cur||e.ctrlKey||e.metaKey||e.altKey)return;
+function p5Key(e){if(!P5||!P5.cur||e.ctrlKey||e.metaKey||e.altKey||!p5Vis())return;
   if(P5.cur.m55){var k=+e.key;if(k>=1&&P5.q55&&k<=P5.q55.o.length&&!P5.lock&&!P5.cur.done){e.preventDefault();p5A5(k-1)}return}
   if(P5.ch>=0)return;var n=+e.key;if(n>=1&&n<=P5.cur.o.length){e.preventDefault();p5Ans(n-1)}}
-function p5Close(){if(!P5)return;try{P5.ws&&P5.ws.close()}catch(_){}clearTimeout(P5.tm);clearTimeout(P5.ta);clearTimeout(P5.pg);clearInterval(P5.ti);document.removeEventListener("keydown",p5Key);P5=null}
+function p5Live(){return!!(P5&&P5.ok&&P5.ws&&P5.ws.readyState===1)}
+function p5Vis(){var v=$("#s5v");return!!(v&&!v.hidden&&S5tab==="play")}
+function p5Quit(){p5Close();s5Home()}
+function p5Leave(){if(p5Live()){var q=P5.host?(p5Pls().filter(function(p){return!p.gone}).length>1?"Zamknąć party? Wszyscy gracze zostaną z niego usunięci.":""):"Wyjść z party?";if(q&&!confirm(q))return}p5Quit()}
+function p5Bar(){return p5Live()?'<div class="pzbn"><span>🎉</span><div><b>Jesteś w party</b><small>Kod <b>'+esc(P5.code||P5.hid||"")+'</b> · przebierz żyrafę i wróć — party na Ciebie poczeka</small></div><button class="btn pri" type="button" data-tab="play">↩ Wróć do party</button></div>':""}
+function p5Restore(){var C=$("#s5c");if(!p5Live())return false;s5Stop();C.onclick=p5OnClick;P5.editing=0;
+  if(P5.sur&&!P5.host){p5Wait();return true}
+  var m=P5.scr||P5.lob;
+  if(m&&m.t==="wait"){C.innerHTML=s5Tabs("play")+'<div class="pz"><div class="pzc"><div class="pzh"><span class="pzi">🎮</span><div><h2>Gra trwa</h2><p class="pzsub">Wróciłeś w trakcie rundy. Dołączysz od następnej rundy albo w lobby.</p></div></div><div class="s5acts"><button class="btn" type="button" data-px="plob">'+(P5.host?"↩ Przerwij grę i wróć do lobby":"🏳️ Poddaj się i wróć do lobby")+'</button></div></div></div>';return true}
+  if(m){p5Show(m);return true}
+  C.innerHTML=s5Tabs("play")+'<div class="pz"><div class="pzc"><div class="pzh"><span class="pzi">⏳</span><h2>Wracam do party…</h2></div></div></div>';return true}
+function p5Close(){if(!P5)return;try{P5.ws&&P5.ws.close()}catch(_){}clearTimeout(P5.tm);clearTimeout(P5.ta);clearTimeout(P5.pg);clearTimeout(P5.rtm);clearInterval(P5.ti);clearInterval(P5.rti);document.removeEventListener("keydown",p5Key);P5=null}
 /* --- ekran: wymagane konto --- */
 function p5Gate(msg){var C=$("#s5c");s5Stop();p5Close();C.innerHTML=s5Tabs("play")+'<div class="pz"><div class="pzc"><div class="pzh"><span class="pzi">🔒</span><div><h2>'+(msg||"Party wymaga konta")+'</h2><p class="pzsub">Gospodarz party musi mieć konto na my55.pl — znajomi widzą wtedy, kto prowadzi grę. Zagrać mogą także osoby bez konta.</p></div></div>'+loginBtn+'<div class="s5acts"><button class="btn" data-px="home">Wróć do menu</button></div></div></div>';C.onclick=p5OnClick}
 /* --- ekran: tworzenie party --- */
@@ -3305,20 +3339,27 @@ function p5Create(){var me=p5Me();if(!me)return p5Gate();
   var nm=p5Name($("#p5n").value)||p5Name(me.name)||"Gospodarz";
   try{localStorage.setItem("my55_pn",nm)}catch(_){}
   var r=p5Read();if(!r)return;
-  p5Close();P5={host:1,me:"H",hu:me,cfg:r.cfg,gp:r.gp,op:r.op,pl:{H:{id:"H",name:nm,u:me,tt:p5Z(),ro:p5Z()}},n:0,st:"lobby",cats:r.cats};
+  p5Close();P5={host:1,me:"H",hu:me,cfg:r.cfg,gp:r.gp,op:r.op,pl:{H:{id:"H",name:nm,u:me,tt:p5Z(),ro:p5Z(),rdy:1}},n:0,st:"lobby",cats:r.cats};
   $("#s5c").innerHTML='<div class="pz"><div class="pzc"><div class="pzh"><span class="pzi">⏳</span><h2>Łączenie z serwerem party…</h2></div></div></div>';
   p5Open(0)}
-function p5Apply(){if(!P5||!P5.host||P5.st!=="lobby")return;var r=p5Read();if(!r)return;P5.cfg=r.cfg;P5.gp=r.gp;P5.op=r.op;P5.cats=r.cats;P5.editing=0;toast("✅ Ustawienia party zapisane");p5Lobby()}
+function p5Apply(){if(!P5||!P5.host||P5.st!=="lobby")return;var r=p5Read();if(!r)return;P5.cfg=r.cfg;P5.gp=r.gp;P5.op=r.op;P5.cats=r.cats;P5.editing=0;p5RdyReset();toast("✅ Ustawienia zapisane — gracze muszą ponownie kliknąć „Gotowy”");p5Lobby()}
 function p5Dead(p){return p.gone||p.sur}
 function p5Z(){return{ok:0,ap:0,ms:0,n:0}}
 function p5Pls(){return Object.keys(P5.pl).map(function(k){return P5.pl[k]})}
 function p5Bc(m){p5Pls().forEach(function(p){if(p.conn&&!p.gone){try{p.conn.send(m)}catch(_){}}});p5Show(m)}
-function p5Lobby(){p5Bc({t:"lob",pl:p5Pls().filter(function(p){return!p.gone}).map(function(p){return{i:p.id,n:p.name,u:p.u||0,h:p.id==="H"?1:0}}),cfg:P5.cfg,cats:P5.cats})}
+function p5Rdy(){var L=p5Pls().filter(function(p){return!p.gone}),n=L.length,rd=L.filter(function(p){return p.id==="H"||p.rdy}).length;
+  if(n<2||rd>=n||rd*2<=n){clearTimeout(P5.rtm);P5.rtm=0;P5.rdyAt=0;return}
+  if(!P5.rtm){P5.rdyAt=Date.now()+120000;P5.rtm=setTimeout(p5RdyAuto,120000)}}
+function p5RdyAuto(){if(!P5||!P5.host||P5.st!=="lobby")return;P5.rtm=0;P5.rdyAt=0;p5Pls().forEach(function(p){if(!p.gone)p.rdy=1});p5Lobby()}
+function p5RdyReset(){clearTimeout(P5.rtm);P5.rtm=0;P5.rdyAt=0;p5Pls().forEach(function(p){p.rdy=0})}
+function p5AllRdy(){return p5Pls().filter(function(p){return!p.gone}).every(function(p){return p.id==="H"||p.rdy})}
+function p5Lobby(){p5Rdy();p5Bc({t:"lob",pl:p5Pls().filter(function(p){return!p.gone}).map(function(p){return{i:p.id,n:p.name,u:p.u||0,h:p.id==="H"?1:0,r:(p.id==="H"||p.rdy)?1:0}}),cfg:P5.cfg,cats:P5.cats,rt:P5.rdyAt?Math.max(0,P5.rdyAt-Date.now()):0})}
 function p5Gone(id){if(!P5||!P5.host||!id||!P5.pl[id])return;if(P5.st==="lobby"){delete P5.pl[id];p5Lobby()}else{P5.pl[id].gone=1;if(P5.open)p5CheckAll();if(P5.open55)p5Chk55()}}
 function p5Recv(c,m){if(!P5||!P5.host||!m||typeof m!=="object")return;var id=c.pid;
   if(m.t==="join"){if(P5.st!=="lobby"||p5Pls().length>=12){try{c.send({t:"full"})}catch(_){}return}
     var nm=p5Name(m.name)||"Gracz",base=nm,k=2;while(p5Pls().some(function(p){return p.name===nm}))nm=base+" "+k++;
     id="p"+(++P5.n);c.pid=id;P5.pl[id]={id:id,name:nm,conn:c,u:c.u||null,tt:p5Z(),ro:p5Z()};try{c.send({t:"hi",id:id})}catch(_){}p5Lobby();return}
+  if(m.t==="rdy"){var rp=id&&P5.pl[id];if(rp&&P5.st==="lobby"&&!rp.gone){rp.rdy=m.v?1:0;p5Lobby()}return}
   if(m.t==="lobq"){if(P5.st==="end")p5Back();return}
   if(m.t==="sur"){var sp=id&&P5.pl[id];if(sp&&P5.st==="game"&&!sp.sur){sp.sur=1;if(P5.open)p5CheckAll();if(P5.open55)p5Chk55()}return}
   if(m.t==="a5"&&id&&P5.pl[id])return p5A55(id,m);
@@ -3330,22 +3371,23 @@ function p5Item(q){var o=s5sh(q.w).slice(0,3).map(function(t){return{t:t,c:0}});
 function p5Deck(n){var src=P5.cfg.src,g=P5.gp.length?p5Cyc(P5.gp):null,o=P5.op.length?p5Cyc(P5.op):null,d=[],i;for(i=0;i<n;i++)d.push(p5Item(src==="k"?o():src==="g"?g():((i%2===0&&o)?o():g())));return d}
 function p5To(id,m){var p=P5&&P5.pl[id];if(!p||p.gone||p.sur)return;if(id==="H")setTimeout(function(){p5Show(m)},0);else try{p.conn.send(m)}catch(_){}}
 /* --- przebieg gry (gospodarz) --- */
-function p5Start(){if(P5.st!=="lobby")return;if(p5Pls().filter(function(p){return!p.gone}).length<2)return toast("Poczekaj, aż ktoś dołączy");var c=P5.cfg;
+function p5Start(){if(P5.st!=="lobby")return;if(p5Pls().filter(function(p){return!p.gone}).length<2)return toast("Poczekaj, aż ktoś dołączy");if(!p5AllRdy())return toast("Nie wszyscy są jeszcze gotowi");var c=P5.cfg;
   if(c.m==="x")P5.deck=p5Deck(c.R*c.per);P5.st="game";P5.r=0;p5Pls().forEach(function(p){p.tt=p5Z();p.sur=0});p5NewRound()}
 function p5NewRound(){P5.qi=0;p5Pls().forEach(function(p){p.ro=p5Z()});if(P5.cfg.m!=="x")return p5Round55();p5Ask()}
 function p5Ask(){var c=P5.cfg,it=P5.deck[P5.r*c.per+P5.qi];P5.ans={};P5.open=1;P5.cc=it.c;p5Bc({t:"q",r:P5.r+1,R:c.R,n:P5.qi+1,per:c.per,k:it.k,p:it.p,o:it.o,dur:c.dur});P5.tm=setTimeout(p5Reveal,c.dur*1000+1500)}
-function p5Board(k){return p5Pls().map(function(p){var v=p[k];return{id:p.id,n:p.name,u:p.u||0,ok:v.ok,ap:v.ap,g:(p.gone||p.sur)?1:0}}).sort(function(a,b){return b.ap-a.ap||b.ok-a.ok})}
+function p5Board(k){return p5Pls().map(function(p){var v=p[k];return{id:p.id,n:p.name,u:p.u||0,ok:v.ok,ap:v.ap,g:(p.gone||p.sur)?1:0,l:(k==="ro"&&P5.cfg.m!=="x")?(p.lvl||0):-1}}).sort(function(a,b){return b.ap-a.ap||b.ok-a.ok})}
 function p5Reveal(){if(!P5||!P5.open)return;P5.open=0;clearTimeout(P5.tm);var fast=null,g={};
-  p5Pls().forEach(function(p){var a=P5.ans[p.id];g[p.id]=[0,0];if(a&&a.i===P5.cc){g[p.id]=[1,1];if(!fast||a.ms<fast.ms)fast={id:p.id,ms:a.ms}}});
-  if(fast)g[fast.id][1]++;
-  p5Pls().forEach(function(p){var r=g[p.id],a=P5.ans[p.id];if(r[0])["ro","tt"].forEach(function(k){p[k].ok++;p[k].n++;p[k].ms+=a.ms});["ro","tt"].forEach(function(k){p[k].ap+=r[1]})});
+  p5Pls().forEach(function(p){var a=P5.ans[p.id];g[p.id]=[0,0];if(a&&a.i===P5.cc){g[p.id]=[1,0];if(!fast||a.ms<fast.ms)fast={id:p.id,ms:a.ms}}});
+  p5Pls().forEach(function(p){var r=g[p.id],a=P5.ans[p.id];if(r[0])["ro","tt"].forEach(function(k){p[k].ok++;p[k].n++;p[k].ms+=a.ms})});
   p5Bc({t:"rv",c:P5.cc,g:g,f:fast?P5.pl[fast.id].name:"",b:p5Board("tt")});
-  P5.tm=setTimeout(function(){P5.qi++;if(P5.qi<P5.cfg.per)p5Ask();else p5RoundEnd()},3200)}
+  P5.tm=setTimeout(function(){P5.qi++;if(P5.qi<P5.cfg.per)p5Ask();else{p5Pls().forEach(function(p){if(p.ro.ok>=P5.cfg.per)["ro","tt"].forEach(function(k){p[k].ap+=1})});p5RoundEnd()}},3200)}
 function p5Aw(k){var L=p5Pls(),f=function(key,lo){var best=null,w=[];L.forEach(function(p){var v=p[k],x=key==="f"?(v.n?v.ms/v.n:null):v[key];if(x==null)return;if(best===null||(lo?x<best:x>best)){best=x;w=[p.name]}else if(x===best)w.push(p.name)});return{w:w,v:best}};return{c:f("ok"),a:f("ap"),f:f("f",1)}}
 function p5RoundEnd(){P5.w=1;p5Bc({t:"re",r:P5.r+1,R:P5.cfg.R,aw:p5Aw("ro"),b:p5Board("ro"),last:P5.r+1>=P5.cfg.R});P5.ta=setTimeout(p5Adv,25000)}
 function p5Adv(){if(!P5||!P5.host||!P5.w)return;P5.w=0;clearTimeout(P5.ta);if(P5.r+1>=P5.cfg.R){P5.st="end";p5Bc({t:"fin",aw:p5Aw("tt"),b:p5Board("tt")})}else{P5.r++;p5NewRound()}}
-function p5Back(){clearTimeout(P5.tm);clearTimeout(P5.ta);clearTimeout(P5.pg);P5.pg=0;P5.open=0;P5.open55=0;P5.w=0;P5.st="lobby";P5.editing=0;p5Pls().forEach(function(p){p.sur=0;if(p.gone&&p.id!=="H")delete P5.pl[p.id]});p5Lobby()}
+function p5Back(){clearTimeout(P5.tm);clearTimeout(P5.ta);clearTimeout(P5.pg);P5.pg=0;P5.open=0;P5.open55=0;P5.w=0;P5.st="lobby";P5.editing=0;p5Pls().forEach(function(p){p.sur=0;if(p.gone&&p.id!=="H")delete P5.pl[p.id]});p5RdyReset();p5Lobby()}
 function p5Again(){if(!P5)return;if(!P5.host){try{P5.conn.send({t:"lobq"})}catch(_){}return}if(P5.st!=="end")return;p5Back()}
+function p5Ready(v){if(!P5||P5.host||P5.sur)return;try{P5.conn.send({t:"rdy",v:v?1:0})}catch(_){}}
+function p5RdTick(){var e=$("#p5rd");if(!e||!P5||!P5.rdl)return;var l=Math.max(0,Math.ceil((P5.rdl-performance.now())/1000)),b=e.querySelector("b");if(b)b.textContent=Math.floor(l/60)+":"+String(l%60).padStart(2,"0")}
 function p5LobBack(){if(!P5)return;
   if(P5.host){if(P5.st!=="game")return;if(!confirm("Przerwać grę i wrócić do lobby? Wszyscy gracze wrócą do lobby party."))return;return p5Back()}
   if(P5.sur)return;if(!confirm("Poddać się i wrócić do lobby? Resztę gry spędzisz w poczekalni, a po jej zakończeniu wrócisz z innymi do lobby."))return;
@@ -3373,7 +3415,7 @@ function p5A55(id,m){var p=P5.pl[id];if(!P5.open55||!p||p.fin||p.sur||+m.n!==p.q
 function p5Prog(){if(P5.pg)return;P5.pg=setTimeout(function(){P5.pg=0;if(!P5||!P5.open55)return;var l={};p5Pls().forEach(function(p){if(!p.gone)l[p.id]=[p.lvl,p.fin?1:0]});p5Bc({t:"pg",l:l})},600)}
 function p5Chk55(){if(P5.open55&&p5Pls().every(function(p){return p5Dead(p)||p.fin||(p.pen&&Date.now()-P5.t0>=55000-p.pen*1000+500)}))setTimeout(p5End55,700)}
 function p5End55(){if(!P5||!P5.open55)return;P5.open55=0;clearTimeout(P5.tm);clearTimeout(P5.pg);P5.pg=0;
-  p5Pls().forEach(function(p){var pts=p.lvl+(p.fin?5:0);["ro","tt"].forEach(function(k){p[k].ap+=pts})});p5RoundEnd()}
+  p5Pls().forEach(function(p){var pts=p.fin?(P5.cfg.m==="h"?2:1):0;["ro","tt"].forEach(function(k){p[k].ap+=pts})});p5RoundEnd()}
 /* --- gość --- */
 function p5Join(id){s5Stop();p5Close();P5={host:0,hid:id};var me=p5Me(),C=$("#s5c");
   C.innerHTML=s5Tabs("play")+'<div class="pz"><div class="pzc"><div class="pzh"><span class="pzi">🎉</span><div><h2>Zaproszenie do gry!</h2><p class="pzsub">Ktoś zaprasza Cię do quizu na żywo. Kod party: <b>'+esc(id)+'</b></p></div></div>'+
@@ -3405,15 +3447,15 @@ function p5Wire(me,ws,tr){
   ws.onclose=function(ev){if(P5!==me)return;
     if(me.host){if(!me.ok&&ev.code===4409&&tr<4)return p5Open(tr+1);toast(me.ok?"Połączenie z serwerem party przerwane":(ev.code===4401?"Party wymaga zalogowanego gospodarza":"Nie udało się utworzyć party — sprawdź, czy jesteś zalogowany"))}
     else toast(ev.code===4411?"Gospodarz usunął Cię z party":(me.ok?"Gospodarz zakończył party":"Nie znaleziono party lub jest pełne"));
-    s5Home()}}
+    p5Quit()}}
 /* gość -> gospodarz (po przekazaniu roli) */
 function p5Promote(me,m){var xs=me.xs,old=me.me,pu=p5Me(),oc=null;
-  if(!xs||!xs.cfg||!pu){toast("Nie udało się przejąć party");return s5Home()}
+  if(!xs||!xs.cfg||!pu){toast("Nie udało się przejąć party");return p5Quit()}
   me.cs={};(m.gs||[]).forEach(function(g){var c=p5Cs(me,g.c,g.u);me.cs[g.c]=c;if(g.o)oc=c});
   me.host=1;me.hu=pu;me.cfg=xs.cfg;me.cats=xs.cats||null;me.op=xs.op||[];me.n=xs.n||0;me.st="lobby";me.me="H";me.xs=null;me.sur=0;me.editing=0;me.xf=0;me.link=p5Link("party="+me.code);
   me.gp=me.cats?s5map(window.PYTANIA_55S).filter(function(q){return me.cats.indexOf(q.k)>=0}):[];
   var nm="Gospodarz";xs.pl.forEach(function(q){if(q.id===old)nm=q.name});
-  me.pl={H:{id:"H",name:nm,u:pu,tt:p5Z(),ro:p5Z()}};
+  me.pl={H:{id:"H",name:nm,u:pu,tt:p5Z(),ro:p5Z(),rdy:1}};
   xs.pl.forEach(function(q){if(q.id===old)return;var c,id=q.id;if(q.id==="H"){c=oc;id="p"+(++me.n)}else c=me.cs[q.c];if(!c)return;
     c.pid=id;me.pl[id]={id:id,name:q.name,conn:c,u:p5U(q.u)||c.u||null,tt:p5Z(),ro:p5Z()};if(q.id==="H")c.send({t:"hi",id:id})});
   toast("👑 Jesteś teraz gospodarzem party");p5Lobby()}
@@ -3433,40 +3475,50 @@ function p5QH(q,act){return'<span class="s5cat">'+s5e(q.k)+'</span><h2>'+s5e(q.p
 function p5A5(i){if(!P5||!P5.cur||!P5.cur.m55||P5.cur.done||P5.lock||!P5.q55)return;P5.lock=1;P5.pick=i;var ms=Math.round(performance.now()-P5.qt);
   document.querySelectorAll("#s5q .chp").forEach(function(x){x.disabled=true;if(+x.dataset.i===i)x.classList.add("p5pick")});
   var m={t:"a5",n:P5.q55.n,i:i,ms:ms};if(P5.host)p5Recv({pid:"H"},m);else try{P5.conn.send(m)}catch(_){}}
-function p5BoardH(b,me,small){return'<div class="pzbd">'+b.map(function(r,k){var u=p5U(r.u);return'<div class="pzr'+(r.id===me?" pzme":"")+(r.g?" gone":"")+'"'+(u?' data-u="'+esc(u.id)+'"':'')+'><b>'+(!small&&k<3?["🥇","🥈","🥉"][k]:k+1)+'</b>'+p5Av(r.n,u)+'<span class="pzn">'+esc(r.n)+(u?vb(u):"")+'</span><em title="Poprawne odpowiedzi">🎯 '+r.ok+'</em><em title="Punkty">🍎 '+r.ap+'</em></div>'}).join("")+'</div>'}
+function p5BoardH(b,me,small){return'<div class="pzbd">'+b.map(function(r,k){var u=p5U(r.u);return'<div class="pzr'+(r.id===me?" pzme":"")+(r.g?" gone":"")+'"'+(u?' data-u="'+esc(u.id)+'"':'')+'><b>'+(!small&&k<3?["🥇","🥈","🥉"][k]:k+1)+'</b>'+p5Av(r.n,u)+'<span class="pzn">'+esc(r.n)+(u?vb(u):"")+'</span><em title="Poprawne odpowiedzi">🎯 '+r.ok+'</em>'+(!small&&r.l>=0?'<em title="Poziom żyrafy">🦒 '+r.l+'/'+S5NEED+'</em>':'')+(small?'':'<em title="Jabłka: 1 = 10/10 poziomu">🍎 '+r.ap+'</em>')+'</div>'}).join("")+'</div>'}
 function p5AwH(aw){var row=function(ic,lab,o,f){return'<div class="pzaw"><span>'+ic+'</span><small>'+lab+'</small><b>'+(o.w.length&&o.v>0?s5e(o.w.join(", ")):"—")+'</b>'+(o.w.length&&o.v>0?'<em>'+f(o.v)+'</em>':"")+'</div>'};return'<div class="pzaws">'+row("🎯","Najwięcej poprawnych",aw.c,function(v){return v})+row("🍎","Najwięcej jabłek",aw.a,function(v){return v})+row("⚡","Najszybszy (średnio)",aw.f,function(v){return(v/1000).toFixed(2)+" s"})+'</div>'}
 function p5Pod(b,me){return'<div class="pzpod">'+[1,0,2].map(function(k,j){var r=b[k],c=["k2","k1","k3"][j];if(!r)return'<div class="pzpd '+c+'"></div>';var u=p5U(r.u);return'<div class="pzpd '+c+(r.id===me?" pzme":"")+'"'+(u?' data-u="'+esc(u.id)+'"':'')+'>'+(k===0?'<i class="pzcw">👑</i>':'')+p5Av(r.n,u)+'<span class="pzn">'+esc(r.n)+(u?vb(u):"")+'</span><em>🍎 '+r.ap+'</em><div class="pzbar"><b>'+(k+1)+'</b></div></div>'}).join("")+'</div>'}
 function p5Chips(c){var md=c.m==="k"?"⏱ Klasyczne 55 s":c.m==="h"?"💀 Hardcore":"⚙️ Własne ustawienia",a=['<span>'+md+'</span>','<span>🔁 '+c.R+' '+(c.R===1?"runda":c.R<5?"rundy":"rund")+'</span>'];
-  if(c.m==="x")a.push('<span>❓ '+c.per+' pytań · '+c.dur+' s</span>');else a.push('<span>🦒 10 poprawnych = korona</span>');
+  if(c.m==="x"){a.push('<span>❓ '+c.per+' pytań · '+c.dur+' s</span>');a.push('<span>🍎 komplet poprawnych w rundzie = 1 jabłko</span>')}else{a.push('<span>🦒 10/10 = korona</span>');a.push('<span>🍎 '+(c.m==="h"?"10/10 = 2 jabłka":"10/10 = 1 jabłko")+'</span>')}
   a.push(c.src==="g"?'<span>📚 Baza gry</span>':c.src==="k"?'<span>🗂️ '+esc(c.col.t)+'</span>':'<span>🔀 Baza + '+esc(c.col.t)+'</span>');return'<div class="pzch">'+a.join("")+'</div>'}
 function p5Shell(head,inner){var ui=s5UiAll();return'<div class="s5w'+ui.cl+'" id="s5w" style="--c:#84cc16;'+s5e(ui.st)+'"><div class="s5sc"><div class="s5lv" id="s5lv">🦒 0/'+S5NEED+'</div>'+s5Scene()+'</div><div class="s5qa"><div class="pzhd">'+head+'</div>'+inner+'<div class="pzlb"><button class="btn" type="button" data-px="plob">'+(P5&&P5.host?'↩ Przerwij grę i wróć do lobby':'🏳️ Poddaj się i wróć do lobby')+'</button></div></div></div>'}
 function p5Gi(lvl){S5={mood:0,len:s5len(lvl),party:1};s5Draw(S5.len);s5Ruler(lvl);p5Lv(lvl)}
 function p5Lv(lvl){var e=$("#s5lv");if(e)e.textContent=(P5&&P5.hc?"💀 ":"")+"🦒 "+lvl+"/"+S5NEED;document.querySelectorAll("#s5seg i").forEach(function(x,k){x.classList.toggle("on",k<lvl)})}
 function p5Up(lvl,good){P5.lvl=lvl;if(!S5)return;var up=s5len(lvl)!==S5.len;S5.mood=good?1:2;if(up)s5Grow(s5len(lvl));else s5Draw(S5.len);s5Ruler(lvl);p5Lv(lvl);s5At(function(){if(S5){S5.mood=0;s5Draw(S5.len)}},900)}
 function p5TimerH(d){return'<div class="s5top"><div class="s5tm"><span id="p5t">'+d+'.0</span><small>s</small></div><div class="s5tb"><i id="p5b"></i></div></div><div class="s5seg" id="s5seg">'+"<i></i>".repeat(S5NEED)+'</div>'}
-function p5LobH(m,wait){var n=m.pl.length,isH=!!P5.host,ho=null;m.pl.forEach(function(r){if(r.h)ho=r});var hu=ho?p5U(ho.u):null,hn=hu?hu.name:(ho?ho.n:"");
-  var h='<div class="pz"><div class="pzc pzlob"><div class="pzh"><span class="pzi">'+(wait?"🏳️":"🎉")+'</span><div><h2>'+(wait?"Poddałeś się":(isH?"Zaproś znajomych":"Czekamy na start…"))+'</h2><p class="pzsub">'+(wait?"Gra trwa bez Ciebie — gdy się skończy, wrócisz z innymi do lobby. Gospodarz: <b>"+esc(hn)+"</b>":(isH?"Wyślij kod lub link — gra ruszy, gdy dołączy min. 2 graczy.":"Gospodarz: <b>"+esc(hn)+"</b>"))+'</p></div></div>'+
-   '<div class="pzcode"><small>KOD PARTY</small><b>'+esc(P5.code||P5.hid||"")+'</b></div>'+(wait?"":'<div class="pzqrw">'+qrSvg(p5Link("party="+(P5.code||P5.hid||"")),176)+'<small>📱 Zeskanuj telefonem, żeby dołączyć do party</small></div>')+(isH&&!wait?'<div class="pzlk"><input readonly value="'+esc(P5.link)+'" onclick="this.select()"><button class="btn pri" type="button" data-px="pcopy">🔗 Kopiuj link</button></div>':"")+
-   p5Chips(m.cfg)+'<div class="pzs">Gracze · '+n+'/12</div><div class="pzpl">'+m.pl.map(function(r){var u=p5U(r.u),act="";
+function p5LobH(m,wait){var n=m.pl.length,isH=!!P5.host,ho=null,mine=null,rd=0,nr=[];m.pl.forEach(function(r){if(r.h)ho=r;if(r.i===P5.me)mine=r;if(r.r)rd++;else nr.push(r.n)});
+  var hu=ho?p5U(ho.u):null,hn=hu?hu.name:(ho?ho.n:""),code=esc(P5.code||P5.hid||""),all=rd>=n,myr=!!(mine&&mine.r),pct=n?Math.round(rd*100/n):0;
+  var h='<div class="pz"><div class="pzc pzlob"><div class="pzh"><span class="pzi">'+(wait?"🏳️":"🎉")+'</span><div><h2>'+(wait?"Poddałeś się":(isH?"Twoje party":"Lobby party"))+'</h2><p class="pzsub">'+(wait?"Gra trwa bez Ciebie — gdy się skończy, wrócisz z innymi do lobby. Gospodarz: <b>"+esc(hn)+"</b>":"Gospodarz: <b>"+esc(hn)+"</b> · "+(isH?"gra ruszy, gdy wszyscy będą gotowi i klikniesz Start":"gra ruszy, gdy wszyscy będą gotowi, a gospodarz kliknie Start")+"</p>")+'</div></div>';
+  if(!wait){h+='<div class="pzinv"><div class="pzqrw">'+qrSvg(p5Link("party="+(P5.code||P5.hid||"")),150)+'<small>📱 Zeskanuj, aby dołączyć</small></div><div class="pzinf"><div class="pzcode"><small>KOD PARTY</small><b>'+code+'</b></div>'+(isH?'<div class="pzlk"><input readonly value="'+esc(P5.link)+'" onclick="this.select()"><button class="btn pri" type="button" data-px="pcopy">🔗 Kopiuj</button></div>':'')+'</div></div>'}
+  h+=p5Chips(m.cfg)+'<div class="pzrdh"><div class="pzs">Gracze · '+n+'/12</div><div class="pzrdc'+(all?" all":"")+'">✅ Gotowi '+rd+'/'+n+'</div></div><div class="pzrdb"><i style="width:'+pct+'%"></i></div>';
+  if(!all&&m.rt>0)h+='<div class="pzcd" id="p5rd">⏱ Większość jest gotowa — pozostali zostaną ustawieni jako gotowi za <b>2:00</b></div>';
+  h+='<div class="pzpl">'+m.pl.map(function(r){var u=p5U(r.u),act="",st;
+     st=r.h?'<span class="pzrd host">👑 Gospodarz</span>':r.r?'<span class="pzrd ok">✅ Gotowy</span>':'<span class="pzrd">⏳ Czeka</span>';
      if(isH&&!wait&&!r.h)act='<span class="pzpa">'+(u?'<button type="button" data-px="pxfer" data-i="'+esc(r.i)+'" title="Przekaż gospodarza">👑</button>':"")+'<button type="button" data-px="pkick" data-i="'+esc(r.i)+'" title="Usuń z party">✕</button></span>';
-     return p5Pc(r.n,u,{host:r.h,me:r.i===P5.me,act:act})}).join("")+'</div>'+
-   (isH&&!wait?'<div class="s5acts"><button class="btn big pri" type="button" data-px="pstart"'+(n<2?" disabled":"")+'>▶ Start ('+n+' '+(n===1?"gracz":"graczy")+')</button><button class="btn" type="button" data-px="pset">⚙️ Ustawienia</button><button class="btn" type="button" data-px="home">Zamknij party</button></div>':'<div class="s5acts"><button class="btn" type="button" data-px="home">Wyjdź z party</button></div>')+'</div></div>';
-  return h}
+     return p5Pc(r.n,u,{host:r.h,me:r.i===P5.me,act:act,st:st})}).join("")+'</div>';
+  if(wait)h+='<div class="s5acts"><button class="btn" type="button" data-px="home">Wyjdź z party</button></div>';
+  else if(isH){var can=n>=2&&all;h+='<div class="s5acts"><button class="btn big pri" type="button" data-px="pstart"'+(can?"":" disabled")+'>▶ Start ('+n+' '+(n===1?"gracz":"graczy")+')</button><button class="btn" type="button" data-px="pset">⚙️ Ustawienia</button><button class="btn" type="button" data-px="home">Zamknij party</button></div>'+(n<2?'<p class="pzhint">Poczekaj, aż ktoś dołączy.</p>':(all?'<p class="pzhint ok">Wszyscy gotowi — możesz startować!</p>':'<p class="pzhint">Czekamy na: <b>'+esc(nr.join(", "))+'</b></p>'))}
+  else h+='<div class="s5acts"><button class="btn big '+(myr?"pzrdy on":"pri pzrdy")+'" type="button" data-px="prdy" data-v="'+(myr?0:1)+'">'+(myr?"✅ Gotowy — kliknij, aby cofnąć":"✅ Jestem gotowy")+'</button><button class="btn" type="button" data-px="home">Wyjdź z party</button></div><p class="pzhint">'+(myr?"Czekamy na pozostałych i na start od gospodarza.":"Kliknij „Gotowy”, gdy możesz grać. Możesz jeszcze przebrać żyrafę w szafie — party na Ciebie poczeka.")+'</p>';
+  h+='</div></div>';return h}
 function p5Show(m){if(!P5||!m)return;var C=$("#s5c"),h="";
   if(m.t==="xs"){P5.xs=m;return}
   if(P5.sur&&!P5.host){if(m.t==="lob"||m.t==="fin")P5.sur=0;else if(m.t!=="hi"&&m.t!=="full")return}
   if(m.t==="hi"){P5.me=m.id;return}
-  if(m.t==="full"){toast("Party jest już w trakcie lub pełne");return s5Home()}
+  if(m.t==="full"){toast("Party jest już w trakcie lub pełne");return p5Quit()}
+  if(m.t==="lob"||m.t==="re"||m.t==="fin")P5.scr=m;else if(m.t==="q"||m.t==="s5")P5.scr={t:"wait"};
+  if(m.t==="lob")P5.lob=m;
+  if(!p5Vis())return;
   C.onclick=p5OnClick;
+  clearInterval(P5.rti);
   if(!/^(q|rv|s5|r5|pg)$/.test(m.t)){clearInterval(P5.ti);if(P5.cur)P5.cur.done=1}
-  if(m.t==="lob"){P5.lob=m;if(P5.host&&P5.editing)return;C.innerHTML=s5Tabs("play")+p5LobH(m);return}
+  if(m.t==="lob"){P5.rdl=m.rt>0?performance.now()+m.rt:0;if(P5.rdl)P5.rti=setInterval(p5RdTick,500);if(P5.host&&P5.editing)return;C.innerHTML=s5Tabs("play")+p5LobH(m);return}
   if(m.t==="q"){if(m.n===1){P5.mok=0;P5.lvl=0}P5.cur=m;P5.lt=performance.now();P5.ch=-1;P5.hc=0;document.removeEventListener("keydown",p5Key);document.addEventListener("keydown",p5Key);
     C.innerHTML=p5Shell("🎉 Runda "+m.r+"/"+m.R+" · pytanie "+m.n+"/"+m.per,p5TimerH(m.dur)+'<div class="s5q" id="s5q">'+p5QH(m,"ans")+'</div><div class="pzst" id="p5st"></div>');p5Gi(P5.lvl||0);
     clearInterval(P5.ti);P5.ti=setInterval(p5Tick,100);return}
   if(m.t==="rv"){clearInterval(P5.ti);if(P5.cur)P5.cur.done=1;document.querySelectorAll("#s5q .chp").forEach(function(x){x.disabled=true;var i=+x.dataset.i;if(i===m.c)x.classList.add("good");else if(i===P5.ch)x.classList.add("bad")});
     var g=m.g&&m.g[P5.me]||[0,0],st=$("#p5st");
     if(P5.cur&&P5.cur.per){if(g[0]){P5.mok=(P5.mok||0)+1;p5Up(Math.min(S5NEED,Math.round(P5.mok*S5NEED/P5.cur.per)),1);try{s5Tone(0)}catch(_){}}else{if(S5){S5.mood=2;s5Draw(S5.len);s5At(function(){if(S5){S5.mood=0;s5Draw(S5.len)}},900)}}}
-    if(st)st.innerHTML=(P5.ch<0?"⏰ Brak odpowiedzi":g[0]?"✅ Dobrze! +"+g[1]+" 🍎"+(g[1]>1?" (bonus za najszybszą!)":""):"❌ Źle")+(m.f?'<br><small>⚡ Najszybszy: '+s5e(m.f)+'</small>':"")+p5BoardH(m.b.slice(0,5),P5.me,1);return}
+    if(st)st.innerHTML=(P5.ch<0?"⏰ Brak odpowiedzi":g[0]?"✅ Dobrze!":"❌ Źle")+(m.f?'<br><small>⚡ Najszybszy: '+s5e(m.f)+'</small>':"")+p5BoardH(m.b.slice(0,5),P5.me,1);return}
   if(m.t==="s5"){P5.rid=(P5.rid||0)+1;P5.cur={dur:m.dur,done:0,m55:1};P5.lt=performance.now();P5.lock=0;P5.hc=m.h;P5.need=m.need;P5.lvl=0;P5.pen=0;P5.pm=m.pm||{};document.removeEventListener("keydown",p5Key);document.addEventListener("keydown",p5Key);
     C.innerHTML=p5Shell("🎉 Runda "+m.r+"/"+m.R+" · "+(m.h?"💀 Hardcore":"⏱ Klasyczne 55 s"),p5TimerH(m.dur)+'<div class="s5q" id="s5q"></div><div class="pzst" id="p5st"></div><div class="pzrace" id="p5pg"></div>');p5Gi(0);
     p5Q55Draw(m.q);clearInterval(P5.ti);P5.ti=setInterval(p5Tick,100);return}
@@ -3519,6 +3571,7 @@ gxHub();
 const recOff=()=>{try{return localStorage.getItem("my55_rec")==="1"}catch(_){return false}};
 if($("#recx"))$("#recx").onclick=()=>{$("#rec").hidden=true;try{localStorage.setItem("my55_rec","1")}catch(_){}};
 addEventListener("hashchange",()=>{route();handleLink()});
+addEventListener("beforeunload",function(e){if(p5Live()){e.preventDefault();e.returnValue=""}});
 meUI();route();handleLink();cloudInit();
 </script>
 </body>
