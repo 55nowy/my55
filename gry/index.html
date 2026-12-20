@@ -1166,6 +1166,17 @@ body.gxfs main{z-index:90}
  .top .act .btn{padding:0 .45rem}
 }
 
+/* 55sekund / party: nic nie wychodzi poza ekran (siatki z minmax(0,…)) */
+#s5v,#s5c{min-width:0;max-width:100%}#s5v{overflow-x:clip}
+.s5hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.s5modes{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.s5hero>*,.s5modes>*,.s5mc>*,.s5hl>*{min-width:0;max-width:100%}
+.s5cw,.s5cg{grid-template-columns:repeat(7,minmax(0,1fr))}
+.s5sum{flex-wrap:wrap}.s5sum span{min-width:0;flex:1 1 12rem}
+.s5mh>div,.s5shopb>div{min-width:0}.s5mh small,.s5mc p,.s5hero p{overflow-wrap:anywhere}
+.s5ctg{grid-template-columns:repeat(auto-fill,minmax(min(100%,6.4rem),1fr))}
+@media(max-width:760px){.s5hero,.s5modes{grid-template-columns:minmax(0,1fr)}.s5srow{grid-template-columns:repeat(2,minmax(0,1fr))}.s5ctg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pz,.pzc,.pzpl,.pzm,.pzg,.pzaws{min-width:0;max-width:100%}.pz{grid-template-columns:minmax(0,1fr)}
+
 </style>
 </head>
 <body>
