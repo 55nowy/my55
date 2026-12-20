@@ -23,6 +23,12 @@ window.PYTANIA_55S = [
   ["Geografia", "Przez które miasto płynie Sekwana?", "Paryż", "Londyn", "Berlin", "Madryt"],
   ["Geografia", "Największe jezioro w Polsce to…", "Śniardwy", "Mamry", "Hańcza", "Łebsko"],
   ["Geografia", "Który ocean jest największy?", "Spokojny", "Atlantycki", "Indyjski", "Arktyczny"],
+  ["Geografia", "Jak nazywa się cieśnina oddzielająca Europę od Afryki?", "Gibraltarska", "Beringa", "Magellana", "Bosfor"],
+  ["Geografia", "Największe jezioro na świecie (pod względem powierzchni) to…", "Morze Kaspijskie", "Jezioro Górne", "Wiktoria", "Bajkał"],
+  ["Geografia", "Stolicą Argentyny jest…", "Buenos Aires", "Santiago", "Lima", "Montevideo"],
+  ["Geografia", "Który kraj ma najwięcej wysp na świecie?", "Szwecja", "Japonia", "Włochy", "Grecja"],
+  ["Geografia", "Przez które miasto przepływa Tamiza?", "Londyn", "Dublin", "Edynburg", "Bristol"],
+  ["Geografia", "Najwyższy wodospad świata to…", "Salto Angel", "Niagara", "Iguazú", "Wiktoria"],
 
   /* ---------- Historia ---------- */
   ["Historia", "W którym roku Polska przyjęła chrzest?", "966", "1025", "1410", "1000"],
@@ -31,6 +37,12 @@ window.PYTANIA_55S = [
   ["Historia", "II wojna światowa wybuchła w roku…", "1939", "1914", "1941", "1945"],
   ["Historia", "Kto odkrył Amerykę w 1492 roku?", "Krzysztof Kolumb", "Vasco da Gama", "Ferdynand Magellan", "Amerigo Vespucci"],
   ["Historia", "Konstytucja 3 maja została uchwalona w roku…", "1791", "1772", "1807", "1830"],
+  ["Historia", "W którym roku podpisano pokój westfalski?", "1648", "1555", "1713", "1815"],
+  ["Historia", "Kto był twórcą imperium mongolskiego?", "Czyngis-chan", "Kubilaj-chan", "Attyla", "Timur"],
+  ["Historia", "W którym roku miała miejsce rewolucja francuska (początek)?", "1789", "1776", "1848", "1815"],
+  ["Historia", "Jak nazywał się starożytny port w północnej Afryce rywalizujący z Rzymem?", "Kartagina", "Aleksandria", "Efes", "Syrakuzy"],
+  ["Historia", "Kto był pierwszym człowiekiem na biegunie południowym?", "Roald Amundsen", "Robert Scott", "Ernest Shackleton", "Fridtjof Nansen"],
+  ["Historia", "W którym roku zakończyła się I wojna światowa?", "1918", "1917", "1919", "1920"],
 
   /* ---------- Nauka ---------- */
   ["Nauka", "Symbol chemiczny złota to…", "Au", "Ag", "Go", "Zl"],
@@ -40,6 +52,12 @@ window.PYTANIA_55S = [
   ["Nauka", "Ile kości ma dorosły człowiek?", "206", "180", "250", "312"],
   ["Nauka", "Prędkość światła to ok. …", "300 000 km/s", "30 000 km/s", "3 000 km/s", "3 000 000 km/s"],
   ["Nauka", "Woda wrze (na poziomie morza) w temperaturze…", "100°C", "90°C", "110°C", "80°C"],
+  ["Nauka", "Jaki pierwiastek ma symbol O?", "Tlen", "Osm", "Ołów", "Oganeson"],
+  ["Nauka", "Ile wynosi przybliżona wartość liczby π?", "3,14", "2,71", "1,62", "4,13"],
+  ["Nauka", "Jak nazywa się cząstka o ładunku ujemnym w atomie?", "Elektron", "Proton", "Neutron", "Foton"],
+  ["Nauka", "Jaki gaz stanowi większość atmosfery Marsa?", "Dwutlenek węgla", "Tlen", "Argon", "Hel"],
+  ["Nauka", "Jak nazywa się nauka o trzęsieniach ziemi?", "Sejsmologia", "Meteorologia", "Botanika", "Kartografia"],
+  ["Nauka", "Ile wynosi temperatura zera absolutnego w stopniach Celsjusza?", "Około −273,15°C", "−100°C", "0°C", "−459°C"],
 
   /* ---------- Zwierzęta ---------- */
   ["Zwierzęta", "Które zwierzę jest najwyższe na świecie?", "Żyrafa", "Słoń", "Struś", "Wielbłąd"],
@@ -48,6 +66,12 @@ window.PYTANIA_55S = [
   ["Zwierzęta", "Pandy wielkie jedzą głównie…", "Bambus", "Mięso", "Owoce", "Ryby"],
   ["Zwierzęta", "Mrówkojad żywi się głównie…", "Mrówkami i termitami", "Rybami", "Owocami", "Nasionami"],
   ["Zwierzęta", "Które zwierzę śpi najdłużej w ciągu doby?", "Koala", "Pies", "Kot", "Lew"],
+  ["Zwierzęta", "Który ssak ma najgęstsze futro na świecie?", "Wydra morska", "Niedźwiedź polarny", "Wilk", "Lis polarny"],
+  ["Zwierzęta", "Jak nazywa się największy kot Ameryki Południowej?", "Jaguar", "Puma", "Ocelot", "Ryś"],
+  ["Zwierzęta", "Który ptak jest znany z najdłuższej migracji?", "Rybitwa popielata", "Bocian biały", "Jaskółka", "Żuraw"],
+  ["Zwierzęta", "Jak nazywa się zwierzę z rodziny wielbłądowatych żyjące w Andach?", "Lama", "Tapir", "Kapibara", "Ocelot"],
+  ["Zwierzęta", "Który gryzoń jest największy na świecie?", "Kapibara", "Bóbr", "Świstak", "Szynszyla"],
+  ["Zwierzęta", "Ile nóg ma krab?", "10", "6", "8", "12"],
 
   /* ---------- Sport ---------- */
   ["Sport", "Ilu zawodników jednej drużyny jest na boisku w piłce nożnej?", "11", "9", "10", "12"],
@@ -55,6 +79,12 @@ window.PYTANIA_55S = [
   ["Sport", "W jakim sporcie występuje „slam dunk”?", "Koszykówka", "Siatkówka", "Tenis", "Hokej"],
   ["Sport", "Gdzie odbyły się pierwsze igrzyska nowożytne (1896)?", "Ateny", "Paryż", "Londyn", "Rzym"],
   ["Sport", "Ile punktów daje rzut za trzy punkty w koszykówce?", "3", "2", "4", "1"],
+  ["Sport", "Ile metrów ma standardowy basen olimpijski?", "50 m", "25 m", "100 m", "33 m"],
+  ["Sport", "W jakim kraju odbyły się pierwsze Zimowe Igrzyska Olimpijskie (1924)?", "We Francji", "W Szwajcarii", "W Norwegii", "W Austrii"],
+  ["Sport", "Co oznacza skrót NBA?", "National Basketball Association", "National Baseball Alliance", "Nordic Biathlon Association", "New Boxing Arena"],
+  ["Sport", "Ile trwa runda w boksie zawodowym (standard)?", "3 minuty", "2 minuty", "5 minut", "4 minuty"],
+  ["Sport", "Jak nazywa się turniej tenisowy rozgrywany na trawie w Londynie?", "Wimbledon", "Roland Garros", "US Open", "Australian Open"],
+  ["Sport", "Ile graczy liczy drużyna piłki ręcznej na boisku (z bramkarzem)?", "7", "6", "8", "5"],
 
   /* ---------- Kultura ---------- */
   ["Kultura", "Kto napisał „Pana Tadeusza”?", "Adam Mickiewicz", "Juliusz Słowacki", "Henryk Sienkiewicz", "Bolesław Prus"],
@@ -62,6 +92,12 @@ window.PYTANIA_55S = [
   ["Kultura", "Kto skomponował „Poloneza As-dur”?", "Fryderyk Chopin", "Mozart", "Beethoven", "Moniuszko"],
   ["Kultura", "Autorem „Quo vadis” jest…", "Henryk Sienkiewicz", "Stefan Żeromski", "Władysław Reymont", "Bolesław Prus"],
   ["Kultura", "Kto jest autorem serii o Harrym Potterze?", "J.K. Rowling", "J.R.R. Tolkien", "C.S. Lewis", "Stephen King"],
+  ["Kultura", "Kto napisał „Dziady”?", "Adam Mickiewicz", "Juliusz Słowacki", "Cyprian Kamil Norwid", "Stanisław Wyspiański"],
+  ["Kultura", "Kto namalował „Krzyk”?", "Edvard Munch", "Gustav Klimt", "Wassily Kandinsky", "Marc Chagall"],
+  ["Kultura", "Kto jest autorem „1984”?", "George Orwell", "Franz Kafka", "H.G. Wells", "Jules Verne"],
+  ["Kultura", "Jak nazywa się słynny teatr w Mediolanie?", "La Scala", "Bolszoj", "Covent Garden", "Teatro Colón"],
+  ["Kultura", "Kto napisał „Solaris”?", "Stanisław Lem", "Andrzej Sapkowski", "Jacek Dukaj", "Olga Tokarczuk"],
+  ["Kultura", "Jak nazywa się rzeźba Michała Anioła we Florencji?", "Dawid", "Pieta", "Mojżesz", "Nike"],
 
   /* ---------- Matematyka ---------- */
   ["Matematyka", "Ile to 7 × 8?", "56", "54", "48", "64"],
@@ -70,6 +106,12 @@ window.PYTANIA_55S = [
   ["Matematyka", "Ile stopni ma suma kątów w trójkącie?", "180°", "90°", "270°", "360°"],
   ["Matematyka", "Ile to 15% ze 200?", "30", "15", "25", "40"],
   ["Matematyka", "Która liczba jest pierwsza?", "17", "15", "21", "27"],
+  ["Matematyka", "Ile to 19 × 3?", "57", "54", "67", "47"],
+  ["Matematyka", "Ile wynosi pole kwadratu o boku 11?", "121", "111", "132", "44"],
+  ["Matematyka", "Jak nazywa się trójkąt mający wszystkie boki równe?", "Równoboczny", "Równoramienny", "Prostokątny", "Rozwartokątny"],
+  ["Matematyka", "Ile to 3/4 ze 100?", "75", "25", "50", "80"],
+  ["Matematyka", "Ile to 250 + 375?", "625", "615", "635", "525"],
+  ["Matematyka", "Która liczba jest wielokrotnością 12?", "84", "74", "86", "94"],
 
   /* ---------- Ogólne ---------- */
   ["Ogólne", "Ile dni ma rok przestępny?", "366", "365", "364", "367"],
@@ -78,6 +120,12 @@ window.PYTANIA_55S = [
   ["Ogólne", "Ile miesięcy w roku ma 31 dni?", "7", "6", "8", "5"],
   ["Ogólne", "Jaka waluta obowiązuje w Polsce?", "Złoty", "Euro", "Korona", "Forint"],
   ["Ogólne", "Ile minut ma godzina?", "60", "100", "30", "90"],
+  ["Ogólne", "Ile stron ma moneta?", "2 (awers i rewers)", "1", "3", "4"],
+  ["Ogólne", "Jaki kolor otrzymasz z mieszania czerwonego i białego?", "Różowy", "Fioletowy", "Pomarańczowy", "Szary"],
+  ["Ogólne", "Ile dni ma luty w roku nieprzestępnym?", "28", "29", "30", "31"],
+  ["Ogólne", "Jaki jest międzynarodowy kod waluty euro?", "EUR", "ERO", "EU", "EUC"],
+  ["Ogólne", "Ile to pół tuzina?", "6", "12", "3", "8"],
+  ["Ogólne", "W którą stronę wskazuje północ na standardowym kompasie?", "W stronę bieguna północnego", "Na wschód", "Na zachód", "Na południe"],
 
   /* ---------- Memy ---------- */
   ["Memy", "Jaki pies jest twarzą mema „Doge”?", "Shiba inu", "Akita", "Husky", "Corgi"],
@@ -88,6 +136,12 @@ window.PYTANIA_55S = [
   ["Memy", "Co to jest „rickroll”?", "Podstawienie piosenki „Never Gonna Give You Up”", "Taniec Gangnam Style", "Scena z Matrixa", "Quiz o Ricku i Mortym"],
   ["Memy", "Nyan Cat to kot z ciałem w kształcie…", "Ciastka Pop-Tart", "Pizzy", "Pączka", "Hamburgera"],
   ["Memy", "Co oznacza „F” w memie „Press F to pay respects”?", "Oddanie hołdu", "Strach", "Fantazję", "Finał"],
+  ["Memy", "Jak nazywa się słynny żółty pies z memów „Cheems / Bonk”?", "Shiba inu", "Buldog", "Beagle", "Mops"],
+  ["Memy", "Co oznacza skrót „IMO”?", "Moim zdaniem", "W razie czego", "Zaraz wracam", "Nie mam pojęcia"],
+  ["Memy", "Który mem przedstawia kolesia wskazującego na napis na tablicy?", "Change My Mind", "Distracted Boyfriend", "Woman Yelling at Cat", "This Is Fine"],
+  ["Memy", "Z jakiej serii pochodzi mem „This is fine” z psem w płonącym pokoju?", "Gunshow (komiks internetowy)", "Simpsonowie", "South Park", "Family Guy"],
+  ["Memy", "Co oznacza „TL;DR”?", "Za długie; nie czytałem", "Dziękuję za odpowiedź", "Spróbuj później", "To jest fałsz"],
+  ["Memy", "Jak nazywa się mem z kotem krzyczącym na kobietę przy stole?", "Woman Yelling at a Cat", "Keyboard Cat", "Longcat", "Ceiling Cat"],
 
   /* ---------- Piłka nożna ---------- */
   ["Piłka nożna", "Kto strzelił najwięcej goli w historii reprezentacji Polski?", "Robert Lewandowski", "Włodzimierz Lubański", "Grzegorz Lato", "Kazimierz Deyna"],
@@ -98,6 +152,12 @@ window.PYTANIA_55S = [
   ["Piłka nożna", "Ile trwa pełna dogrywka w piłce nożnej?", "2 × 15 minut", "2 × 10 minut", "2 × 20 minut", "1 × 30 minut"],
   ["Piłka nożna", "Z jakiego kraju pochodzi Erling Haaland?", "Norwegia", "Szwecja", "Dania", "Islandia"],
   ["Piłka nożna", "Kto strzelił słynnego gola „Ręką Boga”?", "Diego Maradona", "Pelé", "Zinedine Zidane", "Lionel Messi"],
+  ["Piłka nożna", "W jakim klubie grał przez większość kariery Lionel Messi przed odejściem do PSG?", "FC Barcelona", "Real Madryt", "Inter Mediolan", "Manchester City"],
+  ["Piłka nożna", "Który kraj zorganizował MŚ 2018?", "Rosja", "Niemcy", "Brazylia", "Katar"],
+  ["Piłka nożna", "Ile trwa połowa meczu piłki nożnej (bez doliczonego czasu)?", "45 minut", "30 minut", "40 minut", "50 minut"],
+  ["Piłka nożna", "Jak nazywa się najważniejsze klubowe trofeum w Europie?", "Liga Mistrzów UEFA", "Copa Libertadores", "Puchar Króla", "FA Cup"],
+  ["Piłka nożna", "Który polski bramkarz grał m.in. w Juventusie i Barcelonie?", "Wojciech Szczęsny", "Jerzy Dudek", "Artur Boruc", "Łukasz Fabiański"],
+  ["Piłka nożna", "Kto wygrał Euro 2024?", "Hiszpania", "Anglia", "Włochy", "Portugalia"],
 
   /* ---------- Koszykówka ---------- */
   ["Koszykówka", "Ile punktów daje rzut wolny?", "1", "2", "3", "0"],
@@ -108,6 +168,12 @@ window.PYTANIA_55S = [
   ["Koszykówka", "W jakim klubie NBA grał Marcin Gortat?", "Washington Wizards", "Chicago Bulls", "Boston Celtics", "Miami Heat"],
   ["Koszykówka", "Jak nazywa się wsad do kosza?", "Slam dunk", "Layup", "Tip-in", "Alley-oop"],
   ["Koszykówka", "Jak nazywa się najważniejsza kobieca liga koszykówki w USA?", "WNBA", "NCAA", "NBL", "NHL"],
+  ["Koszykówka", "Co oznacza skrót MVP?", "Najbardziej wartościowy zawodnik", "Najlepszy obrońca", "Najszybszy gracz", "Trener roku"],
+  ["Koszykówka", "W jakim kraju wymyślił koszykówkę James Naismith?", "W Kanadzie (dla YMCA w USA)", "W Hiszpanii", "We Włoszech", "W Australii"],
+  ["Koszykówka", "Ile kwart trwa standardowy mecz NBA?", "4", "2", "3", "5"],
+  ["Koszykówka", "Który klub NBA ma w logo fiolet i złoto?", "Los Angeles Lakers", "Boston Celtics", "Chicago Bulls", "Miami Heat"],
+  ["Koszykówka", "Jak nazywa się podanie w powietrzu zakończone wsadem?", "Alley-oop", "Block", "Travel", "Screen"],
+  ["Koszykówka", "Z jakim numerem grał Kobe Bryant (jeden z dwóch zastrzeżonych)?", "24 (i 8)", "12", "32", "1"],
 
   /* ---------- Gry ---------- */
   ["Gry", "Jak nazywa się hydraulik w grach Nintendo?", "Mario", "Wario", "Yoshi", "Toad"],
@@ -118,6 +184,12 @@ window.PYTANIA_55S = [
   ["Gry", "Które polskie studio stworzyło „Wiedźmina 3”?", "CD Projekt Red", "Techland", "11 bit studios", "People Can Fly"],
   ["Gry", "Którą klasyczną grę z klockami stworzył Aleksiej Pażytnow?", "Tetris", "Pac-Man", "Pong", "Snake"],
   ["Gry", "Jak nazywa się konsola firmy Sony?", "PlayStation", "Xbox", "Switch", "Dreamcast"],
+  ["Gry", "Jak nazywa się główny bohater serii „God of War”?", "Kratos", "Atreus", "Marcus", "Nathan"],
+  ["Gry", "W jakiej grze pojawia się miasto Night City?", "Cyberpunk 2077", "GTA V", "Skyrim", "Red Dead Redemption 2"],
+  ["Gry", "Która gra jest znana z postaci Pac-Mana?", "Pac-Man", "Galaga", "Frogger", "Asteroids"],
+  ["Gry", "Jak nazywa się firma twórców serii „Half-Life” i platformy Steam?", "Valve", "Ubisoft", "Capcom", "Square Enix"],
+  ["Gry", "W której grze gracze walczą o przetrwanie na wyspie w „Erangle”?", "PUBG", "Valorant", "Overwatch", "Rocket League"],
+  ["Gry", "Jak nazywa się koń Geralta w „Wiedźminie”?", "Płotka", "Cień", "Błysk", "Roch"],
 
   /* ---------- Minecraft ---------- */
   ["Minecraft", "Jak nazywa się zielony wróg, który wybucha w Minecrafcie?", "Creeper", "Zombie", "Szkielet", "Enderman"],
@@ -128,6 +200,12 @@ window.PYTANIA_55S = [
   ["Minecraft", "Kto stworzył Minecrafta?", "Markus „Notch” Persson", "Gabe Newell", "Shigeru Miyamoto", "John Carmack"],
   ["Minecraft", "Który mob teleportuje się i nie lubi patrzenia mu w oczy?", "Enderman", "Creeper", "Pająk", "Ghast"],
   ["Minecraft", "Z czego buduje się golema śnieżnego?", "Z bloków śniegu i dyni", "Z bloków lodu i arbuza", "Z piasku i dyni", "Ze śniegu i jabłka"],
+  ["Minecraft", "Ile diamentów potrzeba na pełną zbroję diamentową?", "24", "20", "16", "28"],
+  ["Minecraft", "Jakiego narzędzia używa się do zapalenia portalu do Netheru?", "Krzesiwa", "Łopaty", "Motyki", "Wędki"],
+  ["Minecraft", "Który wymiar zamieszkuje Enderman?", "Kres (The End)", "Nether", "Podziemia", "Niebo"],
+  ["Minecraft", "Jak nazywa się wrogi mob przypominający ducha w Netherze?", "Ghast", "Blaze", "Magma Cube", "Stray"],
+  ["Minecraft", "Z czego robi się pochodnię w Minecrafcie?", "Węgla i patyka", "Żelaza i wełny", "Kamienia i szkła", "Złota i piasku"],
+  ["Minecraft", "Który materiał jest twardszy od diamentu w narzędziach?", "Netheryt", "Szmaragd", "Kwarc", "Miedź"],
 
   /* ---------- Polska ---------- */
   ["Polska", "Które miasto jest stolicą Polski?", "Warszawa", "Kraków", "Gdańsk", "Poznań"],
@@ -138,6 +216,12 @@ window.PYTANIA_55S = [
   ["Polska", "W którym mieście stoi Zamek Królewski na Wawelu?", "W Krakowie", "W Warszawie", "W Gdańsku", "We Wrocławiu"],
   ["Polska", "Ile województw ma Polska?", "16", "14", "18", "12"],
   ["Polska", "Która polska poetka dostała Nagrodę Nobla w 1996 roku?", "Wisława Szymborska", "Olga Tokarczuk", "Maria Konopnicka", "Halina Poświatowska"],
+  ["Polska", "W jakim mieście znajduje się słynny Spodek?", "W Katowicach", "W Krakowie", "W Szczecinie", "W Lublinie"],
+  ["Polska", "Która rzeka jest najdłuższym dopływem Wisły?", "Narew", "Odra", "Noteć", "Bóbr"],
+  ["Polska", "Kto był autorem „Pana Wołodyjowskiego”?", "Henryk Sienkiewicz", "Bolesław Prus", "Stefan Żeromski", "Adam Mickiewicz"],
+  ["Polska", "W którym mieście leży Stare Miasto wpisane na listę UNESCO jako wzór odbudowy?", "W Warszawie", "W Toruniu", "W Zamościu", "W Olsztynie"],
+  ["Polska", "Jak nazywa się najwyższy szczyt Karkonoszy?", "Śnieżka", "Szrenica", "Wielki Szyszak", "Rysy"],
+  ["Polska", "Kto otrzymał Literacką Nagrodę Nobla za 2018 rok?", "Olga Tokarczuk", "Wisława Szymborska", "Stanisław Lem", "Ryszard Kapuściński"],
 
   /* ---------- Motoryzacja ---------- */
   ["Motoryzacja", "Z jakiego kraju pochodzi marka Toyota?", "Z Japonii", "Z Korei", "Z Chin", "Z Niemiec"],
@@ -148,6 +232,12 @@ window.PYTANIA_55S = [
   ["Motoryzacja", "W jakim kraju powstał Fiat?", "We Włoszech", "We Francji", "W Hiszpanii", "W Polsce"],
   ["Motoryzacja", "Która marka ma gwiazdę na masce?", "Mercedes-Benz", "Lexus", "Peugeot", "Alfa Romeo"],
   ["Motoryzacja", "Jak nazywa się „Maluch” produkowany w Bielsku-Białej i Tychach?", "Fiat 126p", "Syrena", "Polonez", "Warszawa"],
+  ["Motoryzacja", "Co oznacza skrót DOHC w silniku?", "Podwójny wałek rozrządu w głowicy", "Napęd na przód", "Turbodoładowanie", "Hamulce tarczowe"],
+  ["Motoryzacja", "Z jakiego kraju pochodzi marka Porsche?", "Z Niemiec", "Z Włoch", "Ze Szwecji", "Z USA"],
+  ["Motoryzacja", "Która marka stworzyła model 911?", "Porsche", "Ferrari", "BMW", "Audi"],
+  ["Motoryzacja", "Co mierzy obrotomierz?", "Prędkość obrotową silnika (RPM)", "Ciśnienie w oponach", "Temperaturę oleju", "Zużycie paliwa"],
+  ["Motoryzacja", "Która japońska marka ma w logo trzy diamenty?", "Mitsubishi", "Mazda", "Subaru", "Nissan"],
+  ["Motoryzacja", "Co oznacza skrót SUV?", "Sport Utility Vehicle", "Super Urban Van", "Standard Unit Vehicle", "Speed Utility Version"],
 
   /* ---------- Wynalazki ---------- */
   ["Wynalazki", "Kto skonstruował praktyczną żarówkę (komercyjną)?", "Thomas Edison", "Nikola Tesla", "Alexander Bell", "James Watt"],
@@ -158,6 +248,12 @@ window.PYTANIA_55S = [
   ["Wynalazki", "Jaki wynalazek braci Wright zmienił transport w 1903 roku?", "Samolot", "Samochód", "Parowóz", "Rower"],
   ["Wynalazki", "Kto jest uznawany za twórcę World Wide Web?", "Tim Berners-Lee", "Bill Gates", "Steve Jobs", "Mark Zuckerberg"],
   ["Wynalazki", "Jaki lek odkrył Alexander Fleming?", "Penicylinę", "Insulinę", "Aspirynę", "Morfinę"],
+  ["Wynalazki", "Kto wynalazł alfabet dla niewidomych?", "Louis Braille", "Samuel Morse", "Alexander Bell", "Thomas Edison"],
+  ["Wynalazki", "Co wynalazł Guglielmo Marconi (wczesne systemy)?", "Radio", "Kompas", "Teleskop", "Mikroskop"],
+  ["Wynalazki", "Kto skonstruował pierwszy udany lot samolotem silnikowym (1903)?", "Bracia Wright", "Bracia Lumière", "Karl Benz", "Nikola Tesla"],
+  ["Wynalazki", "Do czego służy tranzystor?", "Do wzmacniania/przełączania sygnałów", "Do magazynowania wody", "Do pomiaru wiatru", "Do chłodzenia cieczą"],
+  ["Wynalazki", "Kto wynalazł dynamit?", "Alfred Nobel", "Marie Curie", "Antoine Lavoisier", "Michael Faraday"],
+  ["Wynalazki", "Co oznacza skrót QR w kodzie QR?", "Quick Response", "Quality Read", "Quantum Ratio", "Queue Reset"],
 
   /* ---------- Rekordy ---------- */
   ["Rekordy", "Ile wzrostu miał najwyższy człowiek w historii, Robert Wadlow?", "Około 272 cm", "Około 245 cm", "Około 295 cm", "Około 310 cm"],
@@ -168,6 +264,12 @@ window.PYTANIA_55S = [
   ["Rekordy", "Który ptak ma największą rozpiętość skrzydeł?", "Albatros wędrowny", "Kondor", "Orzeł przedni", "Pelikan"],
   ["Rekordy", "Które państwo jest najmniejsze na świecie?", "Watykan", "Monako", "San Marino", "Liechtenstein"],
   ["Rekordy", "Kto jako pierwszy (z Szerpą Tenzingiem) stanął na Mount Everest w 1953 roku?", "Edmund Hillary", "Reinhold Messner", "Jerzy Kukuczka", "Neil Armstrong"],
+  ["Rekordy", "Który kraj ma najdłuższą linię brzegową na świecie?", "Kanada", "Indonezja", "Rosja", "Norwegia"],
+  ["Rekordy", "Jaki jest najzimniejszy stale zamieszkany region na Ziemi?", "Jakucja / Syberia (np. Ojmiakon)", "Sahara", "Andaluzja", "Bawaria"],
+  ["Rekordy", "Które zwierzę lądowe ma najgrubszą skórę?", "Nosorożec / słoń", "Koń", "Jeleń", "Wilk"],
+  ["Rekordy", "Która rzeka ma największy przepływ wody na świecie?", "Amazonka", "Nil", "Jangcy", "Missisipi"],
+  ["Rekordy", "Który kraj ma najwięcej stref czasowych (wliczając terytoria)?", "Francja", "USA", "Rosja", "Wielka Brytania"],
+  ["Rekordy", "Jak nazywa się najdłuższy tunel kolejowy świata (w Europie)?", "Tunel bazowy Świętego Gotarda", "Eurotunel", "Tunel Seikan", "Tunel Lötschberg"],
 
   /* ---------- Prawo ---------- */
   ["Prawo", "Od ilu lat w Polsce wydaje się prawo jazdy kategorii B?", "Od 18", "Od 16", "Od 17", "Od 21"],
@@ -178,6 +280,12 @@ window.PYTANIA_55S = [
   ["Prawo", "Ilu posłów liczy Sejm RP?", "460", "100", "560", "360"],
   ["Prawo", "Jaki numer alarmowy działa w całej Unii Europejskiej?", "112", "911", "999", "997"],
   ["Prawo", "Który sąd rozpatruje w Polsce w pierwszej instancji sprawy o rozwód?", "Sąd okręgowy", "Sąd rejonowy", "Sąd apelacyjny", "Sąd Najwyższy"],
+  ["Prawo", "Jak nazywa się organ uchwalający ustawy w Polsce?", "Sejm i Senat (Parlament)", "Rząd", "Sąd Najwyższy", "KRRiT"],
+  ["Prawo", "Co oznacza skrót KRS?", "Krajowy Rejestr Sądowy", "Komisja Rynku Skarbowego", "Kodeks Ruchu Samochodowego", "Kasa Rolnicza"],
+  ["Prawo", "Jak nazywa się pismo wszczynające sprawę cywilną?", "Pozew", "Akt oskarżenia", "Wniosek o upadłość", "Decyzja"],
+  ["Prawo", "Ile lat wynosi standardowy termin przedawnienia roszczeń majątkowych w Polsce (ogólnie)?", "6 lat (lub 3 dla firm)", "1 rok", "20 lat", "50 lat"],
+  ["Prawo", "Kto powołuje Prezesa Rady Ministrów w Polsce?", "Prezydent RP (po procedurze sejmowej)", "Marszałek Senatu", "Rzecznik Praw Obywatelskich", "Wojewoda"],
+  ["Prawo", "Co to jest vacatio legis?", "Okres między ogłoszeniem a wejściem ustawy", "Wyrok zaoczny", "Rodzaj apelacji", "Immunitet"],
 
   /* ---------- Muzyka ---------- */
   ["Muzyka", "Który zespół nagrał „Bohemian Rhapsody”?", "Queen", "The Beatles", "Pink Floyd", "ABBA"],
@@ -188,6 +296,12 @@ window.PYTANIA_55S = [
   ["Muzyka", "Kto wygrał dla Polski Eurowizję Junior w 2019 roku?", "Viki Gabor", "Roksana Węgiel", "Sanah", "Margaret"],
   ["Muzyka", "Jak nazywa się nuta o długości połowy całej nuty?", "Półnuta", "Ćwierćnuta", "Ósemka", "Szesnastka"],
   ["Muzyka", "Z jakiego kraju pochodzi zespół ABBA?", "Ze Szwecji", "Z Norwegii", "Z Danii", "Z Finlandii"],
+  ["Muzyka", "Kto skomponował „Cztery pory roku”?", "Antonio Vivaldi", "Johann Sebastian Bach", "Wolfgang Amadeus Mozart", "Ludwig van Beethoven"],
+  ["Muzyka", "Ile linii ma pięciolinia?", "5", "4", "6", "7"],
+  ["Muzyka", "Który zespół nagrał „Smells Like Teen Spirit”?", "Nirvana", "Pearl Jam", "Soundgarden", "Metallica"],
+  ["Muzyka", "Jak nazywa się instrument dęty drewniany z pojedynczym stroikiem?", "Klarnet", "Trąbka", "Puzon", "Tympan"],
+  ["Muzyka", "Kto był liderem zespołu The Doors?", "Jim Morrison", "Mick Jagger", "David Bowie", "Kurt Cobain"],
+  ["Muzyka", "Co oznacza termin „piano” (p) w nutach?", "Cicho", "Głośno", "Szybko", "Wolno"],
 
   /* ---------- Kuchnia ---------- */
   ["Kuchnia", "Jaki zielony liść jest klasycznym dodatkiem do pizzy Margherita?", "Bazylia", "Mięta", "Pietruszka", "Szpinak"],
@@ -198,5 +312,11 @@ window.PYTANIA_55S = [
   ["Kuchnia", "Jak nazywają się pierogi z serem i ziemniakami?", "Ruskie", "Litewskie", "Leniwe", "Włoskie"],
   ["Kuchnia", "Ile mniej więcej gotuje się jajko na twardo?", "Około 10 minut", "Około 3 minut", "Około 20 minut", "Około 30 minut"],
   ["Kuchnia", "Jaka przyprawa jest jedną z najdroższych na świecie?", "Szafran", "Pieprz czarny", "Cynamon", "Papryka"],
+  ["Kuchnia", "Z jakiego kraju pochodzi ser mozzarella (tradycyjnie)?", "Z Włoch", "Z Francji", "Z Hiszpanii", "Z Belgii"],
+  ["Kuchnia", "Jaki składnik jest bazą klasycznego sosu beszamelowego?", "Masło, mąka i mleko", "Oliwa i czosnek", "Pomidory i bazylia", "Śmietana i chrzan"],
+  ["Kuchnia", "Jak nazywa się gruzińskie danie z ciasta i sera?", "Chaczapuri", "Baklava", "Falafel", "Burek"],
+  ["Kuchnia", "Z jakiego zboża robi się tradycyjny kuskus?", "Z pszenicy durum (semoliny)", "Z kukurydzy", "Z owsa", "Z żyta"],
+  ["Kuchnia", "Jak nazywa się japoński ocet używany do ryżu na sushi?", "Ocet ryżowy", "Ocet jabłkowy", "Ocet winny", "Ocet spirytusowy"],
+  ["Kuchnia", "Który orzech jest używany do produkcji marcepanu?", "Migdał", "Orzech włoski", "Nerkowiec", "Pekan"]
 
 ];
