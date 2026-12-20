@@ -1342,8 +1342,8 @@ body.gxfs main{z-index:90}
   <nav><a href="/55info">/55info</a><a href="/55tools">/55tools</a><a href="/km">/km</a><a href="/55bot">/55bot</a><a href="/55nowy">/55nowy</a><a href="55info/feed.xml">RSS</a></nav>
 </div></footer>
 
-<script src="pytania55.js"></script>
-<script src="pytania-dnia.js"></script>
+<script>/* pytania zawsze świeże: nowy adres co 5 min omija cache przeglądarki i Cloudflare */
+(function(){var v=Math.floor(Date.now()/300000);["pytania55.js","pytania-dnia.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>')})})();</script>
 <script src="sklep55.js"></script>
 <script src="sklep55-tla.js"></script>
 <script src="sklep55-glowa.js"></script>
