@@ -1,5 +1,81 @@
 [
   {
+    "id": "7b08defc",
+    "date": "2026-12-21",
+    "analyzed_at": "2026-12-21T15:38:47+01:00",
+    "model": "gemini-3.5-flash-lite + recenzja: qwen/qwen3.8-27b",
+    "grounded": true,
+    "percent": 90,
+    "score": 9,
+    "scores": {
+      "facts": 9,
+      "headline": 10,
+      "sources": 8
+    },
+    "tags": [
+      "polityka",
+      "wypowiedź"
+    ],
+    "source_name": "Onet",
+    "source_url": "https://wiadomosci.onet.pl/kraj/radoslaw-sikorski-reaguje-na-slowa-karola-nawrockiego-laskawca/gfdpmjx",
+    "original_title": "Radosław Sikorski reaguje na słowa Karola Nawrockiego. \"Łaskawca\"",
+    "title": "Weryfikacja wypowiedzi Karola Nawrockiego i reakcji Radosława Sikorskiego w sprawie UE",
+    "summary": "Analiza artykułu dotyczącego wypowiedzi Karola Nawrockiego na temat Unii Europejskiej oraz krótkiej reakcji ministra Radosława Sikorskiego. Tekst poprawnie przytacza cytaty, lecz pomija szerszy kontekst polityczny debaty.",
+    "claims": "Artykuł twierdzi, że Karol Nawrocki w wywiadzie stwierdził, iż rozmowa o wyjściu z UE nie jest obecnie potrzebna, dystansując się jednocześnie od idei centralizacji wspólnoty. W reakcji na te słowa szef MSZ Radosław Sikorski opublikował dwuzdaniowy wpis o treści: \"Jeszcze nie teraz. Łaskawca\".",
+    "analysis": "Przeprowadzona weryfikacja wykazała, że większość przytoczonych w artykule stwierdzeń jest zgodna z faktami i ma potwierdzenie w opublikowanych wywiadach oraz wpisach polityków w mediach społecznościowych. Sformułowania przypisane Karolowi Nawrocki oraz dosłowna treść odpowiedzi Radosława Sikorskiego zostały zacytowane poprawnie. Główne zastrzeżenie dotyczy jednak braku szerszego kontekstu wokół wypowiedzi, na co wskazują notatki z researchu.\n\nMateriał pomija istotne tło wypowiedzi, takie jak wcześniejsze słowa Jarosława Kaczyńskiego z Krynica Forum 2026, które stały się bezpośrednim punktem wyjścia do dyskusji o relacjach z Unią Europejską. Ograniczenie narracji wyłącznie do wymiany zdań między dwoma politykami bez szerszego wyjaśnienia tła debat o reformie unijnej sprawia, że czytelnik otrzymuje wybiórczy obraz sytuacji. Nie zastosowano tu jednak typowych technik manipulacji takich jak fałszywa alternatywa, lecz raczej uproszczenie i pominięcie istotnych okoliczności.\n\nNagłówek artykułu jest rzetelny i nie ma znamion clickbaitu, ponieważ precyzyjnie informuje o reakcji Radosława Sikorskiego na wypowiedź Karola Nawrockiego i przytacza kluczowe słowo. Jakość źródeł wykorzystanych w pierwotnym materiale jest wysoka, jednak brak odniesień do pełnej transkrypcji wywiadu czy szerszej debaty publicznej obniża wartość informacyjną całego tekstu pod względem publicystycznym.",
+    "verdict": "Artykuł w sposób rzetelny i zgodny z faktami relacjonuje wypowiedzi polityków, jednak jego wadą jest pominięcie szerszego kontekstu debaty o Unii Europejskiej. Ocena całościowa wypada pozytywnie pod względem cytatów, lecz z zastrzeżeniem co do kompletności informacji.",
+    "references": [
+      {
+        "title": "pl.euronews.com",
+        "url": "https://pl.euronews.com/2026/10/29/burza-po-slowach-kaczynskiego-o-wyjsciu-polski-z-unii-europejskiej-o-taka-stawke-toczy-sie"
+      },
+      {
+        "title": "polityka.co.pl",
+        "url": "https://www.polityka.co.pl/kaczynski-mowil-o-reformie-unii-tusk-chodzi-o-negocjacje-w-sprawie-wyjscia-polski-43506770.html"
+      },
+      {
+        "title": "wprost.pl",
+        "url": "https://www.wprost.pl/kraj/12530833/nawrocki-o-pociskach-rosji-relacjach-z-usa-i-wyjsciu-polski-z-ue-nie-popiera-polexitu.html"
+      },
+      {
+        "title": "tvn24.pl",
+        "url": "https://tvn24.pl/polska/jaroslaw-kaczynski-w-krynicy-prezes-pis-o-metodach-na-zmiany-w-ue-w-tym-o-rokowaniach-ws-wyjscia-z-unii-st9311218"
+      },
+      {
+        "title": "wprost.pl",
+        "url": "https://www.wprost.pl/kraj/12485596/jaroslaw-kaczynski-kontra-donald-tusk-w-tle-sprawa-polski-w-ue.html"
+      },
+      {
+        "title": "polskieradio.pl",
+        "url": "https://www.polskieradio.pl/395/7784/artykul/3747248,update-polish-politicians-clash-after-opposition-leader-raises-prospect-of-eu-exit-talks"
+      }
+    ],
+    "wiki": [
+      {
+        "name": "Karol Nawrocki",
+        "url": "https://pl.wikipedia.org/wiki/Karol_Nawrocki",
+        "image": "img/3213866.jpg",
+        "image_page": "https://commons.wikimedia.org/wiki/File:Karol_Nawrocki_i_Roberta_Metsola_(2026)_(cropped_%26_flipped).jpg",
+        "credit": "Daina LE LARDIC, CC BY-SA 4.0 (Wikimedia Commons)"
+      },
+      {
+        "name": "Radosław Sikorski",
+        "url": "https://pl.wikipedia.org/wiki/Rados%C5%82aw_Sikorski",
+        "image": "img/180103.jpg",
+        "image_page": "https://commons.wikimedia.org/wiki/File:Min._Rados%C5%82aw_Sikorski_2024_(cropped).jpg",
+        "credit": "Ministry of Foreign Affairs of Poland, CC BY 3.0 pl (Wikimedia Commons)"
+      },
+      {
+        "name": "Unia Europejska",
+        "url": "https://pl.wikipedia.org/wiki/Unia_Europejska",
+        "image": "img/6433.png",
+        "image_page": "https://commons.wikimedia.org/wiki/File:Global_European_Union.svg",
+        "credit": "S. Solberg J., CC BY 3.0 (Wikimedia Commons)"
+      }
+    ],
+    "image": "img/3213866.jpg"
+  },
+  {
     "id": "aebd3b6a",
     "date": "2026-12-20",
     "analyzed_at": "2026-12-20T05:06:00+01:00",
