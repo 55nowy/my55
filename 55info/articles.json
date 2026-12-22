@@ -1,5 +1,81 @@
 [
   {
+    "id": "05591e73",
+    "date": "2026-12-22",
+    "analyzed_at": "2026-12-22T14:42:36+01:00",
+    "model": "gemini-3.5-flash-lite + recenzja: openai/gpt-oss-120b",
+    "grounded": true,
+    "percent": 98,
+    "score": 10,
+    "scores": {
+      "facts": 10,
+      "headline": 10,
+      "sources": 9
+    },
+    "tags": [
+      "tech",
+      "manipulacja"
+    ],
+    "source_name": "Niebezpiecznik",
+    "source_url": "https://niebezpiecznik.pl/post/ukraincy-zbombardowali-serwerownie-yandex-jaki-to-ma-wplyw-na-ruskie-boty/",
+    "original_title": "[AKTUALIZACJA] Ukraińcy zbombardowali serwerownie Yandex. Jaki to ma wpływ na “ruskie boty”?",
+    "title": "Analiza doniesień o wpływie ataków na data-centra Yandex na rosyjskie boty",
+    "summary": "Artykuł serwisu Niebezpiecznik weryfikuje popularne doniesienia o rzekomym zaniku rosyjskich botów w internecie po ukraińskich atakach na serwerownie Yandex. Wykazuje, że popularny wykres pochodził z narzędzi sztucznej inteligencji, a spadek w danych Cloudflare dotyczył jedynie crawlerów.",
+    "claims": "Artykuł twierdzi, że ukraińskie ataki na data-centra Yandex spowodowały jedynie zniknięcie ruchu technicznego, a nie zautomatyzowanych kont dezinformacyjnych w mediach społecznościowych. Wskazuje również, że udostępniany przez polityków wykres o nagłym spadku aktywności botów został wygenerowany przez sztuczną inteligencję.",
+    "analysis": "Autorzy tekstu poddają rzetelnej weryfikacji doniesienia powielane w mediach społecznościowych, w tym przez europejskich polityków, na temat domniemanego załamania się rosyjskich operacji informacyjnych po zniszczeniu serwerowni firmy Yandex. W analizie słusznie zauważono, że pojęcie „bot traffic” w statystykach firm zajmujących się bezpieczeństwem sieci odnosi się do automatycznych żądań technicznych i crawlerów, a nie do kont trolli na platformach społecznościowych. Wykazano również, że kluczowy dla tej narracji wykres był grafiką wygenerowaną przez użytkownika platformy Threads, co potwierdziły późniejsze śledztwa dziennikarskie i zaprzeczenia ze strony niezależnych instytutów badawczych.\n\nJednocześnie materiał obnaża mechanizm powszechnego powielania niezweryfikowanych treści przez osoby publiczne, które mylą zjawiska techniczne z kampaniami dezinformacyjnymi. Artykuł trafnie wskazuje na brak twardych danych empirycznych potwierdzających długofalowy spadek aktywności sieci propagandowych, konfrontując to z odosobnionymi deklaracjami przedstawicieli państwowych, które nie zostały poparte upublicznionymi raportami. Dzięki temu czytelnik otrzymuje uporządkowany obraz sytuacji, wolny od sensacyjnej retoryki.\n\nChoć artykuł w dużej mierze skupia się na demistyfikacji mitu, warto zauważyć, że jego konstrukcja służy również celom promocyjnym własnych usług szkoleniowych serwisu. Nie wpływa to jednak negatywnie na merytoryczną wartość samej weryfikacji faktów, która opiera się na spójnych danych technicznych oraz wypowiedziach ekspertów zajmujących się cyberbezpieczeństwem i badaniem dezinformacji w Europie.",
+    "verdict": "Artykuł w sposób rzetelny i poparty faktami weryfikuje popularny mit o zniknięciu rosyjskich botów po atakach na Yandex. Prawidłowo obala fałszywą grafikę wygenerowaną przez AI oraz wyjaśnia różnice w definicjach ruchu sieciowego.",
+    "references": [
+      {
+        "title": "bbc.com",
+        "url": "https://www.bbc.com/news/articles/cw0k0g57mk3zo"
+      },
+      {
+        "title": "therecord.media",
+        "url": "https://therecord.media/ukraine-strikes-third-yandex-data-center"
+      },
+      {
+        "title": "reuters.com",
+        "url": "https://www.reuters.com/5f374b32b07b/world/drones-hit-yandex-data-centre-first-major-attack-russian-data-hub-2026-10-08/"
+      },
+      {
+        "title": "osw.waw.pl",
+        "url": "https://www.osw.waw.pl/en/publikacje/analyses/2026-10-19/data-centres-russia-consequences-ukrainian-drone-strikes"
+      },
+      {
+        "title": "bbc.com",
+        "url": "https://www.bbc.com/news/articles/c68xzqqn4ekro"
+      },
+      {
+        "title": "apnews.com",
+        "url": "https://apnews.com/article/russia-ukraine-war-data-yandex-ai-digital-2886cb306264b9429bd317bde4bf01fa"
+      }
+    ],
+    "wiki": [
+      {
+        "name": "Yandex",
+        "url": "https://pl.wikipedia.org/wiki/Yandex",
+        "image": "img/174011.jpg",
+        "image_page": "https://commons.wikimedia.org/wiki/File:Yandex_main_office.jpg",
+        "credit": "WikiFido, CC BY-SA 4.0 (Wikimedia Commons)"
+      },
+      {
+        "name": "Tomáš Zdechovský",
+        "url": "https://pl.wikipedia.org/wiki/Tom%C3%A1%C5%A1_Zdechovsk%C3%BD",
+        "image": "img/3177725.jpg",
+        "image_page": "https://commons.wikimedia.org/wiki/File:1718798537845_20240618_ZDECHOVSKY_Tomas_CZ_005.jpg",
+        "credit": "European Union 2024 - Source : EP, European Parliament (Wikimedia Commons)"
+      },
+      {
+        "name": "Tomasz Siemoniak",
+        "url": "https://pl.wikipedia.org/wiki/Tomasz_Siemoniak",
+        "image": "img/1239540.png",
+        "image_page": "https://commons.wikimedia.org/wiki/File:Tomasz_Siemoniak_2024_cropped.png",
+        "credit": "Ministry of the Interior and Administration of Poland, CC BY 3.0 pl (Wikimedia Commons)"
+      }
+    ],
+    "image": "img/174011.jpg"
+  },
+  {
     "id": "7b08defc",
     "date": "2026-12-21",
     "analyzed_at": "2026-12-21T15:38:47+01:00",
