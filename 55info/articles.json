@@ -1,5 +1,71 @@
 [
   {
+    "id": "2e68a0a1",
+    "date": "2026-12-22",
+    "analyzed_at": "2026-12-22T23:55:40+01:00",
+    "model": "qwen/qwen3.8-27b + recenzja: openai/gpt-oss-20b",
+    "grounded": true,
+    "percent": 80,
+    "score": 8,
+    "scores": {
+      "facts": 8,
+      "headline": 7,
+      "sources": 9
+    },
+    "tags": [
+      "polityka",
+      "trend"
+    ],
+    "source_name": "TVN24",
+    "source_url": "https://tvn24.pl/krakow/policjanci-z-krakowa-odznaczeni-starszy-posterunkowy-jakub-kulik-i-starszy-posterunkowy-artur-moranski-pojawili-sie-w-warszawie-st9401517",
+    "original_title": "Bohaterowie z Krakowa z rękami na temblakach odebrali odznaczenia",
+    "title": "55info: Weryfikacja odznaczeń policjantów z Krakowa – fakty i drobne nieścisłości w artykule TVN24",
+    "summary": "Artykul TVN24 poprawnie opisuje odznaczenie policjantów Jakuba Kulika i Artura Moranski przez ministra Kierwińskiego w KGP. Znajdują się w nim jednak błędy dotyczące daty wydarzenia oraz nieprecyzyjne sformułowania dotyczące stanu zdrowia funkcjonariuszy.",
+    "claims": "Artykuł twierdzi, że minister Marcin Kierwiński odznaczył w Komendzie Głównej Policji starszych posterunkowych Jakuba Kulika i Artura Moranski medalem im. Andrzeja Struja oraz Złotą Odznaką „Zasłużony Policjant”. Tekst opisuje również tło zdarzenia, tj. atak w Krakowie w listopadzie, w którym zginęło 6 osób, a policjanci zostali ciężko ranni i przechodzą rehabilitację.",
+    "analysis": "Główne fakty przedstawione w artykule są zgodne z oficjalnymi komunikatami Ministerstwa Spraw Wewnętrznych i Administracji oraz relacjami medialnymi. Potwierdzone jest, że minister Marcin Kierwiński wręczył odznaczenia w Komendzie Głównej Policji, a obaj funkcjonariusze otrzymali zarówno Medal im. Podkomisarza Policji Andrzeja Struja, jak i Złotą Odznakę „Zasłużony Policjant”. Opis przebiegu ataku w Krakowie (liczba ofiar, data śmierci sprawcy) również koresponduje z danymi z raportów Polskiego Radia i PAP.\n\nW tekście pojawiają się jednak istotne nieścisłości. Po pierwsze, artykuł datuje wydarzenie na „wtorek”, podczas gdy 7 listopada 2026 roku przypada na środę. Jest to błąd faktograficzny, który może wprowadzać czytelnika w błąd co do dokładnego terminu uroczystości. Po drugie, tytuł artykułu używa sformułowania „z rękami na temblakach”, co jest stylistycznie niepoprawne i lekko sensacyjne, choć nie stanowi fałszu merytorycznego, jeśli potraktujemy to jako metaforę opóźnionych ruchów kończyn w trakcie rehabilitacji. W treści artykułu poprawnie zaznaczono, że policjanci są na etapie rehabilitacji, co koryguje ewentualne wrażenie pełnego powrotu do zdrowia sugerowane nagłówkiem.\n\nArtykuł pomija pewne kontekstowe szczegóły, takie jak fakt, że odznaczenia wręczono w ramach uroczystości z okazji Święta Policji, oraz konkretne różnice w charakterze ran obu funkcjonariuszy (jeden doznał rany postrzałowej, drugi bardzo ciężkiej). Mimo tych pominięć, ogólny przekaz jest rzetelny. Brak jest tu manipulacji typu „wyrwanie z kontekstu” czy „fałszywa alternatywa”; błędy mają charakter redakcyjny (data) i stylistyczny (nagłówek), a nie merytorycznego zniekształcenia faktów głównych.",
+    "verdict": "Artykuł jest w dużej mierze zgodny z faktami, ale zawiera błąd w dniu tygodnia oraz lekko sensacyjny, nieprecyzyjny nagłówek. Ocena pozytywna z zastrzeżeniem drobnych nieścisłości redakcyjnych.",
+    "references": [
+      {
+        "title": "hit.policja.gov.pl",
+        "url": "https://hit.policja.gov.pl/hit/aktualnosci/285371,Bohaterowie-z-Krakowa-odznaczeni-w-KGP.html"
+      },
+      {
+        "title": "dts24.pl",
+        "url": "https://www.dts24.pl/news/artur-moranski-jakub-kulik-odznaczenia-kgp"
+      },
+      {
+        "title": "dorzeczy.pl",
+        "url": "https://dorzeczy.pl/kraj/991200/moranski-i-kulik-odznaczeni-policja-ma-propozycje-dla-bohaterow-z-krakowa.html"
+      },
+      {
+        "title": "gazetakrakowska.pl",
+        "url": "https://gazetakrakowska.pl/bohaterscy-policjanci-z-krakowa-jakub-kulik-i-artur-moranski-uhonorowani-wysokim-odznaczeniem-przez-ministra-w-komendzie-glownej-policji/ar/c1p2-29634769"
+      },
+      {
+        "title": "rmf24.pl",
+        "url": "https://www.rmf24.pl/fakty/polska/news-bohaterscy-policjanci-z-krakowa-odznaczeni-medalem-mamy-juz-,nIdn,1031406"
+      },
+      {
+        "title": "rdn.pl",
+        "url": "https://rdn.pl/490747/artur-moranski-z-powroznika-i-jakub-kulik-odznaczeni-za-odwage-policjanci-zatrzymali-zamachowca-z-krakowa/"
+      }
+    ],
+    "wiki": [
+      {
+        "name": "Marcin Kierwiński",
+        "url": "https://pl.wikipedia.org/wiki/Marcin_Kierwi%C5%84ski",
+        "image": "img/2313020.jpg",
+        "image_page": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Marcin_Kierwi%C5%84ski_(cropped_2).jpg",
+        "credit": "© European Union 2024 - Source : EP, European Parliament (Wikimedia Commons)"
+      },
+      {
+        "name": "Jakub Kulik",
+        "url": "https://pl.wikipedia.org/wiki/Jakub_Kulik"
+      }
+    ],
+    "image": "img/2313020.jpg"
+  },
+  {
     "id": "05591e73",
     "date": "2026-12-22",
     "analyzed_at": "2026-12-22T14:42:36+01:00",

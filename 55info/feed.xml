@@ -6,7 +6,14 @@
     <atom:link href="https://my55.pl/55info/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Najnowsze analizy 55info: fakty, clickbait i wypowiedzi polityków pod lupą.</description>
     <language>pl</language>
-    <lastBuildDate>Tue, 22 Dec 2026 13:42:38 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 22:55:41 +0000</lastBuildDate>
+    <item>
+      <title>[80%] 55info: Weryfikacja odznaczeń policjantów z Krakowa – fakty i drobne nieścisłości w artykule TVN24</title>
+      <link>https://my55.pl/55info/a/2e68a0a1/</link>
+      <guid isPermaLink="true">https://my55.pl/55info/a/2e68a0a1/</guid>
+      <pubDate>Tue, 22 Dec 2026 23:55:40 +0100</pubDate>
+      <description>Artykul TVN24 poprawnie opisuje odznaczenie policjantów Jakuba Kulika i Artura Moranski przez ministra Kierwińskiego w KGP. Znajdują się w nim jednak błędy dotyczące daty wydarzenia oraz nieprecyzyjne sformułowania dotyczące stanu zdrowia funkcjonariuszy.</description>
+    </item>
     <item>
       <title>[98%] Analiza doniesień o wpływie ataków na data-centra Yandex na rosyjskie boty</title>
       <link>https://my55.pl/55info/a/05591e73/</link>
