@@ -3,18 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gry — my55.pl</title>
-<meta name="description" content="Kadencja: codzienny symulator władzy na my55.pl.">
+<title>Gry</title>
+<meta name="description" content="Zagraj w dopracowane gry.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://my55.pl/gry">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="my55.pl">
 <meta property="og:locale" content="pl_PL">
-<meta property="og:title" content="Gry — my55.pl">
-<meta property="og:description" content="Kadencja: codzienny symulator władzy na my55.pl.">
+<meta property="og:title" content="Gry">
+<meta property="og:description" content="Zagraj w dopracowane gry.">
 <meta property="og:url" content="https://my55.pl/gry">
-<meta property="og:image" content="https://my55.pl/my55-og.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://my55.pl/gry-og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gry na my55.pl">
+<meta name="twitter:image" content="https://my55.pl/gry-og.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/my55-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,6 +124,32 @@ document.addEventListener("click",e=>{if(!$("#a11yp").hidden&&!e.target.closest(
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#a11yp").hidden){$("#a11yp").hidden=true;$("#a11y").setAttribute("aria-expanded","false");$("#a11y").focus()}});
 aApply();
 document.querySelectorAll(".item").forEach(c=>c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")});
+</script>
+<script>
+// === animowany tytuł karty ===
+(() => {
+  const base = 'Gry', tail = ' · my55.pl';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let n = 0, dir = 1, timer;
+  function step() {
+    n += dir;
+    document.title = base + tail.slice(0, n);
+    let wait = dir > 0 ? 95 : 55;
+    if (n === tail.length) { dir = -1; wait = 3200; }
+    else if (n === 0) { dir = 1; wait = 4500; }
+    timer = setTimeout(step, wait);
+  }
+  function sync() {
+    clearTimeout(timer);
+    n = 0; dir = 1;
+    // w tle przeglądarka spowalnia timery, więc tytuł stoi w miejscu
+    if (document.hidden || calm) { document.title = base + tail; return; }
+    document.title = base;
+    timer = setTimeout(step, 2000);
+  }
+  document.addEventListener('visibilitychange', sync);
+  sync();
+})();
 </script>
 </body>
 </html>
