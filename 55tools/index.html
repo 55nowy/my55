@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>55tools — symbole, czcionki, emoji i narzędzia | my55.pl</title>
+<title>55tools</title>
+<meta name="theme-color" content="#050507">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="my55">
+<meta property="og:title" content="55tools">
+<meta property="og:description" content="Symbole, czcionki, emoji i sprytne narzędzia w jednej, eleganckiej przestrzeni. Jedno kliknięcie i gotowe.">
+<meta property="og:image" content="https://my55.pl/55tools-og.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="55tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="55tools">
+<meta name="twitter:description" content="Symbole, czcionki, emoji i sprytne narzędzia w jednej, eleganckiej przestrzeni. Jedno kliknięcie i gotowe.">
+<meta name="twitter:image" content="https://my55.pl/55tools-og.png?v=1">
 <meta name="description" content="Symbole, czcionki, emoji i sprytne narzędzia w jednej, eleganckiej przestrzeni. Jedno kliknięcie i gotowe.">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -1200,9 +1214,30 @@ $("#qpng").onclick=()=>{if(!QRM){toast("Najpierw wpisz treść");return}const {q
   for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+m)*px,(r+m)*px,px,px);c.toBlob(b=>dl(URL.createObjectURL(b),"qr.png"))};
 
 // ===== v4 =====
-(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const w="55tools",f=[];
-  for(let i=1;i<=w.length;i++)f.push(w.slice(0,i)+"▌");for(let i=0;i<4;i++)f.push(w+(i%2?"▌":" "));for(let i=w.length-1;i>0;i--)f.push(w.slice(0,i)+"▌");
-  let k=0;setInterval(()=>{document.title=f[k++%f.length]},320)})();
+// === animowany tytuł karty ===
+(() => {
+  const base = '55tools', tail = ' · my55.pl';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let n = 0, dir = 1, timer;
+  function step() {
+    n += dir;
+    document.title = base + tail.slice(0, n);
+    let wait = dir > 0 ? 95 : 55;
+    if (n === tail.length) { dir = -1; wait = 3200; }
+    else if (n === 0) { dir = 1; wait = 4500; }
+    timer = setTimeout(step, wait);
+  }
+  function sync() {
+    clearTimeout(timer);
+    n = 0; dir = 1;
+    // w tle przeglądarka spowalnia timery, więc tytuł stoi w miejscu
+    if (document.hidden || calm) { document.title = base + tail; return; }
+    document.title = base;
+    timer = setTimeout(step, 2000);
+  }
+  document.addEventListener('visibilitychange', sync);
+  sync();
+})();
 
 // losowe liczby / MC / miejsce / testy / hub  (v5)
 const rf=()=>{const x=new Uint32Array(2);crypto.getRandomValues(x);return(x[0]*2097152+(x[1]>>>11))/9007199254740992};
