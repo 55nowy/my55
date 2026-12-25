@@ -328,6 +328,7 @@
   .combo, .combo.show, #streakPill { display:none; }
   #turnPill { margin-left:auto; }
   .app:has(#screenGame.active) #navCal { display:none; }
+  .cal-back { width:100%; min-height:46px; margin-bottom:12px; border-radius:999px; border:1px solid #ff1010; background:var(--tile); color:var(--txt); font:700 14px system-ui,sans-serif; cursor:pointer; }
   .chart svg { height:140px; }
   .countdown { text-align:center; font-size:12px; color:var(--mut); }
   .countdown b { color:#ff1010; font-size:14px; font-variant-numeric:tabular-nums; }
@@ -562,6 +563,12 @@
 #drawer{position:fixed;inset:0;z-index:950;background:rgba(0,0,0,.6);animation:fade .25s}
 #drawer[hidden],#drawer [hidden]{display:none}
 #drawer nav{position:absolute;top:0;right:0;bottom:0;width:min(300px,86%);overflow:auto;display:flex;flex-direction:column;gap:8px;padding:18px;background:var(--surf);color:var(--txt);border-left:1px solid var(--line);animation:slideIn .35s cubic-bezier(.16,1,.3,1)}
+.logo-kad{display:block;flex:none;width:auto;height:.75em}
+.menu-hero h1 .logo-kad{width:100%;height:auto;max-width:7.2em}
+#drawer .drawer-foot{margin-top:auto;padding-top:16px;display:grid;gap:6px;text-align:center;font-size:12px;line-height:1.45;color:var(--mut)}
+#drawer nav .drawer-foot a{display:inline;min-height:0;padding:0;border:0;background:none;font:inherit;color:var(--txt)}
+#drawer nav .drawer-foot a[href]{text-decoration:underline}
+#drawer .drawer-foot span{font-size:11px}
 #drawer header{display:flex;justify-content:space-between;align-items:center;font:800 20px Sora,system-ui,sans-serif}
 #drawer nav :is(button,a){min-height:48px;flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--tile);color:var(--txt);font:600 14px system-ui,sans-serif;text-decoration:none;cursor:pointer}
 #drawer #drX{min-height:40px;width:40px;padding:0;justify-content:center}
@@ -601,7 +608,8 @@ body[data-m] .app .month{border-radius:22px;padding:10px}
 body[data-m] .app :is(.brand,.cat,.ideo b,.ideo span,.event p,.timer,.react em,.slide output){color:var(--txt)!important}
 body[data-m=special] .app .chart{--txt:#fff;--mut:#ddd;background:#171200!important}
 body[data-m=special] .tile .chg{background:#171200}
-body[data-m=special] .timer i{background:#171200}
+body[data-m=special] .timer div{background:rgba(23,18,0,.2)}
+body[data-m=special] .timer i{background:#171200;transition:width .1s linear}
 html[data-theme=high-contrast-dark]{--tile:#000;--surf:#000}
 html[data-theme=high-contrast-dark] :is(.choice,.tile,.event,.min-card){border-width:2px}
 html[data-theme=high-contrast-dark] #mood [data-m]:not([data-m=special]){filter:brightness(.6)}
@@ -626,15 +634,15 @@ html[data-theme=night] .prom button{background:#18294a;color:#d6e4f7}
   <header><h2>Poradnik</h2><button type="button" id="guideX" aria-label="Zamknij">✕</button></header>
   <nav class="gtabs" role="tablist"><button type="button" role="tab" data-g="0">Cel</button><button type="button" role="tab" data-g="1">Decyzje</button><button type="button" role="tab" data-g="2">Bonusy</button><button type="button" role="tab" data-g="3">Mandaty</button></nav>
   <div class="gbody">
-    <section data-p="0" hidden><p><b>Obietnice:</b> co 12 miesięcy wybierasz jedną. Dotrzymana daje +5% poparcia, złamana zabiera 20%.</p><p><b>Koniec roku:</b> po rozliczeniu obietnicy musisz mieć co najmniej 40% poparcia. Inaczej przegrywasz i nie złożysz nowej.</p><div class="goal"><div><b>0 mld</b><span>spłać cały dług</span></div><i>+</i><div><b>&gt;&nbsp;50%</b><span>miej poparcie</span></div></div><ul class=""><li><i>1</i><div><b>Czytaj</b>Co miesiąc dostajesz nową sprawę.</div></li><li><i>2</i><div><b>Decyduj</b>Każda decyzja zmienia dług i poparcie.</div></li><li><i>3</i><div><b>Wygraj</b>Oba warunki muszą być spełnione naraz. Spłacony dług bez większości? Grasz dalej.</div></li><li><i>!</i><div><b>Przegrana</b>Poparcie spada do 0% albo kończysz rok poniżej 40%.</div></li></ul></section>
+    <section data-p="0" hidden><p><b>Obietnice:</b> co 12 miesięcy wybierasz jedną. Dotrzymana daje +7% poparcia i −8 mld długu, złamana zabiera 9%.</p><p><b>Koniec roku:</b> po rozliczeniu obietnicy musisz mieć co najmniej 40% poparcia. Inaczej przegrywasz i nie złożysz nowej.</p><div class="goal"><div><b>0 mld</b><span>spłać cały dług</span></div><i>+</i><div><b>&gt;&nbsp;50%</b><span>miej poparcie</span></div></div><ul class=""><li><i>1</i><div><b>Czytaj</b>Co miesiąc dostajesz nową sprawę.</div></li><li><i>2</i><div><b>Decyduj</b>Każda decyzja zmienia dług i poparcie.</div></li><li><i>3</i><div><b>Wygraj</b>Oba warunki muszą być spełnione naraz. Spłacony dług bez większości? Grasz dalej.</div></li><li><i>!</i><div><b>Przegrana</b>Poparcie spada do 0%, dług sięga 220 mld albo kończysz rok poniżej 40%.</div></li></ul></section>
     <section data-p="1" hidden><ul class=""><li><i>☑</i><div><b>Wybór</b>Wskaż jedną z opcji. Skutki poznasz po decyzji.</div></li><li><i>🎚</i><div><b>Suwak · co 3. miesiąc</b>Sam ustawiasz wysokość podatku, podwyżek lub cięć.</div></li><li><i>🏛</i><div><b>Rada Ministrów · co 4. miesiąc</b>Po wyborze opcji wskazujesz ministra. On zmienia jej skutki. Nie dotyczy suwaka, pilnych i kryzysów.</div></li><li><i>⏱</i><div><b>Pilne · co 5. miesiąc</b>Masz 12 sekund. Milczenie też ma skutki.</div></li><li><i>🔥</i><div><b>Kryzys · poniżej 40%</b>Ekran robi się czerwony i mogą wypaść sprawy kryzysowe.</div></li></ul></section>
-    <section data-p="2" hidden><h3>Nagrody</h3><ul class="good"><li><i>+4%</i><div>za spłacenie 25%, 50% i 75% długu</div></li><li><i>+3%</i><div>popularna decyzja po co najmniej 2 cięciach</div></li><li><i>−6</i><div>mld długu po 3 miesiącach z poparciem od 60%</div></li></ul><h3>Kary</h3><ul class="bad"><li><i>−4%</i><div>od 3. z rzędu cięcia, które obniża poparcie</div></li><li><i>+4%</i><div>odsetki od długu co 6. miesiąc</div></li><li><i>×1,5</i><div>większe spadki poparcia w kryzysie</div></li><li><i>½</i><div>mniejsze zyski, gdy poparcie ma już 70%</div></li></ul></section>
-    <section data-p="3" hidden><p>Każdy dzień losuje jeden mandat:</p><ul class=""><li><i>🤝</i><div><b>Prosocjalny</b>Cięcia bardziej bolą.</div></li><li><i>📈</i><div><b>Wolny rynek</b>Mocne cięcia spłacają więcej.</div></li><li><i>🌱</i><div><b>Zielony kurs</b>Wydatki są tańsze.</div></li><li><i>📣</i><div><b>Głos ludu</b>Dobre decyzje dają więcej poparcia.</div></li></ul><h3>Seria dni</h3><p>Rośnie, gdy codziennie zagrasz dzisiejsze wyzwanie. Wygrana nie jest wymagana.</p></section>
+    <section data-p="2" hidden><h3>Nagrody</h3><ul class="good"><li><i>−2…−6</i><div>mld za serię reform: spłacasz dług 3+ miesiące z rzędu przy poparciu od 50%</div></li><li><i>+4%</i><div>za spłacenie 25%, 50% i 75% długu</div></li><li><i>+3%</i><div>popularna decyzja po co najmniej 2 cięciach</div></li><li><i>−6</i><div>mld długu po 3 miesiącach z poparciem od 60%</div></li></ul><h3>Kary</h3><ul class="bad"><li><i>−3%</i><div>od 3. z rzędu cięcia, które obniża poparcie</div></li><li><i>+4%</i><div>odsetki od długu co 6. miesiąc</div></li><li><i>×1,5</i><div>większe spadki poparcia w kryzysie</div></li><li><i>½</i><div>mniejsze zyski, gdy poparcie ma już 70%</div></li></ul></section>
+    <section data-p="3" hidden><p>Każdy dzień losuje jeden mandat:</p><ul class=""><li><i>🤝</i><div><b>Prosocjalny</b>Cięcia bardziej bolą, a dobre decyzje dają 1% więcej.</div></li><li><i>📈</i><div><b>Wolny rynek</b>Mocne cięcia spłacają więcej.</div></li><li><i>🌱</i><div><b>Zielony kurs</b>Wydatki są tańsze.</div></li><li><i>📣</i><div><b>Głos ludu</b>Dobre decyzje dają więcej poparcia.</div></li></ul><h3>Seria dni</h3><p>Rośnie, gdy codziennie zagrasz dzisiejsze wyzwanie. Wygrana nie jest wymagana.</p></section>
   </div>
   <button type="button" id="gNext">Dalej →</button>
 </div></div>
 <div id="quit" class="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Wyjście z gry">
-  <b>Wyjść do menu?</b>
+  <b id="qTitle">Wyjść do menu?</b>
   <button type="button" id="qSave">Zapisz postęp i wyjdź</button>
   <button type="button" id="qReset">Zresetuj i wyjdź</button>
   <button type="button" id="qBack">Wróć do gry</button>
@@ -652,18 +660,20 @@ html[data-theme=night] .prom button{background:#18294a;color:#d6e4f7}
 
 <div id="mood" aria-hidden="true"></div>
 <div id="drawer" hidden><nav aria-label="Menu gry"><header><b>Menu</b><button type="button" id="drX" aria-label="Zamknij">✕</button></header>
-  <button type="button" id="navMenu">🏠 Strona główna</button>
+  <button type="button" id="navMenu">🏠 Menu gry</button>
   <button type="button" id="navCal">📅 Kalendarz</button>
   <button type="button" id="guideBtn">📖 Poradnik</button>
   <button type="button" id="a11y">Aa Czytelność</button>
   <button type="button" id="musicBtn" class="sw">🎵 Muzyka</button>
   <button type="button" id="soundBtn" class="sw">🔊 Dźwięki</button>
   <button type="button" id="nightBtn" class="sw">🌙 Tryb nocny</button>
-  <a href="https://my55.pl/gry">← Inne gry</a></nav></div>
+  <a id="navOther" href="https://my55.pl/gry">← Inne gry</a>
+  <footer class="drawer-foot"><p>Masz pomysł? Napisz go nam na <a id="discordLink" target="_blank" rel="noopener">Discordzie</a>.</p><span id="wersja"></span></footer></nav></div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="logoKad" fill="currentColor" d="M560 0 323 -341H260V0H74V-730H260V-388L519 -730H733L495 -416L784 0ZM785 0 1019 -730H1317L1559 0H1367L1314 -169H1023L971 0ZM1266 -321 1185 -580H1148L1069 -321ZM1641 4V-736H1919Q2018 -736 2092.5 -708.0Q2167 -680 2217.0 -630.5Q2267 -581 2292.0 -516.0Q2317 -451 2317 -378V-356Q2317 -289 2292.0 -224.5Q2267 -160 2217.0 -108.5Q2167 -57 2092.5 -26.5Q2018 4 1919 4ZM1827 -562V-170H1927Q1974 -170 2011.5 -183.5Q2049 -197 2075.0 -222.5Q2101 -248 2115.0 -284.5Q2129 -321 2129 -367Q2129 -415 2115.0 -451.5Q2101 -488 2075.0 -512.5Q2049 -537 2011.5 -549.5Q1974 -562 1927 -562ZM2419 0V-730H2881V-578H2599V-447H2866V-295H2599V-152H2887V0ZM3011 0V-730H3316L3559 -148H3574V-730H3748V0H3441L3198 -582H3183V0ZM4237 20Q4138 20 4067.0 -14.5Q3996 -49 3950.0 -105.5Q3904 -162 3882.0 -228.0Q3860 -294 3860 -356V-378Q3860 -447 3882.5 -513.5Q3905 -580 3951.5 -634.0Q3998 -688 4068.0 -720.0Q4138 -752 4232 -752Q4332 -752 4409.5 -714.5Q4487 -677 4534.0 -609.5Q4581 -542 4589 -453H4403Q4396 -491 4373.0 -519.0Q4350 -547 4314.0 -562.5Q4278 -578 4232 -578Q4189 -578 4154.5 -563.0Q4120 -548 4096.5 -520.5Q4073 -493 4060.5 -454.0Q4048 -415 4048 -366Q4048 -317 4060.5 -278.0Q4073 -239 4097.5 -211.0Q4122 -183 4157.0 -168.5Q4192 -154 4237 -154Q4307 -154 4355.5 -188.0Q4404 -222 4414 -279H4600Q4591 -197 4545.0 -129.0Q4499 -61 4421.0 -20.5Q4343 20 4237 20ZM4931 20Q4844 20 4782.5 -12.0Q4721 -44 4688.5 -104.5Q4656 -165 4656 -251V-291H4840V-245Q4840 -205 4863.5 -179.5Q4887 -154 4930.0 -154.0Q4973 -154 4996.5 -179.5Q5020 -205 5020 -245V-568H4738V-730H5206V-251Q5206 -165 5173.5 -104.5Q5141 -44 5080.0 -12.0Q5019 20 4931 20ZM5276 0 5510 -730H5808L6050 0H5858L5805 -169H5514L5462 0ZM5757 -321 5676 -580H5639L5560 -321Z"/></defs></svg>
 <div class="app" id="app">
   <div class="hdr">
-    <div class="brand" id="brand">KADENCJA <span id="hdrDate" style="color:var(--mut);font-weight:600;"></span></div>
+    <div class="brand" id="brand"><svg class="logo-kad" viewBox="74 -752 5976 772" role="img" aria-label="Kadencja"><use href="#logoKad"/></svg> <span id="hdrDate" style="color:var(--mut);font-weight:600;"></span></div>
     <div class="top-btns"><button type="button" class="icon-btn sq" id="fsBtn" title="Pełny ekran" aria-label="Pełny ekran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="width:17px;height:17px"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button type="button" class="icon-btn sq" id="burger" aria-label="Menu" aria-expanded="false">☰</button></div>
   </div>
 
@@ -671,7 +681,7 @@ html[data-theme=night] .prom button{background:#18294a;color:#d6e4f7}
   <section class="screen active" id="screenMenu">
     <div class="col"><div class="menu-hero">
       <small>Codzienny symulator władzy</small>
-      <h1>Kadencja</h1>
+      <h1><svg class="logo-kad" viewBox="74 -752 5976 772" role="img" aria-label="Kadencja"><use href="#logoKad"/></svg></h1>
       <p>Spłać dług państwa i utrzymaj poparcie &gt;&nbsp;50%.</p>
     </div>
     </div>
@@ -690,6 +700,7 @@ html[data-theme=night] .prom button{background:#18294a;color:#d6e4f7}
   <!-- EKRAN 2: DUŻY KALENDARZ -->
   <section class="screen" id="screenCal">
     <div class="col"><div class="cal-card">
+      <button type="button" class="cal-back" id="calBack">← Menu główne</button>
       <div class="cal-stats">
         <div class="fire"><b id="mStreak">0</b><span>Seria dni</span></div>
         <div class="won"><b id="mWins">0</b><span>Wygrane</span></div>
@@ -769,7 +780,12 @@ html[data-theme=night] .prom button{background:#18294a;color:#d6e4f7}
   </section>
 </div>
 
+<script src="wersja.js"></script>
+<script src="zaplanowane-gry.js"></script>
 <script>
+// === DISCORD (numer wersji jest w wersja.js) ===
+const DISCORD_URL = 'https://discord.com/invite/sXFHZYu6Px';
+
 // === DATY I SEED ===
 const localDay = (back = 0) => { const d = new Date(); d.setDate(d.getDate() - back); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
 let REAL_TODAY = localDay();
@@ -899,8 +915,8 @@ const EVENTS = [
     { l:'Przedłuż zerowy VAT', d:+11, p:+9, r:'Klienci przy kasach odetchnęli z ulgą.' }
   ]},
   { cat:'Podatki', title:'Podatek od luksusu', desc:'Wille, jachty i drogie auta mogą szybko zasilić skarb państwa.', opts:[
-    { l:'Opodatkuj najbogatszych', d:-16, p:+4, r:'Zwykli wyborcy biją brawo, elity grożą wyjazdem.' },
-    { l:'Odpuść nowy podatek', d:+3, p:-3, r:'Opozycja krzyczy, że chronisz milionerów.' }
+    { l:'Opodatkuj najbogatszych', d:-14, p:-3, r:'Najbogatsi przenoszą majątki, a klasa średnia boi się, że będzie następna.' },
+    { l:'Odpuść nowy podatek', d:+3, p:+3, r:'Przedsiębiorcy chwalą spokój, lewica kręci nosem.' }
   ]},
   { cat:'Podatki', title:'Abolicja podatkowa', desc:'Jednorazowy program może ściągnąć zaległy kapitał.', opts:[
     { l:'Ogłoś abolicję', d:-14, p:-6, r:'Uczciwi podatnicy czują niesmak.' },
@@ -931,8 +947,8 @@ const EVENTS = [
     { l:'Sfinansuj sieć magazynów', d:+11, p:+6, r:'Mniej awarii w regionach.' }
   ]},
   { cat:'Urzędy', title:'Odchudzenie ministerstw', desc:'Możesz zlikwidować zbędne agencje i ograniczyć etaty.', opts:[
-    { l:'Tnij etaty w urzędach', d:-16, p:+5, r:'„Nareszcie biorą się za siebie!” — brawa w sieci.' },
-    { l:'Powołaj zespół ds. reform', d:+7, p:-3, r:'Wyborcy widzą w tym kolejne stołki.' }
+    { l:'Tnij etaty w urzędach', d:-16, p:-5, r:'Zwolnieni urzędnicy protestują, a kolejki w okienkach rosną.' },
+    { l:'Powołaj zespół ds. reform', d:+5, p:+3, r:'Obyło się bez zwolnień, choć efektów na razie brak.' }
   ]},
   { cat:'Urzędy', title:'Cyfryzacja administracji', desc:'Nowy system skróci kolejki, ale wymaga zaliczki.', opts:[
     { l:'Zainwestuj w cyfryzację', d:+8, p:+7, r:'Załatwienie spraw z telefonu zbiera świetne oceny.' },
@@ -967,8 +983,8 @@ const EVENTS = [
     { l:'Program modernizacji schronów', d:+12, p:+7, r:'Wzrost zaufania w sondażach.' }
   ]},
   { cat:'Kultura', title:'Dotacje na media publiczne', desc:'Czas obciąć albo utrzymać finansowanie.', opts:[
-    { l:'Odetnij finansowanie', d:-14, p:+4, r:'Młodzi klaszczą, twórcy protestują.' },
-    { l:'Zwiększ budżet mediów', d:+8, p:-3, r:'W sieci zarzuty o propagandę.' }
+    { l:'Odetnij finansowanie', d:-14, p:-4, r:'Dziennikarze i twórcy protestują przed siedzibami stacji.' },
+    { l:'Zwiększ budżet mediów', d:+8, p:+4, r:'Widzowie w regionach chwalą lepszy program.' }
   ]},
   { cat:'Kultura', title:'Festiwal i dziedzictwo', desc:'Wniosek o finansowanie dużego cyklu wydarzeń.', opts:[
     { l:'Odrzuć wniosek', d:-5, p:-2, r:'Mały niesmak w środowisku.' },
@@ -979,8 +995,8 @@ const EVENTS = [
     { l:'Uruchom dopłaty', d:+16, p:+12, r:'Kolejki w bankach i entuzjazm.' }
   ]},
   { cat:'Mieszkalnictwo', title:'Podatek od pustostanów', desc:'Tysiące mieszkań stoi pusto w centrach miast.', opts:[
-    { l:'Wprowadź podatek', d:-15, p:+6, r:'Większość uważa to za sprawiedliwe.' },
-    { l:'Nie ingeruj w rynek', d:+2, p:-4, r:'Najemcy wściekli na czynsze.' }
+    { l:'Wprowadź podatek', d:-12, p:-3, r:'Właściciele mieszkań czują się uderzeni po kieszeni.' },
+    { l:'Nie ingeruj w rynek', d:+2, p:+2, r:'Spór przycicha, czynsze zostają wysokie.' }
   ]},
   { cat:'Mieszkalnictwo', title:'TBS i mieszkania na wynajem', desc:'Samorządy chcą budować tanie bloki komunalne.', opts:[
     { l:'Odmów dotacji', d:-10, p:-6, r:'Spór o politykę mieszkaniową.' },
@@ -1035,8 +1051,8 @@ const EVENTS = [
     { l:'Przedłuż dopłaty', d:+10, p:+7, r:'Ulga na wsi.' }
   ]},
   { cat:'Środowisko', title:'Strefy czystego transportu', desc:'Duże miasta chcą ograniczyć wjazd starych aut.', opts:[
-    { l:'Wstrzymaj przepisy', d:-4, p:+5, r:'Kierowcy odetchnęli, UE krytykuje.' },
-    { l:'Wprowadź strefy', d:+5, p:-7, r:'Spór między ekologami a kierowcami.' }
+    { l:'Wstrzymaj przepisy', d:+4, p:+5, r:'Kierowcy odetchnęli, ale trzeba zapłacić unijne kary.' },
+    { l:'Wprowadź strefy', d:-4, p:-7, r:'Opłaty zasilają kasę, kierowcy są wściekli.' }
   ]},
   { cat:'Środowisko', title:'Program wymiany pieców', desc:'Walka ze smogiem w sezonie grzewczym.', opts:[
     { l:'Zmniejsz dotacje', d:-9, p:-5, r:'Wolniejsze tempo wymiany.' },
@@ -1051,8 +1067,8 @@ const EVENTS = [
     { l:'Uruchom pilotaż', d:+7, p:+8, r:'Ogromny szum w sieci i skok poparcia.' }
   ]},
   { cat:'Finanse', title:'Emisja obligacji oszczędnościowych', desc:'Możesz sfinansować część długu u obywateli.', opts:[
-    { l:'Wyemituj nową transzę', d:-12, p:+2, r:'Oszczędzający chętnie kupują.' },
-    { l:'Odpuść emisję', d:+3, p:0, r:'Brak zmian.' }
+    { l:'Wyemituj nową transzę', d:-12, p:-3, r:'Opozycja mówi o łataniu dziur oszczędnościami obywateli.' },
+    { l:'Odpuść emisję', d:+3, p:+2, r:'Banki i rynki przyjmują to ze spokojem.' }
   ]},
   { cat:'Finanse', title:'Rewizja ulg inwestycyjnych', desc:'Ministerstwo finansów szuka luk w systemie.', opts:[
     { l:'Zamknij luki', d:-14, p:-3, r:'Budżet zyskuje, część firm protestuje.' },
@@ -1063,8 +1079,8 @@ const EVENTS = [
     { l:'Cyfryzacja akt i kompromis', d:+6, p:+4, r:'Ostrożne poparcie.' }
   ]},
   { cat:'Media', title:'Przejrzystość reklam państwowych', desc:'Audyt wydatków promocyjnych spółek.', opts:[
-    { l:'Utajnienie raportu', d:-2, p:-8, r:'Afera w komentarzach.' },
-    { l:'Pełna jawność', d:-4, p:+6, r:'Zysk wizerunkowy.' }
+    { l:'Utajnienie raportu', d:-6, p:-6, r:'Kampanie znikają po cichu, a w komentarzach wybucha afera.' },
+    { l:'Pełna jawność', d:+3, p:+5, r:'Pełny audyt kosztuje, ale buduje zaufanie.' }
   ]},
   { cat:'Turystyka', title:'Bon turystyczny', desc:'Wsparcie branży hotelarskiej poza sezonem.', opts:[
     { l:'Brak bonu', d:-6, p:-3, r:'Kurorty narzekają.' },
@@ -1087,8 +1103,8 @@ const EVENTS = [
     { l:'Wprowadź ulgi', d:+6, p:+4, r:'Pozytywne komentarze.' }
   ]},
   { cat:'Handel', title:'Niedziela handlowa', desc:'Spór o godziny otwarcia sklepów.', opts:[
-    { l:'Zostaw zakaz', d:+2, p:-3, r:'Część klientów narzeka.' },
-    { l:'Przywróć handel', d:-5, p:+4, r:'Galerie pełne, związki krytykują.' }
+    { l:'Zostaw zakaz', d:+3, p:+3, r:'Pracownicy handlu zadowoleni, wpływy z podatków słabsze.' },
+    { l:'Przywróć handel', d:-6, p:-4, r:'Wpływy rosną, związki i część rodzin protestują.' }
   ]},
   { cat:'Klimat', title:'Zalesianie nieużytków', desc:'Program sadzenia lasów na gruntach rolnych.', opts:[
     { l:'Tylko pilotaż', d:-3, p:0, r:'Neutralnie.' },
@@ -1099,12 +1115,12 @@ const EVENTS = [
     { l:'Wprowadź wakacje', d:+8, p:+9, r:'Duży skok poparcia.' }
   ]},
   { cat:'Import', title:'Cła na tani import', desc:'Ochrona krajowych producentów.', opts:[
-    { l:'Brak ceł', d:+2, p:-3, r:'Fabryki narzekają.' },
-    { l:'Wprowadź cła', d:-9, p:+3, r:'Krajowy przemysł bije brawo.' }
+    { l:'Brak ceł', d:+3, p:+3, r:'Tanie towary cieszą klientów, fabryki proszą o pomoc.' },
+    { l:'Wprowadź cła', d:-9, p:-4, r:'Cła zasilają budżet, ceny w sklepach rosną.' }
   ]},
   { cat:'Budżet', title:'Audyt wydatków zbrojnych', desc:'Kontrola marż u podwykonawców.', opts:[
-    { l:'Odłóż audyt', d:+3, p:-2, r:'Podejrzenia o ukrywanie kosztów.' },
-    { l:'Przeprowadź audyt', d:-10, p:+5, r:'Oszczędności i zaufanie.' }
+    { l:'Odłóż audyt', d:+3, p:+2, r:'Wojsko i zakłady zbrojeniowe są spokojne.' },
+    { l:'Przeprowadź audyt', d:-10, p:-3, r:'Wychodzą nieprawidłowości i rząd obrywa rykoszetem.' }
   ]},
   { cat:'Sprawiedliwość', title:'Fundusz wsparcia ofiar', desc:'Dodatkowe środki na pomoc prawną.', opts:[
     { l:'Brak zmian', d:-3, p:-2, r:'Niewielka krytyka.' },
@@ -1142,14 +1158,19 @@ function showScreen(name) {
 $('navMenu').onclick = () => showScreen('screenMenu');
 $('navCal').onclick = () => showScreen('screenCal');
 $('openCalBtn').onclick = () => showScreen('screenCal');
+$('calBack').onclick = () => showScreen('screenMenu');
 
 
-// ta sama kolejność losowania co w startGame
-function dayStart(ds) {
-  const rnd = seededRand(ds);
-  const ideo = IDEOS[Math.floor(rnd()*IDEOS.length)];
-  const debt = 100 + Math.floor(rnd()*35);
-  const pop = 56 + Math.floor(rnd()*10);
+// losuje parametry dnia, a wartości z zaplanowane-gry.js je nadpisują
+// (losowanie wykonuje się zawsze, żeby talia kart się nie przesunęła)
+function dayStart(ds, rnd = seededRand(ds)) {
+  let ideo = IDEOS[Math.floor(rnd()*IDEOS.length)];
+  let debt = 115 + Math.floor(rnd()*21);
+  let pop = 58 + Math.floor(rnd()*8);
+  const plan = window.ZAPLANOWANE_GRY?.[ds] || {};
+  ideo = IDEOS.find(i => i.id === plan.mandat) || ideo;
+  if (Number.isFinite(plan.dlug)) debt = plan.dlug;
+  if (Number.isFinite(plan.poparcie)) pop = plan.poparcie;
   return { ideo, debt, pop };
 }
 
@@ -1244,9 +1265,7 @@ function startGame(ds) {
     return;
   }
   const rnd = seededRand(ds);
-  const ideo = IDEOS[Math.floor(rnd()*IDEOS.length)];
-  const startDebt = 100 + Math.floor(rnd()*35);
-  const startPop = 56 + Math.floor(rnd()*10);
+  const { ideo, debt: startDebt, pop: startPop } = dayStart(ds, rnd);
   const deck = ds >= NEW_SEED_FROM ? shuffle(EVENTS, rnd) : [...EVENTS].sort(()=>rnd()-0.5);
 
   stopTimer();
@@ -1484,7 +1503,8 @@ function openMinisterChoice(opt) {
 
 function applyIdeology(opt) {
   let d = opt.d, p = opt.p;
-  if (game.ideo.id === 'soc' && p < 0) p -= 6;
+  if (game.ideo.id === 'soc' && p < 0) p -= 2;
+  if (game.ideo.id === 'soc' && p > 0) p += 1;
   if (game.ideo.id === 'mkt' && d < -12) d -= 4;
   if (game.ideo.id === 'eco' && d > 0) d = Math.max(0, d - 3); // tańszy wydatek nie może stać się oszczędnością
   if (game.ideo.id === 'pop' && p > 0) p += 2;
@@ -1566,6 +1586,7 @@ function updateUI() {
   drawChart();
 }
 
+const DEBT_MAX = 210; // od tego długu państwo bankrutuje
 const YEAR_MIN = 40; // tyle trzeba mieć na koniec roku, żeby rządzić dalej
 const PROMISES = {
   debt:{ name:'Oddłużenie', desc:'Za 12 miesięcy dług będzie niższy o co najmniej 25%.' },
@@ -1590,7 +1611,7 @@ function showPromise() {
   }
   $('evBox').style.display = 'none';
   $('choices').innerHTML = `<div class="prom"><h2>Złóż obietnicę na 12 miesięcy</h2>
-    <p>${game.verdict || 'Dotrzymasz słowa: +5% poparcia. Złamiesz je: −20%.'} Rok zakończony poniżej ${YEAR_MIN}% to koniec rządów.</p>
+    <p>${game.verdict || 'Dotrzymasz słowa: +7% poparcia i −8 mld długu. Złamiesz je: −9%.'} Rok zakończony poniżej ${YEAR_MIN}% to koniec rządów.</p>
     ${game.offer.map(k => `<button type="button" data-k="${k}"><b>${PROMISES[k].name}</b><span>${PROMISES[k].desc}</span></button>`).join('')}</div>`;
   document.querySelectorAll('.prom button').forEach(b => b.onclick = () => {
     game.promise = { id: b.dataset.k, from: game.turn, target: Math.round(game.debt * .75), cuts: 0, care: 0, broken: game.pop < 45 };
@@ -1602,9 +1623,10 @@ function settlePromise() {
   const q = game.promise;
   if (!q || game.turn < q.from + 12) return false;
   const ok = promMet();
-  game.pop = Math.max(0, Math.min(100, game.pop + (ok ? 5 : -20)));
+  game.pop = Math.max(0, Math.min(100, game.pop + (ok ? 7 : -9)));
   game.popHist[game.popHist.length - 1] = game.pop;
-  game.verdict = `${ok ? 'Obietnica dotrzymana: +5%' : 'Obietnica złamana: −20%'} poparcia („${PROMISES[q.id].name}”).`;
+  if (ok) { game.debt = Math.max(0, game.debt - 8); }
+  game.verdict = `${ok ? 'Obietnica dotrzymana: +7% poparcia, −8 mld długu' : 'Obietnica złamana: −9% poparcia'} („${PROMISES[q.id].name}”).`;
   game.lastProm = q.id; game.promise = null;
   return true;
 }
@@ -1684,17 +1706,22 @@ function startTimer(ev) {
 // Zasady nagród i kar: każdy bonus i każda kara są opisane pod reakcją kraju
 function rules(d, p) {
   const notes = [];
+  if (d < 0) d = Math.round(d * 1.05); // reformy realnie spłacają dług
+  if (p < 0) p = Math.round(p * 1.1); // niezadowolenie kosztuje trochę więcej
   if (game.pop >= 70 && p > 0) { p = Math.ceil(p / 2); notes.push('Wysokie poparcie trudno jeszcze podbić: zysk o połowę mniejszy.'); }
   if (game.pop < 40 && p < 0) { p = Math.round(p * 1.5); notes.push('Kryzys zaufania: spadek poparcia o połowę większy.'); }
   if (d < 0 && p < 0) {
     game.cuts++;
-    if (game.cuts >= 3) { p -= 4; notes.push('Zmęczenie cięciami (3. z rzędu lub dalej): −4% poparcia.'); }
+    if (game.cuts >= 3) { p -= 3; notes.push('Zmęczenie cięciami (3. z rzędu lub dalej): −3% poparcia.'); }
   } else {
     if (p > 0 && game.cuts >= 2) { p += 3; notes.push('Oddech po serii cięć: +3% poparcia.'); }
     game.cuts = 0;
   }
   game.calm = game.pop + p >= 60 ? game.calm + 1 : 0;
   if (game.calm === 3) { d -= 6; game.calm = 0; notes.push('3 miesiące z poparciem od 60%: lepszy rating, dług −6 mld.'); }
+  // seria reform: kolejne miesiące spłacania przy poparciu od 50% dają rosnący bonus
+  game.combo = d < 0 && game.pop + p >= 50 ? (game.combo || 0) + 1 : 0;
+  if (game.combo >= 3) { const b = Math.min(game.combo - 2, 3) * 2; d -= b; notes.push(`Seria reform ×${game.combo}: rynki ufają, dług dodatkowo −${b} mld.`); }
   const left = Math.max(0, game.debt + d);
   if (game.turn % 6 === 0 && left > 0) { const odsetki = Math.round(left * .04); d += odsetki; notes.push(`Półroczne odsetki od długu: +${odsetki} mld.`); }
   // progi liczone po odsetkach, żeby nagroda zgadzała się z paskiem spłaty
@@ -1741,6 +1768,7 @@ function resolveChoice(opt) {
   } else beep(540, 0.05);
 
   if (game.debt <= 0 && game.pop > 0 && game.pop <= 50) notes.push('Dług spłacony! Do wygranej potrzebujesz poparcia > 50%. Grasz dalej.');
+  if (game.debt >= DEBT_MAX - 30 && game.debt < DEBT_MAX) notes.push(`Uwaga: przy ${DEBT_MAX} mld długu państwo bankrutuje.`);
   $('reactTxt').innerHTML = opt.r + notes.map(t => `<em>${t}</em>`).join('');
   $('reactBox').classList.add('show');
   $('choices').innerHTML = '';
@@ -1748,6 +1776,7 @@ function resolveChoice(opt) {
 
   if (game.pop > 0) writeSave(game.day, game);
   if (game.pop <= 0) finish(false, 'Rząd obalony przez protesty i utratę poparcia.');
+  else if (game.debt >= DEBT_MAX) finish(false, `Dług sięgnął ${DEBT_MAX} mld i państwo zbankrutowało.`);
   else if (game.debt <= 0 && game.pop > 50) finish(true);
   else {
     $('nextBtn').textContent = 'Następny miesiąc →';
@@ -1844,11 +1873,13 @@ applyPrefs();
 // === wysuwane menu ===
 const drawer = v => { $('drawer').hidden = !v; $('burger').setAttribute('aria-expanded', v); if (v) $('drX').focus(); };
 $('burger').onclick = () => drawer(true);
-$('drawer').addEventListener('click', e => { if (e.target === $('drawer') || e.target.closest('#drX,#navMenu,#navCal,#guideBtn,#a11y')) drawer(false); });
+$('drawer').addEventListener('click', e => { if (e.target === $('drawer') || e.target.closest('#drX,#navMenu,#navOther,#navCal,#guideBtn,#a11y')) drawer(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') drawer(false); });
 $('soundBtn').onclick = () => { savePrefs({ sound: !soundOn }); applyPrefs(); };
 $('nightBtn').onclick = () => { savePrefs({ night: !prefs().night }); applyPrefs(); };
 $('navMenu').hidden = true;
+$('wersja').textContent = window.WERSJA_GRY ? `Wersja ${window.WERSJA_GRY}` : '';
+if (DISCORD_URL) $('discordLink').href = DISCORD_URL;
 
 // === muzyka w tle (generowana w przeglądarce, spokojna pętla) ===
 const CHORDS = [[110,220,261.63,329.63,493.88],[87.31,174.61,220,261.63,329.63],[130.81,196,246.94,329.63,392],[98,196,246.94,293.66,329.63]];
@@ -1920,14 +1951,20 @@ function writeSave(day, data) {
   if (data) all[day] = data; else delete all[day];
   localStorage.setItem(LS_SAVE, JSON.stringify(all));
 }
-$('navMenu').onclick = () => {
-  if ($('screenGame').classList.contains('active') && game && !game.done) { $('quit').hidden = false; $('qBack').focus(); }
-  else showScreen('screenMenu');
-};
+// wyjście w trakcie rozgrywki zawsze pyta; quitUrl = adres docelowy albo null (menu gry)
+let quitUrl = null;
+const playing = () => $('screenGame').classList.contains('active') && game && !game.done;
+function askQuit(url) {
+  quitUrl = url;
+  $('qTitle').textContent = url ? 'Wyjść do innych gier?' : 'Wyjść do menu?';
+  $('quit').hidden = false; $('qBack').focus();
+}
+$('navMenu').onclick = () => { if (playing()) askQuit(null); else showScreen('screenMenu'); };
+$('navOther').onclick = e => { if (playing()) { e.preventDefault(); askQuit($('navOther').href); } };
 $('qBack').onclick = () => { $('quit').hidden = true; };
 $('qSave').onclick = () => { writeSave(game.day, game); leave(); };
 $('qReset').onclick = () => { writeSave(game.day, null); leave(); };
-function leave() { stopTimer(); $('quit').hidden = true; $('app').classList.remove('crisis', 'highpop', 'special', 'promise'); showScreen('screenMenu'); }
+function leave() { stopTimer(); $('quit').hidden = true; $('app').classList.remove('crisis', 'highpop', 'special', 'promise'); showScreen('screenMenu'); if (quitUrl) location.href = quitUrl; }
 
 // === seria dni: liczy się każdy dzień, w którym zagrano wyzwanie (wygrana lub nie) ===
 function lastPlay() { return localStorage.getItem(LS_LAST_PLAY) || localStorage.getItem(LS_LAST_WIN); }
