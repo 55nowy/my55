@@ -1,1 +1,1359 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Kadencja · Daily</title>
+<link rel="icon" type="image/png" href="/my55-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --surf: #121215;
+    --tile: rgba(255,255,255,0.048);
+    --tile-h: rgba(255,255,255,0.095);
+    --line: rgba(255,255,255,0.1);
+    --txt: #f5f5f7;
+    --mut: #8e8e93;
+    --grn: #30d158;
+    --red: #ff453a;
+    --amb: #ff9f0a;
+    --blu: #0a84ff;
+    --pur: #bf5af2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: radial-gradient(circle at 50% -10%, #1e1e2a 0%, #050507 52%, #000 100%);
+    color: var(--txt);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 14px;
+    overflow-x: hidden;
+  }
+
+  #fxLayer { position: fixed; inset: 0; pointer-events: none; z-index: 999; overflow: hidden; }
+  .float-txt {
+    position: absolute; font-weight: 800; font-size: 15px; letter-spacing: -0.02em;
+    text-shadow: 0 4px 16px rgba(0,0,0,0.75);
+    animation: floatUp .95s cubic-bezier(.16,1,.3,1) forwards;
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translate(-50%, 8px) scale(0.75); }
+    18% { opacity: 1; transform: translate(-50%, -10px) scale(1.1); }
+    100% { opacity: 0; transform: translate(-50%, -62px) scale(0.95); }
+  }
+  .confetti {
+    position: absolute; width: 7px; height: 7px; border-radius: 2px;
+    animation: confFall 1.3s cubic-bezier(.2,.7,.3,1) forwards;
+  }
+  @keyframes confFall {
+    0% { opacity: 1; transform: translate(0,0) rotate(0deg); }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)); }
+  }
+
+  .app {
+    width: 100%;
+    max-width: 450px;
+    background: rgba(18, 18, 22, 0.92);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border: 1px solid var(--line);
+    border-radius: 34px;
+    padding: 20px;
+    box-shadow: 0 36px 110px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.09);
+    display: grid;
+    gap: 13px;
+    transition: box-shadow .35s ease, border-color .35s ease;
+  }
+  .app.crisis { border-color: rgba(255,69,58,0.5); box-shadow: 0 36px 110px rgba(0,0,0,0.9), 0 0 48px rgba(255,69,58,0.2); }
+  .app.win { border-color: rgba(48,209,88,0.55); box-shadow: 0 36px 110px rgba(0,0,0,0.9), 0 0 56px rgba(48,209,88,0.24); }
+  .app.shake { animation: shake .28s ease; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    50% { transform: translateX(7px); }
+    80% { transform: translateX(-4px); }
+  }
+
+  /* Header & Nav */
+  .hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .brand { font-size: 13px; font-weight: 800; letter-spacing: .06em; display: flex; align-items: center; gap: 7px; }
+  .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--grn); box-shadow: 0 0 10px var(--grn); }
+  .brand.alert .dot-live { background: var(--red); box-shadow: 0 0 12px var(--red); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  .hdr-right { display: flex; align-items: center; gap: 6px; }
+  .pill-top {
+    font-size: 11px; font-weight: 600; color: var(--mut);
+    background: var(--tile); border: 1px solid var(--line);
+    border-radius: 999px; padding: 4px 10px; font-variant-numeric: tabular-nums;
+  }
+  .pill-top.streak { color: var(--amb); border-color: rgba(255,159,10,0.3); background: rgba(255,159,10,0.1); }
+  .icon-btn {
+    background: var(--tile); border: 1px solid var(--line); color: var(--txt);
+    height: 28px; padding: 0 10px; border-radius: 999px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    font-size: 11px; font-weight: 600; transition: background .15s;
+  }
+  .icon-btn:hover { background: var(--tile-h); }
+
+  /* Screens */
+  .screen { display: none; gap: 13px; animation: fadeIn .22s ease; }
+  .screen.active { display: grid; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Menu Glowne */
+  .menu-hero {
+    background: linear-gradient(160deg, rgba(10,132,255,0.18), rgba(191,90,242,0.08) 60%, rgba(255,255,255,0.03));
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 28px; padding: 24px 20px;
+    display: grid; gap: 8px;
+  }
+  .menu-hero small { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--amb); }
+  .menu-hero h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
+  .menu-hero p { font-size: 13.5px; color: rgba(245,245,247,0.75); line-height: 1.45; }
+  .menu-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mstat { background: var(--tile); border: 1px solid var(--line); border-radius: 20px; padding: 12px; text-align: center; }
+  .mstat b { font-size: 20px; font-weight: 800; display: block; font-variant-numeric: tabular-nums; }
+  .mstat span { font-size: 10px; color: var(--mut); text-transform: uppercase; letter-spacing: .06em; }
+  .menu-actions { display: grid; gap: 9px; }
+
+  /* Kalendarz duzy */
+  .cal-card { background: var(--tile); border: 1px solid var(--line); border-radius: 26px; padding: 16px; display: grid; gap: 12px; }
+  .cal-head { display: flex; justify-content: space-between; align-items: center; }
+  .cal-head h2 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+  .cal-nav { display: flex; gap: 6px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .cal-dow { text-align: center; font-size: 10px; font-weight: 700; color: var(--mut); padding-bottom: 4px; }
+  .cal-day {
+    aspect-ratio: 1; border-radius: 14px; border: 1px solid var(--line);
+    background: rgba(255,255,255,0.03); color: var(--txt); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums;
+    transition: transform .1s, border-color .15s, background .15s;
+  }
+  .cal-day:hover:not(.empty):not(.future) { border-color: rgba(255,255,255,0.35); background: var(--tile-h); }
+  .cal-day:active:not(.empty):not(.future) { transform: scale(0.94); }
+  .cal-day.empty { border-color: transparent; background: transparent; cursor: default; }
+  .cal-day.future { opacity: .28; cursor: not-allowed; }
+  .cal-day.today { border-color: var(--blu); box-shadow: inset 0 0 0 1px var(--blu); }
+  .cal-day.win { background: rgba(48,209,88,0.16); border-color: rgba(48,209,88,0.45); color: var(--grn); }
+  .cal-day.lose { background: rgba(255,69,58,0.16); border-color: rgba(255,69,58,0.45); color: var(--red); }
+  .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  .cal-preview {
+    background: rgba(255,255,255,0.04); border: 1px solid var(--line);
+    border-radius: 20px; padding: 14px; display: grid; gap: 8px;
+  }
+  .cal-preview-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+
+  /* Gra */
+  .hero { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 10px; }
+  .tile {
+    background: var(--tile); border: 1px solid var(--line);
+    border-radius: 22px; padding: 13px 15px; position: relative;
+    transition: transform .18s cubic-bezier(.22,1,.36,1);
+  }
+  .tile.bump { transform: scale(1.035); }
+  .tile small { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--mut); display: block; }
+  .tile strong { font-size: 27px; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; display: block; margin-top: 2px; line-height: 1.1; }
+  .tile .sub { font-size: 11px; color: var(--mut); margin-top: 4px; display: block; }
+  .pbar { height: 5px; background: rgba(255,255,255,0.08); border-radius: 99px; margin-top: 8px; overflow: hidden; }
+  .pbar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--blu), var(--grn)); border-radius: 99px; transition: width .5s cubic-bezier(.22,1,.36,1); }
+
+  .chart { background: var(--tile); border: 1px solid var(--line); border-radius: 22px; padding: 11px 14px 9px; }
+  .chart-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 700; color: var(--mut); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 5px; }
+  .chart-badge { padding: 2px 8px; border-radius: 99px; font-size: 10px; font-weight: 700; }
+  .chart-badge.ok { color: var(--grn); background: rgba(48,209,88,0.13); }
+  .chart-badge.warn { color: var(--red); background: rgba(255,69,58,0.16); }
+  svg { width: 100%; height: 60px; overflow: visible; display: block; }
+
+  .ideo {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(10,132,255,0.1); border: 1px solid rgba(10,132,255,0.28);
+    border-radius: 16px; padding: 8px 12px; font-size: 11px;
+  }
+  .ideo b { color: #64a8ff; font-weight: 700; white-space: nowrap; }
+  .ideo span { color: rgba(245,245,247,0.8); text-align: right; }
+
+  .banner {
+    display: none; align-items: center; gap: 8px;
+    background: rgba(255,69,58,0.15); border: 1px solid rgba(255,69,58,0.4);
+    border-radius: 16px; padding: 9px 12px; font-size: 12px; color: #ff9c97; font-weight: 600;
+  }
+  .banner.show { display: flex; }
+
+  .combo {
+    display: none; font-size: 11px; font-weight: 700; color: var(--amb);
+    background: rgba(255,159,10,0.12); border: 1px solid rgba(255,159,10,0.3);
+    border-radius: 999px; padding: 4px 10px; justify-self: start;
+  }
+  .combo.show { display: inline-flex; align-items: center; gap: 5px; }
+
+  .event {
+    background: linear-gradient(180deg, rgba(255,255,255,0.068) 0%, rgba(255,255,255,0.03) 100%);
+    border: 1px solid rgba(255,255,255,0.13); border-radius: 26px; padding: 18px 17px; display: grid; gap: 8px;
+    animation: pop .24s cubic-bezier(.22,1,.36,1);
+  }
+  .event.crisis-ev { background: linear-gradient(180deg, rgba(255,69,58,0.15) 0%, rgba(255,69,58,0.05) 100%); border-color: rgba(255,69,58,0.45); }
+  @keyframes pop { from { opacity: 0; transform: translateY(7px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  .ev-head { display: flex; justify-content: space-between; align-items: center; }
+  .cat { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--amb); background: rgba(255,159,10,0.12); padding: 3px 9px; border-radius: 99px; }
+  .event.crisis-ev .cat { color: var(--red); background: rgba(255,69,58,0.18); }
+  .ev-num { font-size: 11px; color: var(--mut); font-weight: 600; }
+  .event h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
+  .event p { font-size: 13.5px; color: rgba(235,235,245,0.75); line-height: 1.45; }
+
+  .choices { display: grid; gap: 9px; }
+  .choice {
+    width: 100%; text-align: left;
+    background: rgba(255,255,255,0.055); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px; padding: 15px 16px; color: var(--txt); cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    transition: transform .12s ease, background .15s ease, border-color .15s ease;
+  }
+  .choice:hover { background: var(--tile-h); border-color: rgba(255,255,255,0.28); }
+  .choice:active { transform: scale(0.975); }
+  .choice b { font-size: 14.5px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.25; }
+  .choice .arr { color: var(--mut); font-size: 20px; line-height: 1; }
+
+  .react {
+    display: none; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 20px; padding: 14px 15px; font-size: 13.5px; line-height: 1.48; color: #f2f2f7;
+  }
+  .react.show { display: block; animation: pop .2s ease; }
+  .react small { display: block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; color: var(--mut); margin-bottom: 5px; }
+
+  .cta {
+    width: 100%; border: 0; border-radius: 999px; padding: 15px;
+    font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
+    background: var(--txt); color: #000; cursor: pointer;
+    transition: transform .12s ease, opacity .15s ease;
+  }
+  .cta:active { transform: scale(0.975); }
+  .cta.secondary { background: var(--tile); color: var(--txt); border: 1px solid var(--line); }
+  .cta.hidden { display: none; }
+  .footer-note { text-align: center; font-size: 11px; color: var(--mut); }
+
+  /* ===== styl my55 ===== */
+  :root { --surf:#0a0506; --tile:#10090a; --tile-h:#1c0c0d; --line:rgba(255,16,16,.22); --mut:#b98a8a; --amb:#ff1010; --blu:#ff1010; --pur:#ff1010; }
+  body { background:#000; }
+  h1,h2,.brand,.tile strong,.mstat b,.cta { font-family:Sora,system-ui,sans-serif; }
+  .app { background:#0a0506; }
+  .brand, .menu-hero h1 { color:#ff1010; }
+  .menu-hero { background:radial-gradient(circle at 100% 0,rgba(255,16,16,.2),transparent 70%),#10090a; border-color:var(--line); }
+  .pill-top.streak,.combo,.cat,.ideo { background:rgba(255,16,16,.1); border-color:var(--line); }
+  .ideo b { color:#ff1010; }
+  .pbar i { background:#ff1010; }
+  .event,.choice,.react,.cal-preview { background:#10090a; border-color:var(--line); }
+  .choice:hover { background:var(--tile-h); border-color:#ff1010; }
+  .cta { background:#ff1010; color:#000; }
+  .cta.secondary { background:transparent; color:var(--txt); }
+  .col { display:contents; }
+  .brand { white-space:nowrap; letter-spacing:0; gap:5px; }
+  @media (max-width:420px) { .brand { font-size:12px; } .hdr-right { gap:4px; } .hdr-right .icon-btn { padding:0 8px; } }
+
+  /* ===== komputer: cały ekran ===== */
+  @media (min-width:900px) and (min-height:500px) {
+    body { padding:0; display:block; }
+    .app { max-width:none; min-height:100dvh; border:0; border-radius:0; box-shadow:none; padding:24px clamp(24px,4vw,72px) 32px; display:flex; flex-direction:column; gap:24px; }
+    .app.win, .app.crisis { box-shadow:inset 0 0 90px rgba(255,16,16,.16); }
+    .app.win { box-shadow:inset 0 0 90px rgba(48,209,88,.2); }
+    .brand { font-size:20px; }
+    .icon-btn { height:38px; padding:0 18px; font-size:13px; }
+    .screen.active { flex:1; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; align-items:stretch; }
+    .col { display:flex; flex-direction:column; gap:16px; min-width:0; }
+    #screenMenu .menu-hero { flex:1; align-content:center; padding:clamp(32px,5vw,80px); gap:20px; }
+    .menu-hero small { font-size:14px; }
+    .menu-hero h1 { font-size:clamp(56px,7vw,120px); }
+    .menu-hero p { font-size:19px; max-width:34ch; }
+    #screenMenu .col + .col { justify-content:center; padding:0 clamp(0px,4vw,64px); }
+    .mstat { padding:28px 12px; } .mstat b { font-size:40px; } .mstat span { font-size:12px; }
+    .cta { padding:20px; font-size:17px; }
+    #screenCal.active { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); align-items:start; }
+    .cal-grid { grid-template-columns:repeat(7,minmax(0,1fr)); gap:10px; }
+    .cal-day { aspect-ratio:auto; height:max(44px,calc((100dvh - 290px) / 6)); font-size:17px; }
+    .cal-preview { padding:28px; gap:16px; }
+    #screenGame .hero { gap:16px; }
+    .tile { padding:22px 24px; } .tile small { font-size:12px; } .tile strong { font-size:clamp(36px,4vw,60px); } .tile .sub { font-size:13px; }
+    .chart { flex:1; display:flex; flex-direction:column; padding:20px; }
+    .chart svg { flex:1; height:auto; min-height:120px; }
+    .chart-top { font-size:12px; }
+    .ideo { font-size:14px; padding:14px 18px; }
+    .event { padding:clamp(24px,3vw,44px); gap:16px; }
+    .event h2 { font-size:clamp(28px,2.6vw,42px); }
+    .event p, .react { font-size:18px; }
+    .choice { padding:22px 24px; } .choice b { font-size:18px; }
+    #screenGame .col + .col { justify-content:center; }
+  }
+
+  .links { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .links a, .links button, #a11yp button { font:600 12.5px system-ui,sans-serif; color:var(--txt); background:var(--tile); border:1px solid var(--line); border-radius:999px; min-height:40px; display:flex; align-items:center; justify-content:center; text-decoration:none; cursor:pointer; }
+  .links a:hover, .links button:hover, #a11yp button:hover { border-color:#ff1010; }
+  .cal-day.today, .cal-day.today:hover:not(.empty):not(.future) { background:#ff1010; border-color:#ff1010; color:#000; box-shadow:0 0 18px rgba(255,16,16,.55); font-weight:800; }
+  #a11yp { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:20px; background:rgba(0,0,0,.7); }
+  #a11yp[hidden] { display:none; }
+  #a11yp .box { width:min(320px,100%); max-height:100%; overflow:auto; display:grid; gap:10px; padding:20px; border-radius:24px; background:var(--surf); border:1px solid var(--line); color:var(--txt); font-size:13px; }
+  #a11yp label { display:grid; gap:4px; } #a11yp input { accent-color:#ff1010; }
+  #a11yp button[aria-pressed=true] { background:#ff1010; color:#000; }
+  html[data-theme=high-contrast-dark] { --txt:#fff; --mut:#e4e4e7; --line:#888; }
+  html[data-theme=light-readable] { --txt:#111; --mut:#55555c; --line:#dcdce0; --surf:#fff; --tile:#f5f5f7; --tile-h:#ececef; }
+  html[data-theme=light-readable] body, html[data-theme=light-readable] .app { background:#fff; }
+  html[data-theme=light-readable] :is(.menu-hero,.event,.choice,.react,.cal-preview,.cal-day:not(.today):not(.win):not(.lose)) { background:var(--tile); color:var(--txt); border-color:var(--line); }
+  html[data-theme=light-readable] :is(.menu-hero p,.event p,.ideo span) { color:#33333a; }
+  .loose p, .loose .react, .loose .choice b { line-height:1.8; letter-spacing:.02em; }
+  .hdr-menu { display:none; gap:6px; }
+  .hdr-menu a { text-decoration:none; }
+  .app:has(#screenMenu.active) .hdr-menu { display:flex; }
+  .app:has(#screenMenu.active) .hdr-right { display:none; }
+  #hdrDate:empty, .app:has(#screenMenu.active) #hdrDate { display:none; }
+  .slide { display:grid; gap:10px; padding:18px; border-radius:22px; background:var(--tile); border:1px solid var(--line); text-align:center; }
+  .slide output { font:800 40px Sora,system-ui,sans-serif; color:#ff1010; }
+  .slide input { width:100%; height:36px; accent-color:#ff1010; }
+  .ends { display:flex; justify-content:space-between; font-size:11px; color:var(--mut); }
+  .timer { display:flex; align-items:center; gap:10px; font-size:13px; color:#ff1010; }
+  .timer b { min-width:34px; font-variant-numeric:tabular-nums; }
+  .timer div { flex:1; height:8px; border-radius:99px; background:var(--tile-h); overflow:hidden; }
+  .timer i { display:block; height:100%; width:100%; background:#ff1010; }
+  .combo, .combo.show, #streakPill { display:none; }
+  #turnPill { margin-left:auto; }
+  .app:has(#screenGame.active) #navCal { display:none; }
+  .chart svg { height:140px; }
+  .countdown { text-align:center; font-size:12px; color:var(--mut); }
+  .countdown b { color:#ff1010; font-size:14px; font-variant-numeric:tabular-nums; }
+  .react em { display:block; margin-top:8px; font-style:normal; font-size:.85em; font-weight:700; color:#ff1010; }
+  .modal { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:20px; background:rgba(0,0,0,.75); }
+  .modal[hidden] { display:none; }
+  .modal .box { width:min(320px,100%); display:grid; gap:10px; padding:22px; border-radius:24px; background:var(--surf); border:1px solid var(--line); text-align:center; }
+  .modal button { min-height:46px; border-radius:999px; border:1px solid var(--line); background:var(--tile); color:var(--txt); font:700 14px system-ui,sans-serif; cursor:pointer; }
+  #qSave { background:#ff1010; color:#000; }
+  @media (min-width:900px) and (min-height:500px) { .chart svg { flex:1 1 0; height:auto; min-height:180px; } }
+  .tile .chg { display:inline-block; margin-top:5px; padding:2px 8px; border-radius:99px; font-size:10px; font-weight:700; color:var(--mut); background:rgba(128,128,128,.14); white-space:nowrap; }
+  .tile .chg.ok { color:#30d158; background:rgba(48,209,88,.14); }
+  .tile .chg.warn { color:#ff453a; background:rgba(255,69,58,.18); }
+  .app.crisis { background:radial-gradient(circle at 50% 0,#6e0909,#2b0303 70%); border-color:#ff1010; }
+  body:has(.app.crisis) { background:#240202; }
+  .app.crisis :is(.tile,.chart,.event,.choice,.slide) { background:rgba(120,6,6,.38); border-color:rgba(255,60,60,.55); }
+  html[data-theme=light-readable] body:has(.app.crisis), html[data-theme=light-readable] .app.crisis { background:#ffd9d9; }
+  html[data-theme=light-readable] .app.crisis :is(.tile,.chart,.event,.choice,.slide) { background:#fff0f0; }
+  .modal .box.guide { width:min(520px,100%); max-height:100%; overflow:auto; display:block; text-align:left; padding:0 20px 22px; font-size:13px; line-height:1.5; }
+  .guide header { position:sticky; top:0; display:flex; justify-content:space-between; align-items:center; padding:16px 0 12px; background:var(--surf); }
+  .guide h2 { font-size:22px; color:#ff1010; }
+  .modal .guide header button { width:38px; min-height:38px; }
+  .guide h3 { margin:18px 0 8px; font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--mut); }
+  .goal { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; margin-bottom:10px; text-align:center; }
+  .goal div { padding:14px 6px; border-radius:18px; border:1px solid var(--line); background:var(--tile); }
+  .goal b { display:block; font:800 24px Sora,system-ui,sans-serif; color:#ff1010; }
+  .goal i { font-style:normal; font-size:20px; color:var(--mut); }
+  .guide ul { list-style:none; display:grid; gap:6px; }
+  .guide li { display:flex; gap:12px; align-items:center; padding:10px 12px; border-radius:16px; background:var(--tile); border:1px solid var(--line); }
+  .guide li i { flex:none; width:44px; text-align:center; font-style:normal; font-weight:800; font-size:16px; }
+  .guide li div > b { display:block; }
+  .guide .good i { color:#30d158; } .guide .bad i { color:#ff453a; }
+  @media (max-width:420px) { .hdr-menu { gap:4px; } .hdr-menu .icon-btn { padding:0 8px; } }
+  .hdr-menu .icon-btn { white-space:nowrap; }
+  @media (max-width:420px) { .hdr-menu .icon-btn { font-size:10.5px; padding:0 7px; } .app:has(#screenMenu.active) .brand { font-size:11px; } }
+  @media (max-width:370px) { .app:has(#screenMenu.active) .dot-live { display:none; } }
+  .mylogo { display:none; height:40px; width:auto; }
+  .app:has(#screenMenu.active) .mylogo { display:block; order:2; justify-self:end; }
+  @media (min-width:900px) and (min-height:500px) {
+    .app { position:relative; }
+    .menu-hero p { max-width:none; }
+    .app:has(#screenMenu.active) .mylogo { position:absolute; right:clamp(24px,4vw,72px); bottom:32px; height:64px; }
+  }
+  .mylogo, .app:has(#screenMenu.active) .mylogo { display:none; }
+  body:has(#screenMenu.active) .mylogo { display:block; position:fixed; right:18px; bottom:calc(14px + env(safe-area-inset-bottom,0px)); height:44px; width:auto; z-index:5; pointer-events:none; }
+  @media (max-width:899px), (max-height:499px) { body:has(#screenMenu.active) { padding-bottom:72px; } }
+  @media (min-width:900px) and (min-height:500px) { body:has(#screenMenu.active) .mylogo { right:clamp(24px,4vw,72px); bottom:32px; height:64px; } }
+
+  .modal .box.guide { width:min(540px,100%); height:min(640px,100%); display:flex; flex-direction:column; gap:12px; overflow:hidden; padding:18px; font-size:14.5px; line-height:1.45; animation:gIn .35s cubic-bezier(.16,1,.3,1); }
+  .guide header { position:static; padding:0; background:none; }
+  .gtabs { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:4px; border-radius:99px; background:var(--tile); border:1px solid var(--line); }
+  .modal .gtabs button { min-height:36px; border:0; background:transparent; font-size:12.5px; transition:background .25s,color .25s; }
+  .modal .gtabs button[aria-selected=true] { background:#ff1010; color:#000; }
+  .gbody { flex:1; min-height:0; overflow:auto; }
+  .gbody section[hidden] { display:none; }
+  .gbody section > * { animation:gUp .45s cubic-bezier(.16,1,.3,1) both; }
+  .gbody li { animation:gUp .45s cubic-bezier(.16,1,.3,1) both; }
+  .gbody li:nth-child(2) { animation-delay:.08s; } .gbody li:nth-child(3) { animation-delay:.16s; } .gbody li:nth-child(4) { animation-delay:.24s; }
+  .guide li { padding:13px 14px; gap:14px; }
+  .guide li i { width:42px; height:42px; display:grid; place-items:center; border-radius:13px; background:rgba(128,128,128,.14); color:#ff1010; font-size:17px; }
+  .guide li div > b { font-size:15.5px; margin-bottom:2px; }
+  .guide .good i { color:#30d158; } .guide .bad i { color:#ff453a; }
+  .guide h3 { margin:6px 0 8px; } .guide ul + h3 { margin-top:16px; }
+  .guide p { margin-bottom:10px; }
+  .goal div { animation:gPop .55s cubic-bezier(.34,1.56,.64,1) both; } .goal div:last-child { animation-delay:.15s; }
+  .goal b { font-size:30px; }
+  .modal #gNext { flex:none; background:#ff1010; color:#000; }
+  @keyframes gIn { from { opacity:0; transform:translateY(24px) scale(.96); } }
+  @keyframes gUp { from { opacity:0; transform:translateY(14px); } }
+  @keyframes gPop { from { opacity:0; transform:scale(.6); } }
+  @media (prefers-reduced-motion:reduce) { .guide, .guide * { animation:none !important; } }
+</style>
+</head>
+<body>
+<div id="fxLayer"></div>
+<img class="mylogo" src="data:image/png;base64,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" alt="my55">
+<div id="guide" class="modal" hidden><div class="box guide" role="dialog" aria-modal="true" aria-label="Poradnik">
+  <header><h2>Poradnik</h2><button type="button" id="guideX" aria-label="Zamknij">✕</button></header>
+  <nav class="gtabs" role="tablist"><button type="button" role="tab" data-g="0">Cel</button><button type="button" role="tab" data-g="1">Decyzje</button><button type="button" role="tab" data-g="2">Bonusy</button><button type="button" role="tab" data-g="3">Mandaty</button></nav>
+  <div class="gbody">
+    <section data-p="0" hidden><div class="goal"><div><b>0 mld</b><span>spłać cały dług</span></div><i>+</i><div><b>&gt;&nbsp;50%</b><span>miej poparcie</span></div></div><ul class=""><li><i>1</i><div><b>Czytaj</b>Co miesiąc dostajesz nową sprawę.</div></li><li><i>2</i><div><b>Decyduj</b>Każda decyzja zmienia dług i poparcie.</div></li><li><i>3</i><div><b>Wygraj</b>Oba warunki muszą być spełnione naraz. Spłacony dług bez większości? Grasz dalej.</div></li><li><i>!</i><div><b>Przegrana</b>Tylko gdy poparcie spadnie do 0%.</div></li></ul></section>
+    <section data-p="1" hidden><ul class=""><li><i>☑</i><div><b>Wybór</b>Wskaż jedną z opcji. Skutki poznasz po decyzji.</div></li><li><i>🎚</i><div><b>Suwak · co 3. miesiąc</b>Sam ustawiasz wysokość podatku, podwyżek lub cięć.</div></li><li><i>⏱</i><div><b>Pilne · co 5. miesiąc</b>Masz 12 sekund. Milczenie też ma skutki.</div></li><li><i>🔥</i><div><b>Kryzys · poniżej 40%</b>Ekran robi się czerwony i mogą wypaść sprawy kryzysowe.</div></li></ul></section>
+    <section data-p="2" hidden><h3>Nagrody</h3><ul class="good"><li><i>+4%</i><div>za spłacenie 25%, 50% i 75% długu</div></li><li><i>+3%</i><div>popularna decyzja po co najmniej 2 cięciach</div></li><li><i>−6</i><div>mld długu po 3 miesiącach z poparciem od 60%</div></li></ul><h3>Kary</h3><ul class="bad"><li><i>−4%</i><div>od 3. z rzędu cięcia, które obniża poparcie</div></li><li><i>+4%</i><div>odsetki od długu co 6. miesiąc</div></li><li><i>×1,5</i><div>większe spadki poparcia w kryzysie</div></li><li><i>½</i><div>mniejsze zyski, gdy poparcie ma już 70%</div></li></ul></section>
+    <section data-p="3" hidden><p>Każdy dzień losuje jeden mandat:</p><ul class=""><li><i>🤝</i><div><b>Prosocjalny</b>Cięcia bardziej bolą.</div></li><li><i>📈</i><div><b>Wolny rynek</b>Mocne cięcia spłacają więcej.</div></li><li><i>🌱</i><div><b>Zielony kurs</b>Wydatki są tańsze.</div></li><li><i>📣</i><div><b>Głos ludu</b>Dobre decyzje dają więcej poparcia.</div></li></ul><h3>Seria dni</h3><p>Rośnie, gdy codziennie zagrasz dzisiejsze wyzwanie. Wygrana nie jest wymagana.</p></section>
+  </div>
+  <button type="button" id="gNext">Dalej →</button>
+</div></div>
+<div id="quit" class="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Wyjście z gry">
+  <b>Wyjść do menu?</b>
+  <button type="button" id="qSave">Zapisz postęp i wyjdź</button>
+  <button type="button" id="qReset">Zresetuj i wyjdź</button>
+  <button type="button" id="qBack">Wróć do gry</button>
+</div></div>
+<div id="a11yp" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Czytelność">
+  <b>Czytelność</b>
+  <button type="button" data-th="crimson-55">Ciemny (domyślny)</button>
+  <button type="button" data-th="high-contrast-dark">Wysoki kontrast</button>
+  <button type="button" data-th="light-readable">Jasny, czytelny</button>
+  <label>Rozmiar tekstu: <span id="scv">100%</span><input type="range" id="scr" min="80" max="140" step="5"></label>
+  <button type="button" id="lo">Luźniejsze odstępy w tekstach</button>
+  <button type="button" id="scrst">Przywróć domyślne</button>
+  <button type="button" id="a11yx">Zamknij</button>
+</div></div>
+
+<div class="app" id="app">
+  <div class="hdr">
+    <div class="brand" id="brand"><i class="dot-live"></i> KADENCJA <span id="hdrDate" style="color:var(--mut);font-weight:600;"></span></div>
+    <div class="hdr-menu">
+      <a class="icon-btn" href="/gry">← Gry</a>
+      <button type="button" class="icon-btn" id="guideBtn" aria-haspopup="dialog">Poradnik</button>
+      <button type="button" class="icon-btn" id="a11y" aria-haspopup="dialog">Aa Czytelność</button>
+    </div>
+    <div class="hdr-right">
+      <button class="icon-btn" id="navMenu">Menu</button>
+      <button class="icon-btn" id="navCal">Kalendarz</button>
+      <button class="icon-btn" id="soundBtn" title="Dźwięk">🔊</button>
+    </div>
+  </div>
+
+  <!-- EKRAN 1: MENU GŁÓWNE -->
+  <section class="screen active" id="screenMenu">
+    <div class="col"><div class="menu-hero">
+      <small>Codzienny symulator władzy</small>
+      <h1>Kadencja</h1>
+      <p>Spłać dług państwa i utrzymaj poparcie &gt;&nbsp;50%.</p>
+    </div>
+    </div>
+<div class="col"><div class="menu-stats">
+      <div class="mstat"><b id="mStreak">0</b><span>Seria dni</span></div>
+      <div class="mstat"><b id="mWins">0</b><span>Wygrane</span></div>
+      <div class="mstat"><b id="mDeck">60+</b><span>Decyzji</span></div>
+    </div>
+    <div class="menu-actions">
+      <button class="cta" id="playTodayBtn">Graj wyzwanie dnia</button>
+      <button class="cta secondary" id="openCalBtn">Kalendarz dni</button>
+    </div>
+  </div>
+  </section>
+
+  <!-- EKRAN 2: DUŻY KALENDARZ -->
+  <section class="screen" id="screenCal">
+    <div class="col"><div class="cal-card">
+      <div class="cal-head">
+        <h2 id="calMonthTitle">Grudzień 2026</h2>
+        <div class="cal-nav">
+          <button class="icon-btn" id="prevMonth">‹</button>
+          <button class="icon-btn" id="nextMonth">›</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="countdown">Nowy dzień za <b id="countdown">--:--:--</b></div>
+    </div>
+    </div>
+<div class="col"><div class="cal-preview" id="calPreview">
+      <div class="cal-preview-top">
+        <strong id="prevDate">Wybierz dzień</strong>
+        <span class="pill-top" id="prevStatus">—</span>
+      </div>
+      <p style="font-size:12.5px;color:var(--mut);" id="prevDesc">Kliknij dowolny dzień do dzisiaj, aby zobaczyć dane i zagrać w jego seed.</p>
+      <button class="cta hidden" id="playSelectedDayBtn">Uruchom ten dzień</button>
+    </div>
+  </div>
+  </section>
+
+  <!-- EKRAN 3: GRA -->
+  <section class="screen" id="screenGame">
+    <div class="col"><div class="hdr" style="padding:0 2px;">
+      <div class="pill-top streak" id="streakPill">🔥 0</div>
+      <div class="pill-top" id="turnPill">Mies. 1</div>
+    </div>
+
+    <div class="hero">
+      <div class="tile" id="debtTile">
+        <small>Dług państwa</small>
+        <span class="chg" id="debtChg"></span>
+        <strong id="debt">100 mld</strong>
+        <div class="pbar"><i id="debtBar"></i></div>
+      </div>
+      <div class="tile" id="popTile">
+        <small>Poparcie (wygrana > 50%)</small>
+        <span class="chg" id="popChg"></span>
+        <strong id="pop">58%</strong>
+        <span class="sub" id="popSub">Większość</span>
+      </div>
+    </div>
+
+    <div class="chart">
+      <div class="chart-top">
+        <span>Sondaże</span>
+        <span class="chart-badge ok" id="chartBadge">↑ Bezpiecznie</span>
+      </div>
+      <svg id="chartSvg" role="img" aria-label="Poparcie w kolejnych miesiącach"></svg>
+    </div>
+
+    <div class="ideo" id="ideoBox"></div>
+    <div class="combo" id="comboBox">⚡ Seria: ×2</div>
+    <div class="banner" id="banner">⚠️ Poniżej 40%! Strajki i kryzys — zła decyzja może Cię obalić.</div>
+
+    </div>
+<div class="col"><div class="event" id="evBox">
+      <div class="ev-head">
+        <span class="cat" id="evCat">Start</span>
+        <span class="ev-num" id="evNum">#1</span>
+      </div>
+      <h2 id="evTitle">...</h2>
+      <p id="evDesc">...</p>
+    </div>
+
+    <div class="react" id="reactBox"><small>Reakcja kraju</small><span id="reactTxt"></span></div>
+    <div class="choices" id="choices"></div>
+    <button class="cta hidden" id="nextBtn">Następny miesiąc →</button>
+    <button class="cta secondary hidden" id="copyBtn">Kopiuj wynik dnia</button>
+    <div class="footer-note" id="nextDailyTxt"></div>
+  </div>
+  </section>
+</div>
+
+<script>
+// === DATY I SEED ===
+const localDay = (back = 0) => { const d = new Date(); d.setDate(d.getDate() - back); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+let REAL_TODAY = localDay();
+function fmtDate(y, m, d) {
+  return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+function seededRand(dateStr) {
+  let s = dateStr.split('').reduce((a,c)=>a+c.charCodeAt(0)*41, 0);
+  return () => (s = (s*1664525+1013904223)%4294967296)/4294967296;
+}
+
+// === STORAGE ===
+const LS_RESULTS = 'mandat_results_v1';
+const LS_SAVE = 'mandat_save_v1', LS_LAST_PLAY = 'mandat_last_play_v1';
+const LS_STREAK = 'mandat_streak_v1';
+const LS_LAST_WIN = 'mandat_last_win_v1';
+const results = JSON.parse(localStorage.getItem(LS_RESULTS) || '{}');
+let streak = Number(localStorage.getItem(LS_STREAK) || 0);
+
+// === DŹWIĘK I EFEKTY ===
+let soundOn = true, actx;
+function beep(f=520, d=0.06, type='sine', vol=0.05) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(vol, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + d);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + d);
+  } catch {}
+}
+function chordWin() {
+  beep(523, 0.16, 'triangle', 0.05);
+  setTimeout(()=>beep(659, 0.18, 'triangle', 0.05), 90);
+  setTimeout(()=>beep(784, 0.28, 'triangle', 0.06), 180);
+}
+const fxLayer = document.getElementById('fxLayer');
+function floatText(el, txt, color) {
+  const r = el.getBoundingClientRect();
+  const d = document.createElement('div');
+  d.className = 'float-txt'; d.textContent = txt; d.style.color = color;
+  d.style.left = (r.left + r.width/2) + 'px'; d.style.top = (r.top + 8) + 'px';
+  fxLayer.appendChild(d); setTimeout(()=>d.remove(), 980);
+}
+function burstConfetti(count=34) {
+  const colors = ['#30d158','#0a84ff','#ff9f0a','#f5f5f7','#bf5af2'];
+  const cx = window.innerWidth/2, cy = window.innerHeight/2;
+  for (let i=0;i<count;i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti'; p.style.left = cx + 'px'; p.style.top = cy + 'px';
+    p.style.background = colors[i % colors.length];
+    const ang = Math.random()*Math.PI*2, dist = 70 + Math.random()*160;
+    p.style.setProperty('--tx', Math.cos(ang)*dist + 'px');
+    p.style.setProperty('--ty', (Math.sin(ang)*dist - 40) + 'px');
+    p.style.setProperty('--rot', (Math.random()*540 - 270) + 'deg');
+    fxLayer.appendChild(p); setTimeout(()=>p.remove(), 1350);
+  }
+}
+
+// === IDEOLOGIE ===
+const IDEOS = [
+  { id:'soc', name:'Prosocjalny mandat', desc:'Cięcia mocniej uderzają w poparcie' },
+  { id:'mkt', name:'Wolny rynek', desc:'Premia za twarde oszczędności' },
+  { id:'eco', name:'Zielony kurs', desc:'Łagodniejszy koszt inwestycji' },
+  { id:'pop', name:'Głos ludu', desc:'Silniejsza reakcja na dobre decyzje' }
+];
+
+// === 64 DECYZJE (ponad 60 miesięcy) ===
+const EVENTS = [
+  { cat:'Edukacja', title:'Cięcia w oświacie', desc:'Budżet szkół świeci pustkami. Rynki czekają na twardy ruch.', opts:[
+    { l:'Obniż wydatki na edukację', d:-22, p:-12, r:'Nauczyciele i rodzice wychodzą na ulice. „Rząd oszczędza na dzieciach!”' },
+    { l:'Chroń szkoły, podnieś akcyzę', d:-10, p:-4, r:'Szkoły ocalone, ale kierowcy i sklepy narzekają na droższe paliwo.' }
+  ]},
+  { cat:'Edukacja', title:'Podwyżki dla nauczycieli', desc:'Związki grożą strajkiem przed egzaminami.', opts:[
+    { l:'Odmów podwyżek w tym roku', d:-14, p:-10, r:'W wielu szkołach zaczyna się strajk ostrzegawczy.' },
+    { l:'Daj podwyżki od września', d:+12, p:+9, r:'Rodzice oddychają z ulgą, a sondaże idą w górę.' }
+  ]},
+  { cat:'Edukacja', title:'Reforma podstawy programowej', desc:'Eksperci spierają się o nowy program i podręczniki.', opts:[
+    { l:'Wdróż tanim kosztem', d:-9, p:-5, r:'Część nauczycieli narzeka na chaos w materiałach.' },
+    { l:'Sfinansuj pełne szkolenia', d:+10, p:+7, r:'Szkoły chwalą przygotowanie, ale budżet to odczuł.' }
+  ]},
+  { cat:'Edukacja', title:'Stypendia dla studentów', desc:'Uczelnie proszą o waloryzację wsparcia socjalnego.', opts:[
+    { l:'Zamroź stypendia', d:-11, p:-7, r:'Studenci organizują protesty pod rektoratami.' },
+    { l:'Podnieś progi stypendialne', d:+9, p:+8, r:'Akademiki zyskują głos w sondażach.' }
+  ]},
+  { cat:'Zdrowie', title:'Kolejki w szpitalach', desc:'Szpitale proszą o pilną dotację przed zamknięciem oddziałów.', opts:[
+    { l:'Odmów dotacji', d:-20, p:-14, r:'Media pokazują przepełnione SOR-y. Sondaże lecą w dół.' },
+    { l:'Dosyp pieniędzy', d:+14, p:+10, r:'„Wreszcie ktoś zadbał o pacjentów” — poparcie odbija.' }
+  ]},
+  { cat:'Zdrowie', title:'Składka zdrowotna', desc:'Przedsiębiorcy chcą obniżki składki, budżet potrzebuje wpływów.', opts:[
+    { l:'Zostaw wyższą składkę', d:-15, p:-6, r:'Małe firmy narzekają, ale kasa na leczenie się zgadza.' },
+    { l:'Obniż składkę dla firm', d:+10, p:+7, r:'Biznes świętuje, a lekarze pytają o finansowanie.' }
+  ]},
+  { cat:'Zdrowie', title:'Cyfrowe e-recepty i telemedycyna', desc:'Program może skrócić kolejki do specjalistów.', opts:[
+    { l:'Ogranicz finansowanie projektu', d:-8, p:-4, r:'Pacjenci znów dzwonią do rejestracji o świcie.' },
+    { l:'Rozwiń system na cały kraj', d:+8, p:+6, r:'Szybszy dostęp do lekarzy poprawia nastroje.' }
+  ]},
+  { cat:'Zdrowie', title:'Program profilaktyki', desc:'Kampania badań przesiewowych wymaga sporego budżetu.', opts:[
+    { l:'Przesuń na przyszły rok', d:-7, p:-3, r:'Brak wyraźnej reakcji, ale eksperci kręcą głową.' },
+    { l:'Uruchom program teraz', d:+11, p:+7, r:'Samorządy i media chwalą inicjatywę.' }
+  ]},
+  { cat:'Podatki', title:'Podatek od gigantów', desc:'Korporacje płacą ułamek stawki. Możesz je docisnąć.', opts:[
+    { l:'Wprowadź nowy podatek', d:-24, p:-2, r:'Eksperci straszą ucieczką firm, ale wyborcy klaszczą.' },
+    { l:'Zostaw niskie stawki', d:+4, p:+4, r:'Biznes chwali spokój, choć ludzie pytają o dług.' }
+  ]},
+  { cat:'Podatki', title:'Stawka VAT na żywność', desc:'Tymczasowe obniżenie VAT wygasa w przyszłym miesiącu.', opts:[
+    { l:'Przywróć pełny VAT', d:-18, p:-11, r:'Paragony w sklepach wywołują falę złości.' },
+    { l:'Przedłuż zerowy VAT', d:+11, p:+9, r:'Klienci przy kasach odetchnęli z ulgą.' }
+  ]},
+  { cat:'Podatki', title:'Podatek od luksusu', desc:'Wille, jachty i drogie auta mogą szybko zasilić skarb państwa.', opts:[
+    { l:'Opodatkuj najbogatszych', d:-16, p:+4, r:'Zwykli wyborcy biją brawo, elity grożą wyjazdem.' },
+    { l:'Odpuść nowy podatek', d:+3, p:-3, r:'Opozycja krzyczy, że chronisz milionerów.' }
+  ]},
+  { cat:'Podatki', title:'Abolicja podatkowa', desc:'Jednorazowy program może ściągnąć zaległy kapitał.', opts:[
+    { l:'Ogłoś abolicję', d:-14, p:-6, r:'Uczciwi podatnicy czują niesmak.' },
+    { l:'Zostaw twarde kontrole', d:-5, p:+2, r:'Skarbówka notuje stabilne wpływy.' }
+  ]},
+  { cat:'Emerytury', title:'Waloryzacja świadczeń', desc:'Seniorzy oczekują podwyżki wyrównującej inflację.', opts:[
+    { l:'Zamroź podwyżki na rok', d:-26, p:-15, r:'Głośny protest emerytów przed parlamentem.' },
+    { l:'Wypłać pełną waloryzację', d:+12, p:+11, r:'Seniorzy świętują, a rząd notuje skok w sondażach.' }
+  ]},
+  { cat:'Emerytury', title:'Wiek emerytalny', desc:'Fundusz emerytalny jest na minusie.', opts:[
+    { l:'Podnieś wiek o 1 rok', d:-28, p:-16, r:'Największy gniew wyborców od początku kadencji.' },
+    { l:'Nie ruszaj wieku', d:+6, p:+6, r:'Ludzie chwalą obietnicę, ekonomiści ostrzegają.' }
+  ]},
+  { cat:'Emerytury', title:'Dodatkowe świadczenie roczne', desc:'Koalicja naciska na wypłatę bonusu dla seniorów.', opts:[
+    { l:'Odmów wypłaty', d:-15, p:-9, r:'Część wyborców odwraca się od rządu.' },
+    { l:'Wypłać bonus', d:+13, p:+9, r:'Szybki wzrost poparcia wśród starszych roczników.' }
+  ]},
+  { cat:'Energia', title:'Tarcze osłonowe', desc:'Ceny prądu rosną. Ludzie boją się rachunków.', opts:[
+    { l:'Znieś dopłaty do prądu', d:-20, p:-12, r:'Rachunki w skrzynkach wywołują wściekłość.' },
+    { l:'Przedłuż mrożenie cen', d:+15, p:+10, r:'Ludzie oddychają z ulgą.' }
+  ]},
+  { cat:'Energia', title:'Budowa elektrowni', desc:'Inwestycja w czystą energię to koszt dziś i spokój jutro.', opts:[
+    { l:'Odłóż inwestycję', d:-16, p:-5, r:'Budżet oddycha, eksperci ostrzegają przed brakami.' },
+    { l:'Rozpocznij budowę', d:+13, p:+8, r:'Młodzi i biznes chwalą odważny kurs.' }
+  ]},
+  { cat:'Energia', title:'Magazyny energii', desc:'Sieć wymaga stabilizacji przy szczytach poboru.', opts:[
+    { l:'Zostaw to rynkowi', d:-6, p:-3, r:'Brak szybkich efektów, ale bez strat w budżecie.' },
+    { l:'Sfinansuj sieć magazynów', d:+11, p:+6, r:'Mniej awarii w regionach.' }
+  ]},
+  { cat:'Urzędy', title:'Odchudzenie ministerstw', desc:'Możesz zlikwidować zbędne agencje i ograniczyć etaty.', opts:[
+    { l:'Tnij etaty w urzędach', d:-16, p:+5, r:'„Nareszcie biorą się za siebie!” — brawa w sieci.' },
+    { l:'Powołaj zespół ds. reform', d:+7, p:-3, r:'Wyborcy widzą w tym kolejne stołki.' }
+  ]},
+  { cat:'Urzędy', title:'Cyfryzacja administracji', desc:'Nowy system skróci kolejki, ale wymaga zaliczki.', opts:[
+    { l:'Zainwestuj w cyfryzację', d:+8, p:+7, r:'Załatwienie spraw z telefonu zbiera świetne oceny.' },
+    { l:'Zostaw papierowe wnioski', d:-9, p:-5, r:'Ludzie dalej stoją w kolejkach.' }
+  ]},
+  { cat:'Urzędy', title:'Przeniesienie agencji do regionów', desc:'Decentralizacja ma ożywić mniejsze miasta.', opts:[
+    { l:'Anuluj przenosiny', d:-8, p:-3, r:'Mniejsze miasta czują się pominięte.' },
+    { l:'Przenieś urzędy', d:+9, p:+5, r:'Lokalny rynek pracy zyskuje.' }
+  ]},
+  { cat:'Transport', title:'Prywatyzacja kolei', desc:'Fundusz chce odkupić część linii kolejowych.', opts:[
+    { l:'Sprzedaj udziały', d:-25, p:-9, r:'Budżet oddycha, związki ogłaszają strajk.' },
+    { l:'Zachowaj w rękach państwa', d:+6, p:+6, r:'Gazety chwalą ochronę majątku.' }
+  ]},
+  { cat:'Transport', title:'Bramki na autostradach', desc:'Powrót opłat przyniesie miliardy, ale wkurzy kierowców.', opts:[
+    { l:'Przywróć opłaty', d:-14, p:-8, r:'Na wjazdach znów korki.' },
+    { l:'Zostaw darmowe odcinki', d:+5, p:+6, r:'Kierowcy są zachwyceni.' }
+  ]},
+  { cat:'Transport', title:'Rozbudowa portów', desc:'Inwestycja zwiększy eksport, ale obciąży budżet.', opts:[
+    { l:'Wstrzymaj przetarg', d:-10, p:-4, r:'Eksporterzy narzekają na wolniejsze tempo.' },
+    { l:'Podpisz umowę', d:+12, p:+6, r:'Porty zyskują nowe kontrakty.' }
+  ]},
+  { cat:'Bezpieczeństwo', title:'Kontrakt zbrojeniowy', desc:'Sojusznicy naciskają na szybki zakup sprzętu.', opts:[
+    { l:'Przesuń zakup na później', d:-18, p:-6, r:'Część wyborców docenia oszczędność.' },
+    { l:'Podpisz kontrakt teraz', d:+14, p:+8, r:'Poczucie bezpieczeństwa rośnie.' }
+  ]},
+  { cat:'Bezpieczeństwo', title:'Podwyżki dla policji', desc:'W komendach brakuje rąk do pracy.', opts:[
+    { l:'Wstrzymaj podwyżki', d:-11, p:-6, r:'Związki mówią o fali odejść.' },
+    { l:'Zwiększ budżet służb', d:+9, p:+6, r:'Sprawniejsze patrole poprawiają nastroje.' }
+  ]},
+  { cat:'Bezpieczeństwo', title:'Obrona cywilna i schrony', desc:'Audyt wykazał braki w infrastrukturze ochronnej.', opts:[
+    { l:'Tylko przegląd istniejących', d:-6, p:-3, r:'Samorządy oczekują więcej.' },
+    { l:'Program modernizacji schronów', d:+12, p:+7, r:'Wzrost zaufania w sondażach.' }
+  ]},
+  { cat:'Kultura', title:'Dotacje na media publiczne', desc:'Czas obciąć albo utrzymać finansowanie.', opts:[
+    { l:'Odetnij finansowanie', d:-14, p:+4, r:'Młodzi klaszczą, twórcy protestują.' },
+    { l:'Zwiększ budżet mediów', d:+8, p:-3, r:'W sieci zarzuty o propagandę.' }
+  ]},
+  { cat:'Kultura', title:'Festiwal i dziedzictwo', desc:'Wniosek o finansowanie dużego cyklu wydarzeń.', opts:[
+    { l:'Odrzuć wniosek', d:-5, p:-2, r:'Mały niesmak w środowisku.' },
+    { l:'Wesprzyj wydarzenie', d:+6, p:+4, r:'Miasta zyskały promocję.' }
+  ]},
+  { cat:'Mieszkalnictwo', title:'Program tanich kredytów', desc:'Młodzi czekają na pomoc przy zakupie mieszkania.', opts:[
+    { l:'Odrzuć program', d:-12, p:-9, r:'W sieci wrze: „Brak szans na własne M!”' },
+    { l:'Uruchom dopłaty', d:+16, p:+12, r:'Kolejki w bankach i entuzjazm.' }
+  ]},
+  { cat:'Mieszkalnictwo', title:'Podatek od pustostanów', desc:'Tysiące mieszkań stoi pusto w centrach miast.', opts:[
+    { l:'Wprowadź podatek', d:-15, p:+6, r:'Większość uważa to za sprawiedliwe.' },
+    { l:'Nie ingeruj w rynek', d:+2, p:-4, r:'Najemcy wściekli na czynsze.' }
+  ]},
+  { cat:'Mieszkalnictwo', title:'TBS i mieszkania na wynajem', desc:'Samorządy chcą budować tanie bloki komunalne.', opts:[
+    { l:'Odmów dotacji', d:-10, p:-6, r:'Spór o politykę mieszkaniową.' },
+    { l:'Uruchom fundusz budowy', d:+13, p:+8, r:'Dobre przyjęcie w dużych miastach.' }
+  ]},
+  { cat:'Gospodarka', title:'Sprzedaż rezerw złota', desc:'Kurs złota jest wysoki — możesz szybko spłacić dług.', opts:[
+    { l:'Sprzedaj część rezerw', d:-22, p:-3, r:'Dług ostro spada, pojawiają się pytania.' },
+    { l:'Zostaw rezerwy w skarbcu', d:+3, p:+3, r:'Ekonomiści chwalą ostrożność.' }
+  ]},
+  { cat:'Gospodarka', title:'Prywatyzacja spółki paliwowej', desc:'Inwestorzy oferują ogromną sumę za pakiet akcji.', opts:[
+    { l:'Sprzedaj pakiet', d:-24, p:-8, r:'Szybka gotówka, opozycja krzyczy.' },
+    { l:'Zachowaj pełną kontrolę', d:+4, p:+5, r:'Wyborcy doceniają bezpieczeństwo.' }
+  ]},
+  { cat:'Gospodarka', title:'Ulga na eksport', desc:'Firmy chcą odliczeń za wejście na nowe rynki.', opts:[
+    { l:'Odrzuć ulgę', d:-7, p:-2, r:'Eksporterzy rozczarowani.' },
+    { l:'Wprowadź ulgę', d:+8, p:+5, r:'Wzrost zamówień zagranicznych.' }
+  ]},
+  { cat:'Społeczeństwo', title:'Świadczenie na dziecko', desc:'Decyzja o dopłatach dla rodzin.', opts:[
+    { l:'Zamroź kwotę', d:-17, p:-10, r:'Rodziny narzekają na inflację.' },
+    { l:'Podnieś świadczenie', d:+15, p:+12, r:'Duży wzrost poparcia wśród rodzin.' }
+  ]},
+  { cat:'Społeczeństwo', title:'Bezpłatny transport lokalny', desc:'Dopłaty do autobusów w małych miastach.', opts:[
+    { l:'Odmów dopłaty', d:-10, p:-6, r:'Mniejsze gminy czują się pominięte.' },
+    { l:'Sfinansuj program', d:+9, p:+7, r:'Autobusy pełne, lokalne sondaże w górę.' }
+  ]},
+  { cat:'Społeczeństwo', title:'Karta seniora i zniżki', desc:'Pakiet ulg na kulturę i leki.', opts:[
+    { l:'Ogranicz pakiet', d:-6, p:-4, r:'Spadek notowań wśród seniorów.' },
+    { l:'Rozszerz zniżki', d:+7, p:+6, r:'Pozytywny odbiór społeczny.' }
+  ]},
+  { cat:'Sport', title:'Organizacja wielkiego turnieju', desc:'Prestiżowe wydarzenie wymaga gwarancji rządowych.', opts:[
+    { l:'Wycofaj kandydaturę', d:-13, p:-4, r:'Kibice zawiedzeni, budżet cały.' },
+    { l:'Przyjmij turniej', d:+12, p:+9, r:'Euforia kibiców i skok optymizmu.' }
+  ]},
+  { cat:'Sport', title:'Orliki i boiska szkolne', desc:'Remont infrastruktury sportowej w powiatach.', opts:[
+    { l:'Tylko doraźne łaty', d:-5, p:-2, r:'Brak większego echa.' },
+    { l:'Ogólnopolski remont', d:+8, p:+6, r:'Młodzież i rodzice zadowoleni.' }
+  ]},
+  { cat:'Technologia', title:'Grant na AI i chipy', desc:'Krajowe firmy chcą zbudować centrum obliczeniowe.', opts:[
+    { l:'Odrzuć wniosek', d:-10, p:-3, r:'Startupy wyjeżdżają za granicę.' },
+    { l:'Przyznaj grant', d:+10, p:+7, r:'Media chwalą nowoczesny kurs.' }
+  ]},
+  { cat:'Technologia', title:'Cyberbezpieczeństwo sieci', desc:'Audyt ostrzega przed atakami na infrastrukturę.', opts:[
+    { l:'Minimalny pakiet', d:-5, p:-3, r:'Eksperci mówią o ryzyku.' },
+    { l:'Pełna tarcza cyber', d:+9, p:+5, r:'Spokój w instytucjach.' }
+  ]},
+  { cat:'Rolnictwo', title:'Skup interwencyjny zbóż', desc:'Rolnicy domagają się stabilizacji cen.', opts:[
+    { l:'Brak interwencji', d:-12, p:-9, r:'Protesty na drogach krajowych.' },
+    { l:'Uruchom skup', d:+12, p:+8, r:'Blokady znikają, sondaże rosną.' }
+  ]},
+  { cat:'Rolnictwo', title:'Dopłaty do nawozów', desc:'Koszty produkcji uderzają w gospodarstwa.', opts:[
+    { l:'Zakończ dopłaty', d:-11, p:-7, r:'Związki rolnicze zapowiadają marsz.' },
+    { l:'Przedłuż dopłaty', d:+10, p:+7, r:'Ulga na wsi.' }
+  ]},
+  { cat:'Środowisko', title:'Strefy czystego transportu', desc:'Duże miasta chcą ograniczyć wjazd starych aut.', opts:[
+    { l:'Wstrzymaj przepisy', d:-4, p:+5, r:'Kierowcy odetchnęli, UE krytykuje.' },
+    { l:'Wprowadź strefy', d:+5, p:-7, r:'Spór między ekologami a kierowcami.' }
+  ]},
+  { cat:'Środowisko', title:'Program wymiany pieców', desc:'Walka ze smogiem w sezonie grzewczym.', opts:[
+    { l:'Zmniejsz dotacje', d:-9, p:-5, r:'Wolniejsze tempo wymiany.' },
+    { l:'Zwiększ dotacje', d:+10, p:+6, r:'Lepsze powietrze i brawa.' }
+  ]},
+  { cat:'Praca', title:'Płaca minimalna', desc:'Negocjacje rządu, związków i pracodawców.', opts:[
+    { l:'Niska podwyżka', d:-8, p:-6, r:'Pracownicy rozczarowani.' },
+    { l:'Wysoka podwyżka', d:+9, p:+7, r:'Wzrost konsumpcji i poparcia.' }
+  ]},
+  { cat:'Praca', title:'Skrócony tydzień pracy', desc:'Pilotaż 4-dniowego tygodnia w wybranych firmach.', opts:[
+    { l:'Odrzuć pilotaż', d:-4, p:-4, r:'Młodsi wyborcy kręcą nosem.' },
+    { l:'Uruchom pilotaż', d:+7, p:+8, r:'Ogromny szum w sieci i skok poparcia.' }
+  ]},
+  { cat:'Finanse', title:'Emisja obligacji oszczędnościowych', desc:'Możesz sfinansować część długu u obywateli.', opts:[
+    { l:'Wyemituj nową transzę', d:-12, p:+2, r:'Oszczędzający chętnie kupują.' },
+    { l:'Odpuść emisję', d:+3, p:0, r:'Brak zmian.' }
+  ]},
+  { cat:'Finanse', title:'Rewizja ulg inwestycyjnych', desc:'Ministerstwo finansów szuka luk w systemie.', opts:[
+    { l:'Zamknij luki', d:-14, p:-3, r:'Budżet zyskuje, część firm protestuje.' },
+    { l:'Zostaw jak jest', d:+4, p:+2, r:'Spokój na rynkach.' }
+  ]},
+  { cat:'Prawo', title:'Reforma sądów', desc:'Spór o czas trwania postępowań.', opts:[
+    { l:'Szybka ustawa bez konsultacji', d:-6, p:-6, r:'Polaryzacja w mediach.' },
+    { l:'Cyfryzacja akt i kompromis', d:+6, p:+4, r:'Ostrożne poparcie.' }
+  ]},
+  { cat:'Media', title:'Przejrzystość reklam państwowych', desc:'Audyt wydatków promocyjnych spółek.', opts:[
+    { l:'Utajnienie raportu', d:-2, p:-8, r:'Afera w komentarzach.' },
+    { l:'Pełna jawność', d:-4, p:+6, r:'Zysk wizerunkowy.' }
+  ]},
+  { cat:'Turystyka', title:'Bon turystyczny', desc:'Wsparcie branży hotelarskiej poza sezonem.', opts:[
+    { l:'Brak bonu', d:-6, p:-3, r:'Kurorty narzekają.' },
+    { l:'Uruchom bon', d:+9, p:+6, r:'Ruch w regionach.' }
+  ]},
+  { cat:'Nauka', title:'Fundusz badań podstawowych', desc:'Wniosek o zwiększenie budżetu PAN i instytutów.', opts:[
+    { l:'Odmów', d:-5, p:-2, r:'Środowisko naukowe zawiedzione.' },
+    { l:'Zwiększ granty', d:+7, p:+4, r:'Dobra prasa.' }
+  ]},
+  { cat:'Samorząd', title:'Udział gmin w PIT', desc:'Samorządy domagają się większego udziału w podatkach.', opts:[
+    { l:'Zostaw stary podział', d:-11, p:-7, r:'Wójtowie i burmistrzowie protestują.' },
+    { l:'Zwiększ udział gmin', d:+11, p:+8, r:'Lokalne władze zadowolone.' }
+  ]},
+  { cat:'Komunikacja', title:'Szybki internet na wsi', desc:'Światłowód w wykluczonych cyfrowo powiatach.', opts:[
+    { l:'Odłóż', d:-6, p:-3, r:'Brak zmian.' },
+    { l:'Sfinansuj sieć', d:+8, p:+6, r:'Mieszkańcy chwalą.' }
+  ]},
+  { cat:'Demografia', title:'Ulgi dla powracających z emigracji', desc:'Zachęta do powrotu specjalistów.', opts:[
+    { l:'Odrzuć', d:-4, p:-2, r:'Brak reakcji.' },
+    { l:'Wprowadź ulgi', d:+6, p:+4, r:'Pozytywne komentarze.' }
+  ]},
+  { cat:'Handel', title:'Niedziela handlowa', desc:'Spór o godziny otwarcia sklepów.', opts:[
+    { l:'Zostaw zakaz', d:+2, p:-3, r:'Część klientów narzeka.' },
+    { l:'Przywróć handel', d:-5, p:+4, r:'Galerie pełne, związki krytykują.' }
+  ]},
+  { cat:'Klimat', title:'Zalesianie nieużytków', desc:'Program sadzenia lasów na gruntach rolnych.', opts:[
+    { l:'Tylko pilotaż', d:-3, p:0, r:'Neutralnie.' },
+    { l:'Pełny program', d:+7, p:+5, r:'Dobre notowania.' }
+  ]},
+  { cat:'Kredyty', title:'Wakacje kredytowe', desc:'Zawieszenie rat dla kredytobiorców.', opts:[
+    { l:'Odmów', d:-4, p:-7, r:'Kredytobiorcy wściekli.' },
+    { l:'Wprowadź wakacje', d:+8, p:+9, r:'Duży skok poparcia.' }
+  ]},
+  { cat:'Import', title:'Cła na tani import', desc:'Ochrona krajowych producentów.', opts:[
+    { l:'Brak ceł', d:+2, p:-3, r:'Fabryki narzekają.' },
+    { l:'Wprowadź cła', d:-9, p:+3, r:'Krajowy przemysł bije brawo.' }
+  ]},
+  { cat:'Budżet', title:'Audyt wydatków zbrojnych', desc:'Kontrola marż u podwykonawców.', opts:[
+    { l:'Odłóż audyt', d:+3, p:-2, r:'Podejrzenia o ukrywanie kosztów.' },
+    { l:'Przeprowadź audyt', d:-10, p:+5, r:'Oszczędności i zaufanie.' }
+  ]},
+  { cat:'Sprawiedliwość', title:'Fundusz wsparcia ofiar', desc:'Dodatkowe środki na pomoc prawną.', opts:[
+    { l:'Brak zmian', d:-3, p:-2, r:'Niewielka krytyka.' },
+    { l:'Zwiększ fundusz', d:+5, p:+4, r:'Dobre przyjęcie.' }
+  ]}
+];
+
+const CRISIS_EVENTS = [
+  { cat:'KRYZYS · STRAJK GENERALNY', title:'Paraliż kraju!', desc:'Poniżej 40% poparcia. Kolej, porty i fabryki stoją.', crisis:true, opts:[
+    { l:'Wypłać awaryjny pakiet socjalny', d:+24, p:+12, r:'Strajk pęka, ale dług wystrzelił w górę.' },
+    { l:'Wyślij służby i tnij koszty', d:-12, p:-26, r:'Zamieszki na ulicach. Rząd ledwo zipie.' }
+  ]},
+  { cat:'KRYZYS · WOTUM NIEUFNOŚCI', title:'Sejm chce Twojej głowy', desc:'Koalicja pęka. Jeden zły ruch kończy kadencję.', crisis:true, opts:[
+    { l:'Rozdaj stanowiska i dotacje', d:+20, p:+9, r:'Kupujesz czas, ale kasa świeci pustkami.' },
+    { l:'Zignoruj ultimatum', d:-6, p:-32, r:'Opozycja ma większość — to może być koniec.' }
+  ]},
+  { cat:'KRYZYS · PANIKA RYNKÓW', title:'Ucieczka kapitału', desc:'Agencje ratingowe tną ocenę, a tłumy blokują resort finansów.', crisis:true, opts:[
+    { l:'Zamroź wypłaty i ratuj rating', d:-14, p:-28, r:'Rynki odetchnęły, ale ulica wściekła.' },
+    { l:'Gwarantuj wszystko długiem', d:+28, p:+11, r:'Spokój na chwilę — rachunek jest potworny.' }
+  ]}
+];
+
+// === NAWIGACJA ===
+const $ = id => document.getElementById(id);
+function showScreen(name) {
+  // czerwone (lub zielone) tło należy tylko do ekranu gry
+  if (name !== 'screenGame') { $('app').classList.remove('crisis', 'win'); $('brand').classList.remove('alert'); }
+  ['screenMenu','screenCal','screenGame'].forEach(id => $(id).classList.toggle('active', id === name));
+  if (name === 'screenMenu') renderMenu();
+  if (name === 'screenCal') renderCalendar();
+}
+$('navMenu').onclick = () => showScreen('screenMenu');
+$('navCal').onclick = () => showScreen('screenCal');
+$('openCalBtn').onclick = () => showScreen('screenCal');
+$('soundBtn').onclick = () => { soundOn = !soundOn; $('soundBtn').textContent = soundOn ? '🔊' : '🔇'; };
+
+function renderMenu() {
+  const wins = Object.values(results).filter(r => r.win).length;
+  $('mStreak').textContent = liveStreak();
+  $('playTodayBtn').textContent = readSaves()[REAL_TODAY] ? 'Kontynuuj wyzwanie dnia' : 'Graj wyzwanie dnia';
+  $('mWins').textContent = wins;
+  $('mDeck').textContent = EVENTS.length;
+}
+
+// === KALENDARZ ===
+let calYear = Number(REAL_TODAY.slice(0,4));
+let calMonth = Number(REAL_TODAY.slice(5,7)) - 1;
+let selectedDay = REAL_TODAY;
+
+const MONTHS = ['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
+
+function renderCalendar() {
+  $('calMonthTitle').textContent = `${MONTHS[calMonth]} ${calYear}`;
+  const firstDow = (new Date(calYear, calMonth, 1).getDay() + 6) % 7;
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const dows = ['Pn','Wt','Śr','Cz','Pt','Sb','Nd'];
+
+  let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
+  for (let i=0;i<firstDow;i++) html += `<div class="cal-day empty"></div>`;
+
+  for (let d=1;d<=daysInMonth;d++) {
+    const ds = fmtDate(calYear, calMonth, d);
+    const isFuture = ds > REAL_TODAY;
+    const isToday = ds === REAL_TODAY;
+    const res = results[ds];
+    const cls = ['cal-day'];
+    if (isFuture) cls.push('future');
+    if (isToday) cls.push('today');
+    if (res) cls.push(res.win ? 'win' : 'lose');
+    html += `<button class="${cls.join(' ')}" data-d="${ds}" ${isFuture?'disabled':''}>${d}${res?'<i class="cal-dot"></i>':''}</button>`;
+  }
+  $('calGrid').innerHTML = html;
+
+  document.querySelectorAll('.cal-day[data-d]').forEach(btn => {
+    btn.onclick = () => selectDay(btn.dataset.d);
+  });
+  selectDay(selectedDay <= REAL_TODAY ? selectedDay : REAL_TODAY);
+}
+
+function selectDay(ds) {
+  selectedDay = ds;
+  const rnd = seededRand(ds);
+  const startDebt = 100 + Math.floor(rnd()*35);
+  const startPop = 56 + Math.floor(rnd()*10);
+  const ideo = IDEOS[Math.floor(rnd()*IDEOS.length)];
+  const res = results[ds];
+
+  $('prevDate').textContent = ds === REAL_TODAY ? `${ds} (Dzisiaj)` : ds;
+  $('prevStatus').textContent = res ? (res.win ? `SPŁACONY · ${res.turns}m` : `UPADEK · ${res.turns}m`) : 'Nie zagrano';
+  $('prevDesc').textContent = `Start: ${startDebt} mld długu, ${startPop}% poparcia · ${ideo.name}.`;
+  $('playSelectedDayBtn').textContent = ds === REAL_TODAY ? 'Graj dzisiaj' : `Graj dzień ${ds}`;
+  $('playSelectedDayBtn').classList.remove('hidden');
+  $('playSelectedDayBtn').onclick = () => startGame(ds);
+}
+
+$('prevMonth').onclick = () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); };
+$('nextMonth').onclick = () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); };
+
+// === SILNIK GRY ===
+let game = null;
+
+function startGame(ds) {
+  checkDay();
+  if (ds > REAL_TODAY) return;
+  const saved = readSaves()[ds];
+  if (saved) {
+    stopTimer();
+    game = saved;
+    $('app').classList.remove('win', 'crisis');
+    $('hdrDate').textContent = '· ' + ds.slice(5);
+    $('ideoBox').innerHTML = `<b>${game.ideo.name}</b><span>${game.ideo.desc}</span>`;
+    showScreen('screenGame');
+    if (game.locked) nextMonth(); else renderEvent();
+    return;
+  }
+  const rnd = seededRand(ds);
+  const ideo = IDEOS[Math.floor(rnd()*IDEOS.length)];
+  const startDebt = 100 + Math.floor(rnd()*35);
+  const startPop = 56 + Math.floor(rnd()*10);
+  const deck = [...EVENTS].sort(()=>rnd()-0.5);
+
+  stopTimer();
+  game = {
+    day: ds,
+    cuts: 0, calm: 0, marks: [],
+    live: ds === REAL_TODAY,
+    shift: Math.floor(rnd()*3),
+    ideo,
+    turn: 1,
+    startDebt,
+    debt: startDebt,
+    pop: startPop,
+    popHist: [startPop],
+    deck,
+    deckPos: 0,
+    combo: 0,
+    done: false,
+    locked: false,
+    curEv: null
+  };
+  game.curEv = nextEvent();
+  $('hdrDate').textContent = '· ' + ds.slice(5);
+  $('ideoBox').innerHTML = `<b>${ideo.name}</b><span>${ideo.desc}</span>`;
+  showScreen('screenGame');
+  renderEvent();
+}
+
+// === SUWAK (co 3. miesiąc) i PILNA DECYZJA z licznikiem (co 5. miesiąc) ===
+// a = skutki przy minimum suwaka, b = przy maksimum; k > 1 sprawia, że poparcie reaguje mocniej przy wysokich wartościach
+const SLIDERS = [
+  { cat:'Budżet', title:'Stawka VAT', desc:'Ustal stawkę na przyszły rok. Każdy punkt ma swoją cenę.', min:18, max:28, start:23, unit:'%', k:1.5, a:{d:4,p:8}, b:{d:-22,p:-16},
+    r:['Sklepy obniżają ceny. Minister finansów łapie się za głowę.','Podatnicy narzekają, ale bez protestów.','Paragony idą w górę, a razem z nimi temperatura na ulicach.'] },
+  { cat:'Praca', title:'Podwyżki w budżetówce', desc:'Urzędnicy i służby czekają. Ile im dasz?', min:0, max:15, start:5, unit:'%', k:.6, a:{d:-14,p:-14}, b:{d:12,p:8},
+    r:['Związki mówią o policzku i szykują protest.','Kompromis, który nikogo nie zachwyca.','Budżetówka świętuje. Rynki patrzą na to chłodno.'] },
+  { cat:'Inwestycje', title:'Cięcie wielkich inwestycji', desc:'Drogi, kolej, port. Jaką część planów skreślasz?', min:0, max:100, start:30, unit:'%', k:1.8, a:{d:6,p:5}, b:{d:-28,p:-14},
+    r:['Budowy idą pełną parą, rachunek też.','Część wstęg zostanie przecięta później.','Stojące dźwigi stają się symbolem rządu.'] }
+];
+const URGENT = [
+  { cat:'Pilne', title:'Bank centralny na linii', desc:'Waluta leci w dół. Masz chwilę na decyzję.', opts:[
+    { l:'Uspokój rynki cięciami', d:-16, p:-7, r:'Kurs się stabilizuje, wyborcy liczą straty.' },
+    { l:'Uspokój ludzi, obiecaj dopłaty', d:9, p:6, r:'Ulga w domach, nerwy na giełdzie.' } ], miss:{ d:12, p:-9, r:'Nikt nie odebrał. Media: „Rząd zamarł”.' } },
+  { cat:'Pilne', title:'Blokada dróg', desc:'Rolnicy stoją na autostradach. Kamery już tam są.', opts:[
+    { l:'Wypłać rekompensaty', d:10, p:5, r:'Traktory zjeżdżają do domów.' },
+    { l:'Wyślij policję', d:0, p:-9, r:'Obrazki z interwencji obiegają kraj.' } ], miss:{ d:8, p:-11, r:'Blokada rozlewa się na cały kraj.' } },
+  { cat:'Pilne', title:'Przeciek z gabinetu', desc:'Dziennikarze publikują za chwilę. Jak reagujesz?', opts:[
+    { l:'Zdymisjonuj ministra', d:0, p:-3, r:'Szybkie cięcie zamyka temat.' },
+    { l:'Zaprzecz wszystkiemu', d:0, p:-8, r:'Nagrania wypływają godzinę później.' } ], miss:{ d:0, p:-12, r:'Cisza rządu zostaje uznana za przyznanie się.' } }
+];
+let urgentTimer = null;
+const stopTimer = () => { clearInterval(urgentTimer); urgentTimer = null; };
+
+function nextEvent() {
+  if (game.pop < 40 && Math.random() < 0.72) {
+    return CRISIS_EVENTS[Math.floor(Math.random()*CRISIS_EVENTS.length)];
+  }
+  if (game.turn % 5 === 0) return URGENT[(game.turn / 5 - 1 + game.shift) % URGENT.length];
+  if (game.turn % 3 === 0) return SLIDERS[(game.turn / 3 - 1 + game.shift) % SLIDERS.length];
+  if (game.deckPos >= game.deck.length) {
+    game.deck = [...EVENTS].sort(()=>Math.random()-0.5);
+    game.deckPos = 0;
+  }
+  return game.deck[game.deckPos++];
+}
+
+function applyIdeology(opt) {
+  let d = opt.d, p = opt.p;
+  if (game.ideo.id === 'soc' && p < 0) p -= 6;
+  if (game.ideo.id === 'mkt' && d < -12) d -= 4;
+  if (game.ideo.id === 'eco' && d > 0) d -= 3;
+  if (game.ideo.id === 'pop' && p > 0) p += 2;
+  return { d, p };
+}
+
+function drawChart() {
+  const svg = $('chartSvg'), W = svg.clientWidth, H = svg.clientHeight;
+  if (!W || !H || !game) return;
+  const hist = game.popHist.slice(-12), n = hist.length, first = game.popHist.length - n;
+  const lo = Math.max(0, Math.floor((Math.min(40, ...hist) - 5) / 10) * 10);
+  const hi = Math.min(100, Math.ceil((Math.max(50, ...hist) + 5) / 10) * 10);
+  const X = i => n === 1 ? 14 : 14 + i * (W - 44) / (n - 1);
+  const Y = v => 14 + (hi - v) / (hi - lo) * (H - 34);
+  const text = (x, y, t, fill, size = 9, anchor = 'middle') => `<text x="${x}" y="${y}" fill="${fill}" font-size="${size}" font-weight="700" text-anchor="${anchor}">${t}</text>`;
+  let out = '';
+  for (let v = lo; v <= hi; v += 10) {
+    const c = v === 40 ? 'rgba(255,16,16,.7)' : v === 50 ? 'rgba(128,128,128,.55)' : 'rgba(128,128,128,.14)';
+    out += `<line x1="6" x2="${W - 24}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" ${v === 40 || v === 50 ? 'stroke-dasharray="4 4"' : ''}/>` + text(W, Y(v) + 3, v, 'var(--mut)', 9, 'end');
+  }
+  for (let i = 1; i < n; i++) {
+    const c = hist[i] >= hist[i-1] ? '#30d158' : '#ff1010';
+    out += `<line x1="${X(i-1)}" y1="${Y(hist[i-1])}" x2="${X(i)}" y2="${Y(hist[i])}" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>`;
+  }
+  hist.forEach((v, i) => {
+    const up = i === 0 || v >= hist[i-1], c = up ? '#30d158' : '#ff1010';
+    out += `<circle cx="${X(i)}" cy="${Y(v)}" r="${i === n - 1 ? 4.5 : 2.5}" fill="${c}"/>`;
+    out += text(X(i), Y(v) + (up ? -8 : 15), Math.round(v), 'var(--txt)', i === n - 1 ? 12 : 9);
+    out += text(X(i), H - 2, first + i + 1, 'var(--mut)', 8);
+  });
+  svg.innerHTML = out;
+  const delta = n > 1 ? Math.round(hist[n-1]) - Math.round(hist[n-2]) : 0;
+  const badge = $('chartBadge');
+  badge.className = 'chart-badge ' + (game.pop < 40 || delta < 0 ? 'warn' : 'ok');
+  badge.textContent = (delta > 0 ? `▲ +${delta}` : delta < 0 ? `▼ ${delta}` : '● 0') + (game.pop < 40 ? ' · Kryzys' : ' pkt');
+}
+addEventListener('resize', () => { if ($('screenGame').classList.contains('active')) drawChart(); });
+
+function showChg(id, v, good, unit) {
+  const el = $(id);
+  el.className = 'chg' + (v ? (good ? ' ok' : ' warn') : '');
+  el.textContent = v ? `${v > 0 ? '▲ +' : '▼ '}${v} ${unit}` : '● 0 ' + unit;
+}
+function updateUI() {
+  const h = game.popHist, dp = h.length > 1 ? Math.round(h[h.length-1]) - Math.round(h[h.length-2]) : 0;
+  const dd = game.lastD || 0;
+  showChg('popChg', dp, dp > 0, 'pkt');
+  showChg('debtChg', dd, dd < 0, 'mld');
+  const paidPct = Math.max(0, Math.min(100, ((game.startDebt - game.debt) / game.startDebt) * 100));
+  $('streakPill').textContent = '🔥 ' + streak;
+  $('turnPill').textContent = `Mies. ${game.turn}`;
+  $('debt').textContent = `${Math.max(0, Math.round(game.debt))} mld`;
+  $('debtBar').style.width = `${paidPct}%`;
+  $('pop').textContent = `${Math.max(0, Math.min(100, Math.round(game.pop)))}%`;
+  $('pop').style.color = game.pop >= 40 ? 'var(--txt)' : 'var(--red)';
+  $('popSub').textContent = game.pop >= 40 ? 'Większość' : 'Zagrożony!';
+  const isCrisis = game.pop < 40 && !game.done;
+  $('app').classList.toggle('crisis', isCrisis);
+  $('brand').classList.toggle('alert', isCrisis);
+  $('banner').classList.toggle('show', isCrisis);
+  const cb = $('comboBox');
+  if (game.combo >= 2 && !game.done) { cb.textContent = `⚡ Seria: ×${game.combo}`; cb.classList.add('show'); }
+  else cb.classList.remove('show');
+  drawChart();
+}
+
+function renderEvent() {
+  updateUI();
+  game.locked = false;
+  $('reactBox').classList.remove('show');
+  $('nextBtn').classList.add('hidden');
+  $('copyBtn').classList.add('hidden');
+  $('nextDailyTxt').textContent = '';
+
+  const box = $('evBox');
+  box.className = 'event' + (game.curEv.crisis ? ' crisis-ev' : '');
+  void box.offsetWidth;
+  $('evCat').textContent = game.curEv.cat;
+  $('evNum').textContent = `Mies. ${game.turn}`;
+  $('evTitle').textContent = game.curEv.title;
+  $('evDesc').textContent = game.curEv.desc;
+
+  stopTimer();
+  if (game.curEv.min !== undefined) return renderSlider(game.curEv);
+  // Brak podpowiedzi % długu i % poparcia!
+  $('choices').innerHTML = game.curEv.opts.map((o,i) => `
+    <button class="choice" data-i="${i}">
+      <b>${o.l}</b>
+      <span class="arr">›</span>
+    </button>
+  `).join('');
+
+  document.querySelectorAll('.choice').forEach(btn => {
+    btn.onclick = () => choose(game.curEv.opts[+btn.dataset.i]);
+  });
+  if (game.curEv.miss) startTimer(game.curEv);
+}
+
+function renderSlider(ev) {
+  $('choices').innerHTML = `<div class="slide">
+      <output id="slVal">${ev.start}${ev.unit}</output>
+      <input type="range" id="slIn" min="${ev.min}" max="${ev.max}" value="${ev.start}" aria-label="${ev.title}">
+      <div class="ends"><span>${ev.min}${ev.unit}</span><span>${ev.max}${ev.unit}</span></div>
+    </div><button class="cta" id="slOk">Zatwierdź decyzję</button>`;
+  $('slIn').oninput = e => { $('slVal').textContent = e.target.value + ev.unit; };
+  $('slOk').onclick = () => {
+    const t = ($('slIn').value - ev.min) / (ev.max - ev.min);
+    choose({ d: Math.round(ev.a.d + (ev.b.d - ev.a.d) * t), p: Math.round(ev.a.p + (ev.b.p - ev.a.p) * Math.pow(t, ev.k)),
+      r: ev.r[t < .34 ? 0 : t < .67 ? 1 : 2] });
+  };
+}
+
+function startTimer(ev) {
+  const total = 120; let left = game.left ?? total;
+  $('choices').insertAdjacentHTML('afterbegin', '<div class="timer"><b id="tmTxt">${Math.ceil(left / 10)} s</b><div><i id="tmBar" style="width:${left / total * 100}%"></i></div></div>');
+  urgentTimer = setInterval(() => {
+    // licznik stoi, gdy gracz jest poza ekranem gry
+    if (document.hidden || !$('screenGame').classList.contains('active') || !$('a11yp').hidden || !$('quit').hidden) return;
+    game.left = --left;
+    $('tmTxt').textContent = Math.ceil(left / 10) + ' s';
+    $('tmBar').style.width = (left / total * 100) + '%';
+    if (left <= 0) choose(ev.miss);
+  }, 100);
+}
+
+// Zasady nagród i kar: każdy bonus i każda kara są opisane pod reakcją kraju
+function rules(d, p) {
+  const notes = [];
+  if (game.pop >= 70 && p > 0) { p = Math.ceil(p / 2); notes.push('Wysokie poparcie trudno jeszcze podbić: zysk o połowę mniejszy.'); }
+  if (game.pop < 40 && p < 0) { p = Math.round(p * 1.5); notes.push('Kryzys zaufania: spadek poparcia o połowę większy.'); }
+  if (d < 0 && p < 0) {
+    game.cuts++;
+    if (game.cuts >= 3) { p -= 4; notes.push('Zmęczenie cięciami (3. z rzędu lub dalej): −4% poparcia.'); }
+  } else {
+    if (p > 0 && game.cuts >= 2) { p += 3; notes.push('Oddech po serii cięć: +3% poparcia.'); }
+    game.cuts = 0;
+  }
+  game.calm = game.pop + p >= 60 ? game.calm + 1 : 0;
+  if (game.calm === 3) { d -= 6; game.calm = 0; notes.push('3 miesiące z poparciem od 60%: lepszy rating, dług −6 mld.'); }
+  const left = Math.max(0, game.debt + d), paid = (game.startDebt - left) / game.startDebt;
+  [.25, .5, .75].forEach(m => {
+    if (paid >= m && !game.marks.includes(m)) { game.marks.push(m); p += 4; notes.push(`Spłacone ${m*100}% długu: +4% poparcia.`); }
+  });
+  if (game.turn % 6 === 0 && left > 0) { const odsetki = Math.round(left * .04); d += odsetki; notes.push(`Półroczne odsetki od długu: +${odsetki} mld.`); }
+  return { d, p, notes };
+}
+
+function choose(opt) {
+  if (game.locked || game.done) return;
+  game.locked = true;
+  stopTimer();
+  countPlay();
+  const base = applyIdeology(opt);
+  const { d, p, notes } = rules(base.d, base.p);
+  const before = Math.round(game.debt);
+  game.debt = Math.max(0, game.debt + d);
+  game.lastD = Math.round(game.debt) - before;
+  game.pop = Math.max(0, Math.min(100, game.pop + p));
+  game.popHist.push(game.pop);
+
+  floatText($('debtTile'), `${d>0?'+':''}${d} mld`, d<=0?'#30d158':'#ff453a');
+  floatText($('popTile'), `${p>0?'+':''}${p}%`, p>=0?'#30d158':'#ff453a');
+  $('debtTile').classList.add('bump'); $('popTile').classList.add('bump');
+  setTimeout(()=>{ $('debtTile').classList.remove('bump'); $('popTile').classList.remove('bump'); }, 200);
+
+  if (p <= -8 || game.pop < 40) {
+    beep(190, 0.14, 'sawtooth', 0.04);
+    $('app').classList.add('shake'); setTimeout(()=>$('app').classList.remove('shake'), 290);
+  } else if (d <= -15) {
+    beep(660, 0.07, 'triangle', 0.06); setTimeout(()=>beep(880, 0.09, 'triangle', 0.05), 60);
+  } else beep(540, 0.05);
+
+  if (game.debt <= 0 && game.pop > 0 && game.pop <= 50) notes.push('Dług spłacony! Do wygranej potrzebujesz poparcia > 50%. Grasz dalej.');
+  $('reactTxt').innerHTML = opt.r + notes.map(t => `<em>${t}</em>`).join('');
+  $('reactBox').classList.add('show');
+  $('choices').innerHTML = '';
+  updateUI();
+
+  if (game.pop <= 0) finish(false, 'Rząd obalony przez protesty i utratę poparcia.');
+  else if (game.debt <= 0 && game.pop > 50) finish(true);
+  else {
+    $('nextBtn').textContent = 'Następny miesiąc →';
+    $('nextBtn').classList.remove('hidden');
+    $('nextBtn').onclick = nextMonth;
+  }
+}
+function nextMonth() { game.turn++; delete game.left; game.curEv = nextEvent(); renderEvent(); }
+
+function finish(win, reason='') {
+  game.done = true;
+  results[game.day] = { win, turns: game.turn, pop: Math.round(game.pop), debt: Math.round(game.debt) };
+  localStorage.setItem(LS_RESULTS, JSON.stringify(results));
+
+  writeSave(game.day, null);
+
+  $('app').classList.remove('crisis');
+  $('app').classList.add(win ? 'win' : 'crisis');
+  $('banner').classList.remove('show');
+  $('comboBox').classList.remove('show');
+  $('evBox').className = 'event';
+  $('evCat').textContent = win ? 'Zwycięstwo' : 'Upadek rządu';
+  $('evTitle').textContent = win ? `Dług spłacony w ${game.turn} mies.` : 'Utracono władzę';
+  $('evDesc').textContent = win
+    ? `Dzień ${game.day} · Większość ${Math.round(game.pop)}% utrzymana.`
+    : (reason || `Dzień ${game.day} · Dług: ${Math.round(game.debt)} mld, poparcie: ${Math.round(game.pop)}%.`);
+
+  if (win) { chordWin(); burstConfetti(36); }
+
+  $('copyBtn').textContent = 'Kopiuj wynik dnia';
+  $('copyBtn').classList.remove('hidden');
+  $('copyBtn').onclick = () => {
+    const out = `KADENCJA ${game.day} | ${win?'SPŁACONY':'UPADEK'} | ${game.turn} mies. | Poparcie: ${Math.round(game.pop)}%`;
+    navigator.clipboard?.writeText(out);
+    $('copyBtn').textContent = 'Skopiowano!';
+  };
+
+  $('nextBtn').textContent = 'Kalendarz dni';
+  $('nextBtn').classList.remove('hidden');
+  $('nextBtn').onclick = () => showScreen('screenCal');
+  $('nextDailyTxt').textContent = 'Możesz zagrać w inne dni z kalendarza.';
+}
+
+$('playTodayBtn').onclick = () => startGame(REAL_TODAY);
+renderMenu();
+
+// === czytelność (wspólne ustawienia z resztą my55.pl) ===
+const PK = 'my55_pl_prefs_v1';
+const prefs = () => { try { return JSON.parse(localStorage.getItem(PK) || '{}'); } catch(_) { return {}; } };
+const savePrefs = o => { try { localStorage.setItem(PK, JSON.stringify({ ...prefs(), ...o })); } catch(_) {} };
+function applyPrefs() {
+  const p = prefs(), th = ['high-contrast-dark','light-readable'].includes(p.theme) ? p.theme : 'crimson-55';
+  const sc = p.scale >= .8 && p.scale <= 1.4 ? p.scale : 1;
+  document.documentElement.dataset.theme = th;
+  $('app').style.zoom = sc;
+  $('app').classList.toggle('loose', !!p.looseSpacing);
+  $('scr').value = Math.round(sc*100); $('scv').textContent = Math.round(sc*100) + '%';
+  $('lo').setAttribute('aria-pressed', !!p.looseSpacing);
+  document.querySelectorAll('#a11yp [data-th]').forEach(b => b.setAttribute('aria-pressed', b.dataset.th === th));
+}
+document.querySelectorAll('#a11yp [data-th]').forEach(b => b.onclick = () => { savePrefs({ theme: b.dataset.th }); applyPrefs(); });
+$('scr').oninput = e => { savePrefs({ scale: e.target.value/100 }); applyPrefs(); };
+$('lo').onclick = () => { savePrefs({ looseSpacing: !prefs().looseSpacing }); applyPrefs(); };
+$('scrst').onclick = () => { savePrefs({ theme:'crimson-55', scale:1, looseSpacing:false }); applyPrefs(); };
+$('a11y').onclick = () => { $('a11yp').hidden = false; $('a11yx').focus(); };
+$('a11yx').onclick = () => { $('a11yp').hidden = true; };
+$('a11yp').onclick = e => { if (e.target === $('a11yp')) $('a11yp').hidden = true; };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('a11yp').hidden = true; });
+applyPrefs();
+
+// === nowy dzień o północy, bez odświeżania strony ===
+function checkDay() {
+  const now = localDay();
+  if (now === REAL_TODAY) return;
+  if (selectedDay === REAL_TODAY) { selectedDay = now; calYear = Number(now.slice(0,4)); calMonth = Number(now.slice(5,7)) - 1; }
+  REAL_TODAY = now;
+  if ($('screenCal').classList.contains('active')) renderCalendar();
+}
+setInterval(checkDay, 1000);
+document.addEventListener('visibilitychange', checkDay);
+
+// === zapis rozgrywki ===
+function readSaves() { try { return JSON.parse(localStorage.getItem(LS_SAVE) || '{}'); } catch(_) { return {}; } }
+function writeSave(day, data) {
+  const all = readSaves();
+  if (data) all[day] = data; else delete all[day];
+  localStorage.setItem(LS_SAVE, JSON.stringify(all));
+}
+$('navMenu').onclick = () => {
+  if ($('screenGame').classList.contains('active') && game && !game.done) { $('quit').hidden = false; $('qBack').focus(); }
+  else showScreen('screenMenu');
+};
+$('qBack').onclick = () => { $('quit').hidden = true; };
+$('qSave').onclick = () => { writeSave(game.day, game); leave(); };
+$('qReset').onclick = () => { writeSave(game.day, null); leave(); };
+function leave() { stopTimer(); $('quit').hidden = true; $('app').classList.remove('crisis'); showScreen('screenMenu'); }
+
+// === seria dni: liczy się każdy dzień, w którym zagrano wyzwanie (wygrana lub nie) ===
+function lastPlay() { return localStorage.getItem(LS_LAST_PLAY) || localStorage.getItem(LS_LAST_WIN); }
+function liveStreak() { return [localDay(), localDay(1)].includes(lastPlay()) ? streak : 0; }
+function countPlay() {
+  const today = localDay();
+  if (game.day !== today || lastPlay() === today) return;
+  streak = lastPlay() === localDay(1) ? streak + 1 : 1;
+  localStorage.setItem(LS_STREAK, String(streak));
+  localStorage.setItem(LS_LAST_PLAY, today);
+}
+
+// === licznik do północy ===
+function tickCountdown() {
+  const now = new Date(), next = new Date(now); next.setHours(24, 0, 0, 0);
+  const t = Math.max(0, Math.floor((next - now) / 1000));
+  $('countdown').textContent = [Math.floor(t/3600), Math.floor(t/60)%60, t%60].map(v => String(v).padStart(2,'0')).join(':');
+}
+tickCountdown(); setInterval(tickCountdown, 1000);
+renderMenu();
+
+$('guideBtn').onclick = () => { $('guide').hidden = false; $('guideX').focus(); };
+$('guideX').onclick = () => { $('guide').hidden = true; };
+$('guide').onclick = e => { if (e.target === $('guide')) $('guide').hidden = true; };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('guide').hidden = true; });
+
+let guidePage = 0;
+const guideTabs = [...document.querySelectorAll('.gtabs button')];
+function showGuide(i) {
+  guidePage = i;
+  document.querySelectorAll('.gbody section').forEach(x => { x.hidden = +x.dataset.p !== i; });
+  guideTabs.forEach((t, k) => t.setAttribute('aria-selected', k === i));
+  document.querySelector('.gbody').scrollTop = 0;
+  $('gNext').textContent = i === guideTabs.length - 1 ? 'Rozumiem, gramy!' : 'Dalej →';
+}
+guideTabs.forEach((t, k) => { t.onclick = () => showGuide(k); });
+$('gNext').onclick = () => { if (guidePage === guideTabs.length - 1) $('guide').hidden = true; else showGuide(guidePage + 1); };
+$('guideBtn').addEventListener('click', () => showGuide(0));
+</script>
+</body>
+</html>
 
