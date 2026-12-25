@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Strona główna -->
   <url>
     <loc>https://my55.pl/</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
-
-  <!-- Podstrony my55.pl -->
   <url>
     <loc>https://my55.pl/gry/</loc>
     <lastmod>2026-12-25</lastmod>
@@ -15,8 +12,10 @@
     <loc>https://my55.pl/polityka/</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
-
-  <!-- Subdomena kadencja -->
+  <url>
+    <loc>https://my55.pl/kadencja/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
   <url>
     <loc>https://kadencja.my55.pl/</loc>
     <lastmod>2026-12-25</lastmod>
