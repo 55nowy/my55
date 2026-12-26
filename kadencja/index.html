@@ -627,6 +627,34 @@ html[data-theme=night] body[data-m]{--txt:#d6d0d0;--mut:#a49b9b;--panel:rgba(255
 html[data-theme=night] .prom{background:#0c1c38;border-color:#2c4a75;box-shadow:none}
 html[data-theme=night] .prom button{background:#18294a;color:#d6e4f7}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* karty ministrów */
+.min-card{position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--c) 70%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 38%,var(--tile)),var(--tile) 62%);transition:transform .2s,box-shadow .2s}
+.min-card:hover{transform:translateY(-6px);box-shadow:0 14px 34px color-mix(in srgb,var(--c) 55%,transparent)}
+.min-card .min-avatar{filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.min-card .min-role{background:var(--c);color:#fff;font-weight:700}
+.min-card span.min-hint{font-style:italic}
+.min-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.min-chips i{font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid currentColor}
+.min-chips .up{color:#30d158}.min-chips .dn{color:#ff6961}
+.min-power{display:block;font-size:12.5px;font-weight:700;line-height:1.4;padding:8px 10px;border-radius:12px;border:1px dashed var(--c);color:var(--txt)}
+/* przewodnik po ekranie gry */
+#tourBtn{margin:0 0 10px;padding:12px;border:0;border-radius:14px;background:#d11a2a;color:#fff;font-weight:700;cursor:pointer}
+#tour{position:fixed;inset:0;z-index:1000;display:flex;padding:10px;background:rgba(0,0,0,.92)}
+#tour[hidden]{display:none}
+.tbox{margin:auto;width:min(480px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:24px;background:var(--surf);color:var(--txt)}
+.tbox header{display:flex;justify-content:space-between;align-items:center}
+.tbox button{font:inherit;color:inherit;background:var(--tile);border:0;border-radius:12px;padding:9px 14px;cursor:pointer}
+#tGame{overflow:auto;min-height:0;display:grid;gap:8px;padding:6px;text-align:center}
+#tGame>*{opacity:.28;border-radius:16px;transition:opacity .3s,box-shadow .3s}
+#tGame>.on{opacity:1;box-shadow:0 0 0 3px #ffd60a}
+#tGame .trow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#tGame .tile{padding:10px}#tGame .tile strong{display:block;font-size:24px}
+#tGame .tpart{background:var(--tile);padding:8px}#tGame svg{display:block;width:100%;height:36px}
+#tGame .event{margin:0;padding:12px;min-height:0;animation:none}#tGame h2{margin:4px 0;font-size:19px}#tGame p{margin:0;font-size:13px}
+#tChoices{display:grid;gap:6px}#tChoices div{padding:11px;border-radius:12px;background:var(--tile);font-weight:700}
+.tinfo{border-top:1px solid var(--tile);padding-top:8px;text-align:center}.tinfo b{font-size:17px}
+.tinfo p{margin:6px 0 10px;line-height:1.45;min-height:4.4em;font-size:14px}
+.tinfo footer{display:flex;justify-content:space-between;align-items:center}
 </style>
 </head>
 <body>
@@ -634,6 +662,7 @@ html[data-theme=night] .prom button{background:#18294a;color:#d6e4f7}
 <img class="mylogo" src="data:image/png;base64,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" alt="my55">
 <div id="guide" class="modal" hidden><div class="box guide" role="dialog" aria-modal="true" aria-label="Poradnik">
   <header><h2>Poradnik</h2><button type="button" id="guideX" aria-label="Zamknij">✕</button></header>
+  <button type="button" id="tourBtn">▶ Zobacz na ekranie gry</button>
   <nav class="gtabs" role="tablist"><button type="button" role="tab" data-g="0">Cel</button><button type="button" role="tab" data-g="1">Decyzje</button><button type="button" role="tab" data-g="2">Bonusy</button><button type="button" role="tab" data-g="3">Mandaty</button></nav>
   <div class="gbody">
     <section data-p="0" hidden><p><b>Obietnice:</b> co 12 miesięcy wybierasz jedną. Dotrzymana daje +7% poparcia i −8 mld długu, złamana zabiera 9%.</p><p><b>Koniec roku:</b> po rozliczeniu obietnicy musisz mieć co najmniej 40% poparcia. Inaczej przegrywasz i nie złożysz nowej.</p><div class="goal"><div><b>0 mld</b><span>spłać cały dług</span></div><i>+</i><div><b>&gt;&nbsp;50%</b><span>miej poparcie</span></div></div><ul class=""><li><i>1</i><div><b>Czytaj</b>Co miesiąc dostajesz nową sprawę.</div></li><li><i>2</i><div><b>Decyduj</b>Każda decyzja zmienia dług i poparcie.</div></li><li><i>3</i><div><b>Wygraj</b>Oba warunki muszą być spełnione naraz. Spłacony dług bez większości? Grasz dalej.</div></li><li><i>!</i><div><b>Przegrana</b>Poparcie spada do 0%, dług sięga 220 mld albo kończysz rok poniżej 40%.</div></li></ul></section>
@@ -642,6 +671,18 @@ html[data-theme=night] .prom button{background:#18294a;color:#d6e4f7}
     <section data-p="3" hidden><p>Każdy dzień losuje jeden mandat:</p><ul class=""><li><i>🤝</i><div><b>Prosocjalny</b>Cięcia bardziej bolą, a dobre decyzje dają 1% więcej.</div></li><li><i>📈</i><div><b>Wolny rynek</b>Mocne cięcia spłacają więcej.</div></li><li><i>🌱</i><div><b>Zielony kurs</b>Wydatki są tańsze.</div></li><li><i>📣</i><div><b>Głos ludu</b>Dobre decyzje dają więcej poparcia.</div></li></ul><h3>Seria dni</h3><p>Rośnie, gdy codziennie zagrasz dzisiejsze wyzwanie. Wygrana nie jest wymagana.</p></section>
   </div>
   <button type="button" id="gNext">Dalej →</button>
+</div></div>
+<div id="tour" hidden><div class="tbox" role="dialog" aria-modal="true" aria-label="Jak grać">
+  <header><b>Jak grać</b><button type="button" id="tX" aria-label="Zamknij">✕</button></header>
+  <div id="tGame" aria-hidden="true">
+    <div class="trow" data-k="tiles"><div class="tile"><small>Dług państwa</small><strong>124 mld</strong></div><div class="tile"><small>Poparcie</small><strong id="tPop">61%</strong></div></div>
+    <div class="tpart" data-k="month">Miesiąc <b id="tMonth">1</b><br><small>Obietnica: Oddłużenie. Cel: 93 mld</small></div>
+    <div class="tpart" data-k="polls">Sondaże<svg viewBox="0 0 200 40"><polyline points="5,28 45,22 85,30 125,18 165,14 195,10" fill="none" stroke="#30d158" stroke-width="3"/></svg></div>
+    <div class="event" data-k="event"><span class="cat" id="tCat"></span><h2 id="tHead"></h2><p id="tDesc"></p></div>
+    <div data-k="choices" id="tChoices"></div>
+  </div>
+  <div class="tinfo"><b id="tTitle"></b><p id="tText" aria-live="polite"></p>
+  <footer><button type="button" id="tPrev">‹ Wstecz</button><span id="tCount"></span><button type="button" id="tNext">Dalej ›</button></footer></div>
 </div></div>
 <div id="quit" class="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-label="Wyjście z gry">
   <b id="qTitle">Wyjść do menu?</b>
@@ -821,8 +862,11 @@ const LS_RESULTS = 'mandat_results_v1';
 const LS_SAVE = 'mandat_save_v1', LS_LAST_PLAY = 'mandat_last_play_v1';
 const LS_STREAK = 'mandat_streak_v1';
 const LS_LAST_WIN = 'mandat_last_win_v1';
-const results = (() => { try { return JSON.parse(localStorage.getItem(LS_RESULTS) || '{}'); } catch (_) { return {}; } })();
-let streak = Number(localStorage.getItem(LS_STREAK) || 0);
+// pamięć przeglądarki bywa zablokowana albo pełna, więc każdy dostęp jest zabezpieczony
+const lsGet = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (_) { return false; } };
+const results = (() => { try { return JSON.parse(lsGet(LS_RESULTS)) || {}; } catch (_) { return {}; } })();
+let streak = Number(lsGet(LS_STREAK)) || 0;
 
 // === DŹWIĘK I EFEKTY ===
 let soundOn = true, actx;
@@ -1178,9 +1222,9 @@ function dayStart(ds, rnd = seededRand(ds)) {
 
 function renderMenu() {
   const res = results[REAL_TODAY], saved = readSaves()[REAL_TODAY];
-  const debt = res ? (res.win ? 0 : res.debt) : saved ? Math.round(saved.debt) : dayStart(REAL_TODAY).debt;
+  const debt = saved ? Math.round(saved.debt) : res ? (res.win ? 0 : res.debt) : dayStart(REAL_TODAY).debt;
   $('mDebt').textContent = `${debt} mld`;
-  $('mDebtSub').textContent = res ? (res.win ? 'Spłacony. Dobra robota!' : 'Tyle zostało po upadku rządu.') : saved ? `Zostało w ${saved.turn}. miesiącu` : 'Jeszcze nie zacząłeś.';
+  $('mDebtSub').textContent = saved ? `Zostało w ${saved.turn}. miesiącu` : res ? (res.win ? 'Spłacony. Dobra robota!' : 'Tyle zostało po upadku rządu.') : 'Jeszcze nie zacząłeś.';
   $('playTodayBtn').textContent = saved ? 'Kontynuuj wyzwanie dnia' : res ? 'Zagraj jeszcze raz' : 'Graj wyzwanie dnia';
 }
 
@@ -1247,14 +1291,16 @@ $('nextMonth').onclick = () => { calMonth++; if (calMonth > 11) { calMonth = 0; 
 
 // === SILNIK GRY ===
 let game = null;
+let liveStart = 0; // kiedy otwarto dzisiejsze wyzwanie
 
 function startGame(ds) {
   checkDay();
   if (ds > REAL_TODAY) return;
+liveStart = ds === REAL_TODAY ? Date.now() : 0;
   const saved = readSaves()[ds];
   if (saved) {
     stopTimer();
-    game = saved;
+    game = unpackSave(saved);
     $('app').classList.remove('win', 'crisis', 'special', 'promise');
     $('hdrDate').textContent = '· ' + ds.slice(5);
     $('ideoBox').innerHTML = `<b>${game.ideo.name}</b><span>${game.ideo.desc}</span>`;
@@ -1268,14 +1314,12 @@ function startGame(ds) {
   }
   const rnd = seededRand(ds);
   const { ideo, debt: startDebt, pop: startPop } = dayStart(ds, rnd);
-  const deck = ds >= NEW_SEED_FROM ? shuffle(EVENTS, rnd) : [...EVENTS].sort(()=>rnd()-0.5);
+  const deck = rotate(EVENTS, ds, 16);
 
   stopTimer();
   game = {
     day: ds,
     cuts: 0, calm: 0, marks: [],
-    live: ds === REAL_TODAY,
-    shift: Math.floor(rnd()*3),
     ideo,
     turn: 1,
     startDebt,
@@ -1336,20 +1380,519 @@ const URGENT = [
     { l:'Wypłać rekompensaty', d:10, p:5, r:'Traktory zjeżdżają do domów.' },
     { l:'Wyślij policję', d:0, p:-9, r:'Obrazki z interwencji obiegają kraj.' } ], miss:{ d:8, p:-11, r:'Blokada rozlewa się na cały kraj.' } },
   { cat:'Pilne', title:'Przeciek z gabinetu', desc:'Dziennikarze publikują za chwilę. Jak reagujesz?', opts:[
-    { l:'Zdymisjonuj ministra', d:0, p:-3, r:'Szybkie cięcie zamyka temat.' },
-    { l:'Zaprzecz wszystkiemu', d:0, p:-8, r:'Nagrania wypływają godzinę później.' } ], miss:{ d:0, p:-12, r:'Cisza rządu zostaje uznana za przyznanie się.' } }
+    { l:'Zdymisjonuj ministra', d:+3, p:-2, r:'Dymisja kosztuje, lecz ucina temat.' },
+    { l:'Zaprzecz wszystkiemu', d:+0, p:-8, r:'Zaprzeczenia tylko dolewają oliwy.' } ], miss:{ d:0, p:-12, r:'Cisza rządu zostaje uznana za przyznanie się.' } }
 ];
+// === ROZSZERZONA BAZA ===
+// [kategoria|tytuł|opis|opcja A|dług|poparcie|reakcja|opcja B|dług|poparcie|reakcja]
+const parseEv = s => s.trim().split('\n').map(line => { const x = line.split('|');
+  return { cat:x[0], title:x[1], desc:x[2], opts:[3,7].map(i => ({ l:x[i], d:+x[i+1], p:+x[i+2], r:x[i+3] })) }; });
+EVENTS.push(...parseEv(`
+Dyplomacja|Sankcje na sąsiada|Sojusznicy chcą embarga. Nasze firmy tam handlują.|Dołącz do sankcji|9|3|Sojusznicy chwalą, eksporterzy liczą straty.|Zostań z boku|-4|-8|Świat pyta, po czyjej jesteś stronie.
+Dyplomacja|Szczyt klimatyczny|Żądają ambitnych celów emisji.|Przyjmij cele|10|4|Młodzi biją brawo, przemysł się krzywi.|Zawetuj|-5|-4|Kraj trafia na listę hamulcowych.
+Dyplomacja|Fundusze z zagranicy|Pieniądze w zamian za trudne reformy.|Przyjmij warunki|-15|-6|Przelew dotarł, opozycja krzyczy o dyktacie.|Odrzuć|8|5|Duma rośnie, kasa nie.
+Handel|Cła na tanią stal|Huty proszą o ochronę.|Wprowadź cła|-6|-3|Huty działają, budowy drożeją.|Zostaw wolny rynek|4|3|Tania stal cieszy budowlańców, huty zwalniają.
+Zdrowie|Zapas szczepionek|Eksperci ostrzegają przed nową falą.|Kup zapas|9|5|Kraj jest przygotowany.|Oszczędź|-7|-6|Apteki świecą pustkami.
+Zdrowie|Podatek cukrowy|Lekarze chcą droższych słodkich napojów.|Wprowadź|-9|-5|Wpływy rosną, klienci marudzą.|Odpuść|3|3|Sklepy oddychają z ulgą.
+Zdrowie|Psychiatria dzieci|Na wizytę czeka się rok.|Otwórz nowe poradnie|9|8|Rodzice wreszcie widzą pomoc.|Odłóż|-3|-7|Sprawa wraca w każdym programie.
+Energia|Elektrownia jądrowa|Czas na decyzję o budowie.|Buduj|20|6|Rusza inwestycja na pokolenia.|Przesuń|-6|-5|Eksperci mówią o straconych latach.
+Energia|Mrożenie cen prądu|Rachunki mają skoczyć.|Zamroź ceny|15|9|Domy odetchnęły.|Uwolnij ceny|-14|-12|Rachunki wywołują burzę.
+Klimat|Zakaz kopciuchów|Smog dusi miasta.|Dopłać do wymiany pieców|11|6|Powietrze się poprawia.|Tylko zakazuj|-4|-9|Biedniejsi czują się ukarani.
+Praca|Czterodniowy tydzień|Związki chcą pilotażu.|Sfinansuj pilotaż|7|7|Firmy testują, ludzie zachwyceni.|Odmów|-3|-5|Związki nie zapomną.
+Praca|Zakaz handlu w niedziele|Sieci chcą otwartych sklepów.|Otwórz sklepy|-8|-3|Wpływy rosną, kasjerzy protestują.|Utrzymaj zakaz|3|2|Niedziele zostają wolne.
+Praca|Praca zdalna w urzędach|Urzędnicy chcą pracować z domu.|Pozwól i sprzedaj biura|-7|-3|Biura sprzedane, petenci narzekają na kontakt.|Każ wracać|3|4|Urzędy znów pełne, klienci zadowoleni.
+Gospodarka|Upadający gigant|Wielka fabryka prosi o ratunek.|Ratuj|16|7|Załoga zostaje w pracy.|Pozwól upaść|-6|-11|Całe miasto traci źródło utrzymania.
+Gospodarka|Podatek od banków|Zyski banków biją rekordy.|Opodatkuj|-14|-3|Kasa rośnie, banki przerzucają koszt na klientów.|Nie ruszaj|3|4|Opłaty w bankach nie drożeją.
+Gospodarka|Prywatyzacja spółki|Inwestor kładzie gotówkę na stół.|Sprzedaj|-22|-8|Budżet zyskuje, rodowe srebra znikają.|Zachowaj|4|3|Spółka zostaje państwowa.
+Budżet|Podatek katastralny|Ekonomiści chcą podatku od mieszkań.|Od trzeciego mieszkania|-10|-2|Rentierzy protestują.|Wcale|3|2|Właściciele śpią spokojnie.
+Budżet|Likwidacja agencji|Urzędy dublują zadania.|Połącz urzędy|-9|-4|Etaty znikają, zwolnieni protestują.|Zostaw|3|3|Urzędnicy zachowują pracę.
+Mieszkania|Tanie kredyty|Młodzi nie mają gdzie mieszkać.|Dopłacaj do kredytów|13|9|Kolejki w bankach, kupujący zachwyceni.|Buduj na wynajem|10|4|Osiedla rosną, ale na klucze trzeba czekać.
+Transport|Autobusy na wsi|Wsie są odcięte od miast.|Przywróć linie|8|7|Autobus znów przyjeżdża.|Zostaw gminom|-3|-6|Wieś czuje się zapomniana.
+Transport|Fotoradary|Rośnie liczba wypadków.|Postaw więcej|-5|-4|Mandaty płyną, wypadków mniej.|Zrezygnuj|2|2|Kierowcy zadowoleni.
+Bezpieczeństwo|Mur na granicy|Napięcie na wschodzie rośnie.|Buduj umocnienia|14|6|Ruszają prace.|Tylko patrole|3|-5|Opozycja mówi o dziurawej granicy.
+Bezpieczeństwo|Pobór do wojska|Generałowie chcą rezerw.|Przywróć szkolenia|7|-7|Młodzi nie są zachwyceni.|Płać ochotnikom|11|4|Chętnych przybywa.
+Cyfryzacja|Podatek cyfrowy|Giganci sieci płacą grosze.|Opodatkuj|-10|-3|Budżet zyskuje, usługi w sieci drożeją.|Odpuść|2|3|Abonamenty bez podwyżek.
+Rolnictwo|Zboże z importu|Rolnicy nie mogą sprzedać plonów.|Skup nadwyżki|10|6|Magazyny pełne, wieś spokojniejsza.|Nie interweniuj|-3|-9|Traktory ruszają na miasta.
+Kultura|Media publiczne|Abonament nie wystarcza.|Dofinansuj|8|3|Regiony dostają lepszy program.|Tnij budżet|-7|-4|Zwolnienia w redakcjach wywołują protest.
+Sport|Igrzyska u nas|Komitet czeka na zgłoszenie.|Zgłoś kraj|18|8|Euforia i pierwsze kosztorysy.|Podziękuj|-2|-3|Sportowcy są zawiedzeni.
+Społeczeństwo|Migracja zarobkowa|Firmom brakuje rąk do pracy.|Ułatw wizy|-9|-7|Gospodarka zyskuje, spory rosną.|Ogranicz|6|3|Fabryki wstrzymują zamówienia.
+`));
+EVENTS.push(...parseEv(`
+Dyplomacja|Zamrożone majątki|Można przejąć majątki objęte sankcjami.|Przejmij|-12|-3|Pieniądze wpływają, ale rusza kosztowny spór o prawo.|Tylko zamroź|0|3|Ostrożny ruch uspokaja prawników.
+Dyplomacja|Spór o rzekę|Sąsiad stawia tamę.|Idź do trybunału|3|-3|Proces ciągnie się, ludzie nad rzeką czekają.|Dogadaj się za opłatą|7|4|Woda płynie od razu, opłata obciąża budżet.
+Dyplomacja|Baza sojuszników|Proponują stałe wojska u nas.|Przyjmij i współfinansuj|9|6|Poczucie bezpieczeństwa rośnie.|Odmów|-2|-6|Sojusznicy są chłodni.
+Handel|Umowa handlowa|Tańsza żywność kontra nasze gospodarstwa.|Podpisz|-9|-7|Eksport rośnie, wieś wrze.|Blokuj|4|5|Rolnicy dziękują.
+Handel|Zagraniczna fabryka|Koncern chce ulg za inwestycję.|Daj ulgi|10|6|Powstają etaty.|Bez przywilejów|-3|-4|Fabryka trafia do sąsiada.
+Zdrowie|Prywatne kliniki|Mogłyby przejąć część zabiegów.|Kontraktuj|8|5|Kolejki się skracają.|Tylko publiczne|2|-4|Czeka się po staremu.
+Zdrowie|Leki dla seniorów|Lista darmowych leków jest krótka.|Rozszerz|10|8|Seniorzy są wdzięczni.|Skróć|-8|-10|Apteki słyszą gorzkie słowa.
+Zdrowie|Zakaz e-papierosów|Palą je już podstawówki.|Zakaż|3|5|Rodzice popierają.|Opodatkuj|-7|-2|Wpływy rosną.
+Edukacja|Telefony w szkołach|Nauczyciele chcą zakazu.|Zakaż|1|4|Na przerwach słychać rozmowy.|Decydują szkoły|0|-3|Panuje zamieszanie.
+Edukacja|Obiady w szkołach|Nie każde dziecko je ciepły posiłek.|Darmowe dla wszystkich|12|9|Stołówki pełne.|Tylko dla najuboższych|4|-2|Są skargi na progi.
+Edukacja|Płatne studia|Uczelnie chcą czesnego.|Wprowadź|-14|-13|Studenci wychodzą na ulice.|Zostaw darmowe|5|4|Ulga na kampusach.
+Praca|Umowy śmieciowe|Inspekcja chce więcej uprawnień.|Ozusuj zlecenia|-10|-5|Firmy narzekają.|Zostaw|3|2|Nic się nie zmienia.
+Praca|Urlop rodzicielski|Rodzice chcą dłuższego.|Wydłuż|10|8|Młode rodziny się cieszą.|Bez zmian|-1|-3|Pojawia się rozczarowanie.
+Praca|Emerytury mundurowe|Są droższe od zwykłych.|Zaostrz zasady|-12|-6|Służby protestują.|Zostaw przywileje|4|2|Mundurowi spokojni.
+Gospodarka|Ulga dla firm|Przedsiębiorcy chcą niższego CIT.|Obniż|12|3|Biznes chwali.|Podnieś|-13|-5|Część spółek ucieka.
+Gospodarka|Limit gotówki|Skarbówka chce ograniczeń.|Wprowadź|-6|-6|Szara strefa maleje.|Gotówka bez limitu|3|4|Ludzie są zadowoleni.
+Gospodarka|Złoto w skarbcu|Cena bije rekordy.|Sprzedaj część|-18|-6|Dług maleje, mówią o wyprzedaży.|Trzymaj|1|2|Rezerwy zostają.
+Gospodarka|Kryptowaluty|Rynek działa bez nadzoru.|Opodatkuj i nadzoruj|-6|-3|Są wpływy, inwestorzy narzekają.|Zostaw rynek|2|2|Rynek świętuje brak nadzoru.
+Budżet|Loteria państwowa|Można otworzyć kasyna online.|Otwórz|-8|-4|Wpływy rosną, lekarze ostrzegają.|Odmów|2|3|Rodziny popierają.
+Budżet|Drugi próg podatkowy|Klasa średnia prosi o ulgę.|Podnieś próg|13|8|Portfele odczuwają ulgę.|Zamroź|-11|-8|Pensje wpadają w wyższy podatek.
+Budżet|Służbowe limuzyny|Media liczą rządową flotę.|Sprzedaj połowę|-4|-2|Oszczędność jest, resorty grzęzną bez transportu.|Kup nowe|5|2|Nowe auta z krajowej fabryki ratują etaty.
+Energia|Wiatraki przy domach|Inwestorzy chcą bliższej zabudowy.|Poluzuj przepisy|-7|-4|Prąd tanieje, gminy protestują.|Zachowaj odległość|3|2|Mieszkańcy spokojni.
+Energia|Zamykanie kopalń|Węgiel jest coraz droższy.|Zamykaj z osłonami|12|-5|Górnicy liczą odprawy.|Dotuj wydobycie|15|4|Śląsk oddycha.
+Klimat|Zbiorniki retencyjne|Susze wracają co roku.|Buduj|10|5|Woda zostaje w kraju.|Odłóż|-3|-4|Studnie wysychają.
+Klimat|Wycinka puszczy|Leśnicy chcą ciąć więcej.|Chroń las|5|6|Przyrodnicy świętują.|Tnij|-8|-9|Protestujący wiszą na drzewach.
+Klimat|Kaucja za butelki|Sklepy mówią o kosztach.|Wprowadź|2|3|Ulice są czystsze.|Odłóż|0|-3|Śmieci przybywa.
+Transport|Płatne autostrady|Utrzymanie dróg kosztuje.|Wprowadź opłaty|-12|-10|Kierowcy trąbią.|Bez opłat|5|3|Dziury czekają.
+Transport|Tani bilet krajowy|Jeden bilet na wszystkie pociągi.|Wprowadź|11|10|Pociągi pękają w szwach.|Odrzuć|-2|-4|Pasażerowie zawiedzeni.
+Mieszkania|Najem krótkoterminowy|Centra miast pustoszeją.|Ogranicz|-3|4|Mieszkańcy odzyskują spokój.|Nie ingeruj|-5|-5|Podatki z turystyki rosną, czynsze też.
+Mieszkania|Pustostany|Tysiące lokali stoi pustych.|Opodatkuj|-8|1|Część wraca na rynek.|Dopłać do remontów|9|6|Ekipy ruszają.
+Sprawiedliwość|Zaległości w sądach|Wyrok po latach.|Zatrudnij sędziów|8|6|Sprawy przyspieszają.|Tnij etaty|-6|-7|Akta rosną w stosy.
+Sprawiedliwość|Przepełnione więzienia|Brakuje miejsc.|Dozór elektroniczny|-5|-3|Taniej, lecz są obawy.|Buduj zakłady|10|3|Rusza budowa.
+Bezpieczeństwo|Fabryka amunicji|Magazyny są puste.|Buduj państwową|13|6|Rusza produkcja.|Kupuj za granicą|7|-2|Dostawy się spóźniają.
+Bezpieczeństwo|Schrony dla ludności|Większość miast ich nie ma.|Buduj|12|7|Ludzie czują się pewniej.|Odłóż|-3|-6|Raport budzi niepokój.
+Bezpieczeństwo|Kamery z rozpoznawaniem|Policja chce nowego systemu.|Zainstaluj|7|4|Policja szybciej łapie sprawców.|Odmów|-2|-3|Bezpieczeństwo wraca jako zarzut.
+Cyfryzacja|Internet na wsi|Białe plamy na mapie.|Sfinansuj|9|6|Wieś łączy się ze światem.|Zostaw rynkowi|-2|-4|Zasięg kończy się za stodołą.
+Cyfryzacja|Sztuczna inteligencja w urzędach|Może zastąpić część etatów.|Wdrażaj|-10|-6|Urzędnicy protestują.|Wstrzymaj|3|1|Kolejki zostają.
+Rolnictwo|Zakaz hodowli na futra|Spór dzieli wieś i miasta.|Zakaż z odszkodowaniem|7|5|Miasta chwalą.|Zostaw hodowle|-3|-4|Wypływają nagrania z ferm.
+Kultura|Spór o pomnik|Kraj kłóci się o historię.|Referendum lokalne|2|2|Emocje opadają.|Zdecyduj sam|0|-7|Spór wybucha na nowo.
+Społeczeństwo|Święto wolne od pracy|Ludzie chcą dodatkowego dnia.|Ustanów|6|8|Długi weekend cieszy.|Odmów|-2|-4|Memy nie oszczędzają rządu.
+Społeczeństwo|Referendum obywateli|Milion podpisów leży w Sejmie.|Rozpisz|5|6|Frekwencja dopisuje.|Do zamrażarki|0|-9|Mówią o lekceważeniu ludzi.
+`));
+CRISIS_EVENTS.push(...parseEv(`
+KRYZYS · AFERA KORUPCYJNA|Taśmy ministrów|Nagrania obiegają kraj.|Zdymisjonuj wszystkich|8|6|Odprawy i chaos kosztują, ale ulica to docenia.|Broń swoich|0|-24|Obrona kolegów kończy się burzą.
+KRYZYS · BUNT W KOALICJI|Ultimatum koalicjanta|Żąda pieniędzy albo odchodzi.|Zapłać|18|7|Koalicja trwa.|Zerwij koalicję|-8|-18|Rząd traci większość.
+KRYZYS · RUN NA BANKI|Kolejki do bankomatów|Ludzie wypłacają oszczędności.|Gwarantuj depozyty|22|10|Panika wygasa.|Ogranicz wypłaty|-5|-27|Gniew jest ogromny.
+KRYZYS · SANKCJE|Embargo na nasz eksport|Magazyny pękają od towaru.|Dopłać eksporterom|20|8|Firmy przetrwają.|Ustąp żądaniom|-6|-20|Mówią o kapitulacji.
+KRYZYS · MASOWE PROTESTY|Miasteczko pod Sejmem|Tłum nie chce odejść.|Spełnij postulaty|19|12|Namioty znikają.|Rozpędź protest|0|-30|Świat ogląda zamieszki.
+`));
+URGENT.push(...parseEv(`
+Pilne|Pandemia|Szpitale zapełniają się w kilka dni.|Zamknij kraj i dopłać firmom|18|4|Fala słabnie, rachunek rośnie.|Nie zamykaj niczego|-3|-13|Szpitale nie dają rady.
+Pilne|Druga fala wirusa|Nowy wariant jest już w kraju.|Masowe szczepienia i testy|12|6|Fala przechodzi łagodniej.|Czekaj na dane|0|-9|Zakażenia wymykają się spod kontroli.
+Pilne|Sankcje uderzają w nas|Partner handlowy zamyka rynek.|Osłony dla firm|11|4|Zakłady unikają zwolnień.|Szukaj nowych rynków|-4|-7|To potrwa, a ludzie tracą pracę.
+Pilne|Odcięty gaz|Dostawca zakręcił kurek.|Kup drogi gaz|14|5|Kaloryfery są ciepłe.|Racjonuj|-5|-11|Fabryki stoją.
+Pilne|Wojna za granicą|Tysiące uchodźców czekają na wjazd.|Przyjmij i pomóż|10|5|Kraj pokazuje solidarność.|Zamknij przejścia|0|-9|Obrazy z granicy szokują.
+Pilne|Krach na giełdach|Świat wpada w recesję.|Pakiet ratunkowy|15|6|Gospodarka hamuje łagodnie.|Zaciśnij pasa|-12|-10|Bezrobocie skacze.
+Pilne|Katastrofa chemiczna|Rzeka jest skażona.|Oczyść na koszt państwa|9|5|Ekipy opanowują skażenie.|Czekaj na sprawcę|0|-10|Śnięte ryby na wszystkich ekranach.
+Pilne|Zaraza w hodowlach|Wirus dziesiątkuje stada.|Wypłać odszkodowania|8|4|Hodowcy przetrwają.|Tylko nakaż wybicie|-2|-8|Wieś wrze.
+Pilne|Trzęsienie w kopalniach|Górnicy są pod ziemią.|Wyślij wszystkie siły|5|7|Ratownicy docierają na czas.|Zostaw to spółce|0|-12|Rząd wygląda na obojętny.
+Pilne|Szok inflacyjny|Ceny żywności skaczą z dnia na dzień.|Obniż podatek na żywność|12|7|Paragony trochę tanieją.|Podnieś stopy i tnij|-9|-9|Raty kredytów bolą.
+`));
+URGENT.push(...parseEv(`
+Pilne|Nowa zaraza z zagranicy|Pierwsi chorzy wylądowali na lotnisku.|Wstrzymaj loty|9|3|Ognisko opanowane.|Tylko mierz temperaturę|0|-10|Choroba rozlewa się po kraju.
+Pilne|Sankcje celne mocarstwa|Cła na nasze towary od jutra.|Cła odwetowe|6|3|Wojna handlowa trwa.|Negocjuj z ustępstwami|3|-6|Cło spada, krytyka rośnie.
+Pilne|Brak leków w aptekach|Dostawy z Azji stanęły.|Kup za każdą cenę|10|6|Półki się zapełniają.|Reglamentuj|-2|-10|Kolejki przed aptekami.
+Pilne|Pożary lasów|Ogień zbliża się do wsi.|Sprowadź samoloty|8|6|Ogień ugaszony.|Radź sobie strażą|0|-9|Płoną domy.
+Pilne|Upadek dużego banku|Klienci dzwonią w panice.|Przejmij bank|16|3|System stoi.|Pozwól upaść|-3|-12|Oszczędności przepadają.
+Pilne|Strajk kolejarzy|Pociągi stoją od rana.|Daj podwyżki|9|4|Składy ruszają.|Czekaj|-2|-9|Dworce pełne wściekłych ludzi.
+`));
+URGENT.push(...parseEv(`
+Pilne|Kwarantanna w porcie|Na statku wykryto wirusa.|Izoluj i zapłać|6|3|Zagrożenie zatrzymane.|Wypuść pasażerów|0|-10|Pojawiają się ogniska.
+Pilne|Nowy pakiet sankcji|Sojusz chce odpowiedzi do północy.|Poprzyj|8|3|Jedność utrzymana.|Zablokuj|-3|-9|Zostajesz sam.
+Pilne|Zakładnicy za granicą|Porwano naszych obywateli.|Zapłać okup|7|5|Wracają cali.|Odmów rozmów|0|-8|Rodziny oskarżają rząd.
+Pilne|Dron nad granicą|Spadł obok wsi.|Wzmocnij obronę|9|5|Niebo pilnowane.|Wyślij notę|0|-8|Brzmi to słabo.
+Pilne|Pęknięta tama|Woda ruszy za godzinę.|Ewakuuj wszystkich|7|7|Nikt nie ginie.|Czekaj na ekspertów|-1|-12|Fala zaskakuje wieś.
+Pilne|Zatruta woda|Miasto nie ma czym gotować.|Cysterny i filtry|5|5|Pomoc dociera.|Zostaw miastu|0|-9|Burmistrz oskarża rząd.
+Pilne|Upadek biura podróży|Turyści utknęli za granicą.|Wyślij samoloty|5|5|Wszyscy wracają.|Niech radzą sobie sami|0|-7|Lecą relacje z lotnisk.
+Pilne|Paraliż zimowy|Śnieg odciął setki wsi.|Wojsko i sprzęt|6|6|Drogi przejezdne.|To sprawa gmin|0|-9|Ludzie marzną.
+Pilne|Fala upałów|Sieć i szpitale nie wytrzymują.|Punkty chłodzenia|5|4|Sytuacja opanowana.|Wydaj ostrzeżenie|0|-7|To za mało.
+Pilne|Rakieta w magazyn gazu|Giełda energii szaleje.|Dopłać do dostaw|12|5|Ceny wyhamowują.|Przerzuć koszty|-6|-10|Rachunki w górę.
+Pilne|Masowe zwolnienia|Koncern zamyka trzy zakłady.|Ulgi za etaty|10|5|Część załóg zostaje.|Nie płać za etaty|-2|-9|Miasta protestują.
+Pilne|Fałszywe wideo z premierem|Miliony już je widziały.|Kampania prostująca|3|3|Prawda dogania kłamstwo.|Zablokuj portal|0|-10|Mówią o cenzurze.
+Pilne|Katastrofa kolejowa|Są ranni i pytania o tory.|Przegląd całej sieci|8|4|Obiecujesz zmiany i je robisz.|Obwiń maszynistę|0|-10|Raport to podważa.
+Pilne|Bunt rybaków|Zablokowali port.|Rekompensaty|6|3|Port rusza.|Usuń blokadę siłą|0|-9|Zdjęcia szkodzą.
+Pilne|Sąsiad zamyka granicę|Ciężarówki stoją w kilometrowym korku.|Ustąp w sporze|4|-6|Ruch wraca.|Pomóż przewoźnikom|9|4|Czekają, ale z pieniędzmi.
+Pilne|Skażona żywność|Partia trafiła do sklepów.|Wycofaj i wypłać|6|5|Zagrożenie zażegnane.|Po cichu sprawdź|0|-11|Media są szybsze.
+Pilne|Atak na bank danych|Nie działają wypłaty emerytur.|Gotówka przez pocztę|7|6|Seniorzy dostają pieniądze.|Poczekać na naprawę|0|-11|Seniorzy są w szoku.
+Pilne|Eksplozja w rafinerii|Na stacjach kolejki.|Uwolnij rezerwy|8|5|Paliwo płynie.|Limit na tankowanie|0|-8|Kierowcy wściekli.
+Pilne|Osuwisko w górach|Domy zjeżdżają ze zbocza.|Nowe mieszkania dla ofiar|7|5|Rodziny mają dach.|Wypłać zasiłki|2|-4|To nie wystarcza.
+Pilne|Epidemia w szkołach|Połowa klas choruje.|Nauka zdalna i testy|6|2|Fala słabnie.|Nic nie zmieniaj|0|-8|Chorują całe rodziny.
+`));
+// [kategoria|tytuł|opis|min|max|start|jednostka|dług min|poparcie min|dług max|poparcie max]
+SLIDERS.push(...`
+Edukacja|Pensje nauczycieli|O ile je podnieść?|0|20|6|%|-6|-9|12|9
+Zdrowie|Rezerwa pandemiczna|Jaką część magazynów zapełnić?|0|100|40|%|-5|-4|11|6
+Dyplomacja|Siła sankcji|Jak mocno ograniczyć handel z agresorem?|0|100|50|%|-3|-7|12|5
+Klimat|Dopłaty do paneli|Jaką część kosztu zwrócić?|0|80|30|%|-5|-5|13|8
+Energia|Osłony rachunków|Jaką część podwyżki pokryć?|0|100|50|%|-12|-12|16|10
+Budżet|Akcyza na paliwo|Ustal zmianę stawki.|-10|20|0|%|10|8|-13|-12
+Społeczeństwo|Świadczenie rodzinne|O ile je zmienić?|-20|30|0|%|-14|-15|18|11
+Mieszkania|Budowa mieszkań|Ile tysięcy rocznie?|0|100|30|k|-4|-6|17|10
+Kultura|Budżet kultury|O ile go zmienić?|-30|30|0|%|-7|-5|8|4
+Transport|Nowe tory|Jaką część planu zrealizować?|0|100|40|%|-8|-7|15|9
+`.trim().split('\n').map(line => { const [cat,title,desc,min,max,start,unit,ad,ap,bd,bp] = line.split('|');
+  return { cat, title, desc, min:+min, max:+max, start:+start, unit, k:1.2, a:{d:+ad,p:+ap}, b:{d:+bd,p:+bp}, r:SLIDERS[0].r }; }));
+
+CRISIS_EVENTS.push(...parseEv(`
+KRYZYS · PANDEMIA|Szpitale pękły|Chorzy leżą na korytarzach.|Lockdown z dopłatami|22|9|Fala opada.|Gospodarka ma działać|-4|-25|Kraj nie wybacza.
+KRYZYS · BLACKOUT|Kraj bez prądu|Trzecia doba ciemności.|Awaryjny import|20|9|Światła wracają.|Wyłączenia rotacyjne|-6|-21|Wybuchają zamieszki.
+KRYZYS · INFLACJA|Ceny oszalały|Chleb drożeje co tydzień.|Dopłaty dla rodzin|21|11|Gniew słabnie.|Ostre cięcia|-18|-22|Rynki chwalą, ulica płonie.
+KRYZYS · BUDŻET|Brak większości|Budżet może przepaść.|Kup poparcie|17|7|Ustawa przechodzi.|Postaw wszystko na głosowanie|-7|-17|Porażka obiega media.
+KRYZYS · SŁUŻBY|Policja na zwolnieniach|Komisariaty świecą pustkami.|Daj dodatki|15|9|Patrole wracają.|Grozić zwolnieniami|-4|-19|Przestępczość rośnie.
+KRYZYS · WALUTA|Złamany kurs|Raty i import drożeją.|Broń kursu rezerwami|18|6|Kurs się trzyma.|Puść walutę|-5|-20|Raty dobijają rodziny.
+KRYZYS · WETO|Blokada prezydenta|Kluczowe ustawy leżą.|Ustąp z dopłatami|13|7|Impas mija.|Idź na wojnę|-3|-16|Paraliż trwa.
+KRYZYS · ŻYWNOŚĆ|Puste półki|Ludzie robią zapasy.|Interwencyjny import|17|10|Towar wraca.|Kartki na żywność|-6|-24|Wracają najgorsze wspomnienia.
+KRYZYS · WYCIEK DANYCH|Dane wszystkich w sieci|Obywatele żądają winnych.|Odszkodowania i audyt|14|8|Zaufanie powoli wraca.|Zrzuć winę na urzędników|0|-18|Nikt w to nie wierzy.
+KRYZYS · POWÓDŹ STULECIA|Miasta pod wodą|Sztab czeka na decyzję.|Pełna odbudowa|23|12|Kraj podnosi się z błota.|Pomoc minimalna|-2|-26|Ludzie czują się porzuceni.
+KRYZYS · UKŁAD SOJUSZNICZY|Sojusznicy odchodzą|Grożą wycofaniem wojsk.|Zwiększ wydatki|19|8|Wojska zostają.|Niech idą|-9|-17|Strach rośnie.
+KRYZYS · OŚWIATA|Szkoły zamknięte|Strajk trwa trzeci tydzień.|Spełnij żądania|16|10|Dzieci wracają do klas.|Potrąć pensje|-7|-20|Rodzice stają za strajkiem.
+`));
+SLIDERS.push(...`
+Zdrowie|Zasięg lockdownu|Jak mocno zamknąć gospodarkę?|0|100|30|%|-10|-9|18|5
+Zdrowie|Program szczepień|Jaką część ludzi objąć dopłatą?|0|100|50|%|-5|-6|11|6
+Dyplomacja|Pomoc dla sąsiada|Jaką część PKB przekazać?|0|3|1|%|-6|-5|14|4
+Dyplomacja|Cła odwetowe|Ustal stawkę.|0|50|10|%|2|3|-12|-6
+Bezpieczeństwo|Policja|O ile zmienić jej budżet?|-20|30|0|%|-10|-10|11|7
+Bezpieczeństwo|Liczebność armii|Ile tysięcy żołnierzy?|80|300|150|k|-12|-6|16|6
+Energia|Rezerwy gazu|Na ile napełnić magazyny?|30|100|60|%|-8|-7|12|5
+Energia|Cena prądu dla firm|Jaką część podwyżki dopłacić?|0|100|40|%|-6|-8|15|7
+Praca|Zasiłek dla bezrobotnych|O ile go zmienić?|-30|50|0|%|-11|-10|13|8
+Praca|Płaca minimalna w górę|Ustal skalę podwyżki.|0|20|7|%|-6|-10|9|10
+Budżet|Podatek dochodowy|Ustal główną stawkę.|8|25|12|%|12|11|-20|-15
+Budżet|Podatek dla firm|Ustal stawkę CIT.|9|35|19|%|11|2|-17|-6
+Budżet|Cięcia w urzędach|Ile etatów zlikwidować?|0|40|10|%|3|2|-16|-11
+Emerytury|Trzynasta emerytura|Jaką część świadczenia wypłacić?|0|100|100|%|-13|-15|8|7
+Edukacja|Nakłady na naukę|Jaka część PKB?|0|3|1|%|-7|-4|12|6
+Sprawiedliwość|Pensje w sądach|O ile je podnieść?|0|20|5|%|-4|-6|8|4
+Rolnictwo|Dopłaty dla wsi|O ile je zmienić?|-30|30|0|%|-10|-11|12|8
+Transport|Cena biletów kolejowych|O ile zmienić?|-50|50|0|%|11|10|-10|-12
+Transport|Remonty dróg|Jaką część planu wykonać?|0|100|50|%|-9|-8|13|7
+Cyfryzacja|Cyberobrona|Jaką część potrzeb sfinansować?|0|100|40|%|-6|-5|9|4
+Klimat|Tempo odejścia od węgla|Jak szybko zamykać?|0|100|40|%|3|-5|14|6
+Społeczeństwo|Limit wiz pracowniczych|Ile tysięcy rocznie?|0|400|150|k|6|4|-10|-7
+Mieszkania|Dopłaty do czynszu|Jaką część rodzin objąć?|0|60|15|%|-5|-6|13|9
+Gospodarka|Tarcza dla firm|Jaką część strat pokryć?|0|100|30|%|-9|-8|18|8
+`.trim().split('\n').map(line => { const [cat,title,desc,min,max,start,unit,ad,ap,bd,bp] = line.split('|');
+  return { cat, title, desc, min:+min, max:+max, start:+start, unit, k:1.2, a:{d:+ad,p:+ap}, b:{d:+bd,p:+bp},
+    r:['Wybierasz ostrożny poziom. Skutki właśnie widać.','Stawiasz na środek. Spory są umiarkowane.','Idziesz szeroko. Kraj o tym mówi.'] }; }));
+
+EVENTS.push(...parseEv(`
+Zdrowie|Dentysta w szkole|Dzieci mają chore zęby.|Przywróć gabinety|6|5|Rodzice chwalą.|Zostaw|0|-3|Nic się nie zmienia.
+Zdrowie|Izby porodowe|Małe oddziały są puste.|Zamknij|-7|-8|Protesty w powiatach.|Utrzymaj|5|4|Mamy mają blisko.
+Zdrowie|Zakaz alkoholu nocą|Miasta proszą o przepisy.|Zakaż|1|3|Noce w centrach są spokojniejsze.|Zostaw gminom|-2|-2|Akcyza płynie, mieszkańcy skarżą się na hałas.
+Edukacja|Lekcje od dziewiątej|Uczniowie są niewyspani.|Zmień plan|4|3|Młodzież zadowolona.|Bez zmian|0|-2|Petycja trafia do kosza.
+Edukacja|Szkoły zawodowe|Brakuje fachowców.|Zainwestuj|9|5|Ruszają warsztaty.|Czekaj|-2|-3|Firmy narzekają.
+Edukacja|Akademiki|Studentów nie stać na pokój.|Buduj|10|6|Ruszają budowy.|Dopłaty odłóż|-2|-5|Protest w namiotach.
+Praca|Prawo do bycia offline|Szefowie piszą po nocach.|Uchwal|1|5|Telefony milkną.|Odrzuć|0|-3|Związki krytykują.
+Praca|Staże dla młodych|Pierwsza praca jest trudna.|Dopłacaj|7|5|Firmy przyjmują.|Zostaw rynkowi|-1|-3|Młodzi wyjeżdżają.
+Gospodarka|Poczta w kłopotach|Placówki przynoszą straty.|Dokapitalizuj|9|3|Okienka zostają.|Zamykaj|-6|-7|Wsie protestują.
+Gospodarka|Port głębinowy|Szansa na handel.|Buduj|16|4|Rusza inwestycja.|Szukaj inwestora|-3|-2|Sprawa się ciągnie.
+Gospodarka|Turystyka w dołku|Hotele świecą pustkami.|Bony turystyczne|8|7|Kurorty ożywają.|Nie pomagaj|-2|-5|Pensjonaty bankrutują.
+Budżet|Opłata od deszczu|Gminy chcą wpływów.|Wprowadź|-6|-8|Ludzie kpią.|Odrzuć|2|3|Ulga.
+Budżet|Sprzedaż gruntów|Państwo ma wolne działki.|Sprzedaj|-12|-3|Kasa się napełnia.|Zachowaj pod mieszkania|3|4|Plan zyskuje poparcie.
+Energia|Biogazownie|Wieś ma surowiec.|Dotuj|8|2|Powstają instalacje.|Bez dotacji|-1|-2|Inwestorzy rezygnują.
+Klimat|Parki w miastach|Beton grzeje ulice.|Sadź drzewa|5|6|Miasta się zielenią.|Buduj parkingi|3|-4|Upał wraca na czołówki.
+Transport|Lotnisko regionalne|Ma prawie zero pasażerów.|Utrzymaj|7|2|Region wdzięczny.|Zamknij|-7|-5|Samorząd wściekły.
+Transport|Limit prędkości|Eksperci chcą go obniżyć.|Obniż|2|3|Mniej wypadków, choć kontrole kosztują.|Zostaw|0|-3|Rodziny ofiar oskarżają rząd o bierność.
+Mieszkania|Limit czynszów|Najemcy proszą o ochronę.|Wprowadź|2|6|Podwyżki stają.|Odrzuć|-1|-6|Czynsze szybują.
+Sprawiedliwość|Darmowe porady prawne|Ludzi nie stać na prawnika.|Rozszerz|5|4|Punkty pełne.|Ogranicz|-4|-4|Kolejki rosną.
+Bezpieczeństwo|Ochotnicza straż|Remizy mają stary sprzęt.|Kup wozy|7|7|Strażacy dumni.|Odłóż|-2|-6|Syreny protestują.
+Cyfryzacja|Głosowanie przez internet|Młodzi chcą e-wyborów.|Przygotuj|6|3|Rusza pilotaż.|Zostaw urny|0|-2|Spór trwa.
+Rolnictwo|Młodzi rolnicy|Wieś się starzeje.|Premie na start|8|4|Następcy zostają.|Bez premii|-2|-4|Gospodarstwa znikają.
+Kultura|Biblioteki|Gminy je likwidują.|Ratuj|4|4|Czytelnie żyją.|Niech zamykają|-3|-5|Pisarze protestują.
+Społeczeństwo|Domy seniora|Kolejka na miejsce.|Buduj|10|7|Rodziny oddychają.|Zachęcaj prywatne|3|-2|Ceny odstraszają.
+`));
+URGENT.push(...parseEv(`
+Pilne|Wirus w przedszkolach|Rodzice panikują.|Testy i izolacja|5|3|Ognisko gaśnie.|Zbagatelizuj|0|-9|Choruje coraz więcej.
+Pilne|Sankcje na banki|Przelewy zagraniczne stoją.|Gwarancje dla firm|9|3|Handel działa.|Czekaj|-2|-9|Firmy tracą kontrakty.
+Pilne|Awaria łączności|Nie działa numer alarmowy.|System zapasowy|6|4|Karetki dojeżdżają.|Obwiń operatora|0|-10|Chaos trwa.
+Pilne|Gradobicie|Tysiące dachów zniszczone.|Zasiłki od ręki|7|5|Ekipy ruszają.|Odeślij do ubezpieczycieli|0|-7|Żal jest duży.
+Pilne|Bunt w więzieniu|Strażnicy wzywają pomocy.|Negocjuj|3|1|Kończy się bez ofiar.|Szturm|1|-6|Są ranni.
+Pilne|Upadek linii lotniczej|Pracownicy i pasażerowie czekają.|Ratuj pożyczką|10|2|Samoloty latają.|Pozwól upaść|-2|-6|Tysiące bez biletów.
+`));
+CRISIS_EVENTS.push(...parseEv(`
+KRYZYS · SŁUŻBA ZDROWIA|Lekarze składają wypowiedzenia|Oddziały znikają.|Nowa siatka płac|20|10|Lekarze zostają.|Ściągnij zastępstwa|6|-18|Braki są ogromne.
+KRYZYS · PALIWA|Stacje bez paliwa|Transport staje.|Kup po każdej cenie|21|8|Cysterny ruszają.|Reglamentacja|-5|-22|Gniew na stacjach.
+KRYZYS · REKOSZET SANKCJI|Przemysł staje|Brakuje części.|Fundusz przetrwania|18|9|Taśmy ruszają.|Zerwij sankcje|-4|-17|Sojusznicy i wyborcy oburzeni.
+KRYZYS · EMERYCI|Marsz seniorów|Stolica stoi.|Dodatek dla wszystkich|22|12|Marsz się rozchodzi.|Nie ma pieniędzy|-6|-23|Sondaże runęły.
+`));
+SLIDERS.push(...`
+Zdrowie|Pensje pielęgniarek|0|25|8|%|-7|-10|13|9
+Zdrowie|Refundacja in vitro|0|100|50|%|-3|-5|6|5
+Zdrowie|Karetki na wsi|0|100|40|%|-4|-6|9|7
+Zdrowie|Profilaktyka raka|0|100|30|%|-4|-4|8|6
+Edukacja|Remonty szkół|0|100|40|%|-7|-7|12|7
+Edukacja|Darmowe podręczniki|0|100|50|%|-5|-7|8|7
+Edukacja|Miejsca w przedszkolach|0|100|40|%|-5|-8|11|9
+Praca|Kontrole inspekcji pracy|0|100|40|%|-3|-4|5|5
+Praca|Kwota wolna od podatku|0|60|30|k|-9|-12|12|9
+Budżet|Rezerwa na czarną godzinę|0|10|3|%|7|4|-12|-6
+Budżet|Ściąganie VAT|0|100|40|%|2|2|-14|-7
+Budżet|Fundusze dla gmin|-30|30|0|%|-11|-9|12|8
+Budżet|Akcyza na alkohol|0|40|10|%|3|3|-10|-7
+Budżet|Akcyza na tytoń|0|40|10|%|3|2|-10|-5
+Energia|Modernizacja sieci|0|100|40|%|-8|-5|15|6
+Energia|Farmy na morzu|0|100|30|%|-5|-3|14|6
+Energia|Ocieplanie domów|0|100|30|%|-6|-5|12|8
+Klimat|Ochrona przeciwpowodziowa|0|100|40|%|-7|-6|13|7
+Klimat|Opłata za emisje|0|50|10|%|3|4|-13|-11
+Bezpieczeństwo|Obrona cywilna|0|100|30|%|-5|-4|11|7
+Bezpieczeństwo|Straż graniczna|-20|40|0|%|-7|-7|10|6
+Bezpieczeństwo|Pensje żołnierzy|0|20|5|%|-5|-6|9|6
+Dyplomacja|Pomoc dla uchodźców|0|100|50|%|-6|-4|11|-3
+Dyplomacja|Placówki zagraniczne|-30|30|0|%|-4|-1|5|1
+Dyplomacja|Zakaz importu od agresora|0|100|40|%|-2|-6|11|6
+Transport|Dopłaty do autobusów|0|100|40|%|-6|-8|10|8
+Transport|Obwodnice miast|0|50|15|szt.|-7|-5|15|8
+Transport|Metro w miastach|0|100|30|%|-5|-4|18|9
+Mieszkania|Remonty komunalne|0|100|30|%|-4|-5|10|7
+Rolnictwo|Skup interwencyjny|0|100|30|%|-6|-8|12|8
+Gospodarka|Granty na badania|0|100|30|%|-5|-2|11|4
+Gospodarka|Ulgi inwestycyjne|0|40|10|%|-6|-3|13|5
+Społeczeństwo|Świadczenia dla opiekunów|0|40|10|%|-5|-8|10|9
+Sport|Orliki i baseny|0|100|30|%|-4|-4|9|7
+Kultura|Renowacja zabytków|0|100|40|%|-4|-3|8|4
+Cyfryzacja|E-usługi w urzędach|0|100|40|%|-4|-3|8|5
+Emerytury|Dodatek dla samotnych seniorów|0|100|30|%|-4|-7|10|9
+Sprawiedliwość|Obrońcy z urzędu|0|50|10|%|-2|-3|5|3
+`.trim().split('\n').map(line => { const [cat,title,min,max,start,unit,ad,ap,bd,bp] = line.split('|');
+  return { cat, title, desc:'Ustal poziom. Każdy ruch kosztuje pieniądze albo poparcie.', min:+min, max:+max, start:+start, unit, k:1.2, a:{d:+ad,p:+ap}, b:{d:+bd,p:+bp}, r:SLIDERS[16].r }; }));
+URGENT.push(...parseEv(`
+Pilne|Zamach na infrastrukturę|Wybuch przy torach.|Wojsko na tory|8|5|Ruch wraca.|Czekaj na śledztwo|0|-10|Ludzie się boją.
+Pilne|Kwarantanna całego miasta|Ognisko rośnie z godziny na godzinę.|Zamknij i dopłać|9|3|Wirus nie wychodzi dalej.|Tylko apeluj|0|-10|Choroba idzie w kraj.
+Pilne|Zajęty nasz statek|Obce państwo trzyma załogę.|Wykup|8|4|Marynarze wracają.|Ogłoś sankcje|3|-3|Spór się przeciąga.
+Pilne|Pożar składowiska|Toksyczny dym nad miastem.|Ewakuacja i gaszenie|6|5|Nikt nie ucierpiał.|Zamknijcie okna|0|-9|Memy i gniew.
+Pilne|Zawalony most|Region odcięty.|Most tymczasowy|8|5|Przejazd działa.|Objazd 80 km|0|-8|Firmy liczą straty.
+Pilne|Nieurodzaj ziemniaka|Ceny rosną w oczach.|Import z dopłatą|5|3|Ceny stają.|Rynek sam|0|-6|Zakupy bolą.
+Pilne|Przeciek planów wojskowych|Dokumenty krążą w sieci.|Wymień systemy|7|1|Luka zamknięta.|Zaprzecz|0|-8|Eksperci potwierdzają przeciek.
+`));
+CRISIS_EVENTS.push(...parseEv(`
+KRYZYS · DRUGA PANDEMIA|Nowy groźny wirus|Świat zamyka granice.|Pełna tarcza|24|9|Kraj przetrwał.|Udawaj spokój|-2|-27|Szpitale toną.
+KRYZYS · CYBERATAK|Państwo offline|Urzędy i banki stoją.|Odbudowa za wszelką cenę|19|8|Systemy wracają.|Zapłać okup po cichu|8|-19|Sprawa wychodzi na jaw.
+KRYZYS · SUSZA|Kraj bez wody|Kurki wysychają.|Beczkowozy i inwestycje|18|10|Woda dociera.|Zakazy i mandaty|-4|-20|Wybuchają protesty.
+KRYZYS · REFERENDUM|Żądanie odwołania rządu|Podpisy już zebrane.|Pakiet obietnic|21|11|Frekwencja za niska.|Zbojkotuj|0|-22|Tłumy idą do urn.
+`));
+EVENTS.push(...parseEv(`
+Zdrowie|Szczepienia obowiązkowe|Rodzice się spierają.|Egzekwuj|-3|-4|Mniej chorych, więcej protestów.|Poluzuj|4|3|Spokój na ulicach, leczenie drożeje.
+Zdrowie|Bufety w szpitalach|Pacjenci skarżą się na jedzenie.|Podnieś stawki|4|4|Talerze wyglądają lepiej.|Zostaw|0|-3|Zdjęcia kolacji krążą w sieci.
+Zdrowie|Medycyna na prowincji|Lekarze uciekają do miast.|Dodatki za wieś|7|5|Gabinety otwarte.|Nakaz pracy|1|-7|Studenci protestują.
+Edukacja|Religia w szkołach|Spór o liczbę godzin.|Ogranicz|-4|-2|Kraj się dzieli.|Zostaw|0|-1|Dyskusja trwa.
+Edukacja|Egzaminy końcowe|Uczniowie chcą łatwiejszych.|Obniż progi|0|2|Więcej zdanych i zadowolonych rodzin.|Trzymaj poziom|-2|-3|Poziom zostaje, poprawki budzą żal.
+Edukacja|Małe szkoły|Gminy chcą je zamykać.|Ratuj|7|6|Dzieci mają blisko.|Pozwól zamknąć|-6|-7|Rodzice blokują urząd.
+Edukacja|Basen w programie|Dzieci słabo pływają.|Finansuj lekcje|5|4|Kolejki na pływalnie.|Odmów|0|-2|Bez echa.
+Praca|Zakaz darmowych staży|Młodzi pracują za nic.|Zakaż|1|5|Staże są płatne.|Zostaw|0|-4|Młodzi mają żal.
+Praca|Praca seniorów|Brakuje rąk.|Ulgi dla pracujących|6|4|Seniorzy zostają w firmach.|Nic nie rób|0|-2|Braki rosną.
+Praca|Dłuższy urlop|Związki chcą 30 dni.|Zgódź się|3|7|Radość na etatach.|Odmów|-1|-5|Zapowiadają pikiety.
+Gospodarka|Monopol kolejowy|Prywatni chcą na tory.|Otwórz rynek|-6|-2|Przybywa połączeń.|Chroń spółkę|3|1|Po staremu.
+Gospodarka|Sieci handlowe|Małe sklepy giną.|Podatek od marketów|-8|-3|Wpływy rosną, ceny też.|Wolny rynek|1|2|Promocje zostają.
+Gospodarka|Kopalnia litu|Złoże obok wsi.|Wydobywaj|-14|-6|Zyski i blokady.|Chroń dolinę|2|4|Mieszkańcy świętują.
+Gospodarka|Uzdrowiska|Proszą o remont.|Dofinansuj|6|3|Kuracjusze wracają.|Sprzedaj|-7|-5|Mówią o wyprzedaży.
+Gospodarka|Rzemiosło|Znikają stare zawody.|Ulgi dla warsztatów|4|3|Szyldy zostają.|Bez ulg|0|-2|Kolejny szewc zamyka.
+Gospodarka|Fundusz majątkowy|Nadwyżki spółek leżą.|Spłać nimi dług|-13|-2|Rynki chwalą.|Rozdaj dywidendę|5|7|Obywatele zadowoleni.
+Budżet|Gmachy ministerstw|Biura stoją puste.|Sprzedaj|-9|-4|Sprzedaż zabytków oburza.|Wyremontuj|6|3|Remont daje pracę i ratuje gmachy.
+Budżet|Opłata turystyczna|Kurorty chcą wpływów.|Wprowadź|-4|-2|Gminy zadowolone.|Odrzuć|0|1|Goście nie zauważyli.
+Budżet|Subwencje partyjne|Ludzie chcą cięć.|Obetnij do zera|-5|-2|Partie blokują Sejm, ale kasa się zgadza.|Zostaw|1|3|Koalicjanci spokojni, rząd ma większość.
+Budżet|Nagrody dla urzędników|Media znają kwoty.|Cofnij wszystkie|3|5|Ulica klaszcze, procesy o nagrody kosztują.|Obetnij o połowę|-3|-2|Oszczędność jest, nikt nie jest zadowolony.
+Budżet|Podatek od spadków|Dalsza rodzina płaci dużo.|Zlikwiduj|6|5|Spadkobiercy klaszczą.|Zaostrz|-7|-6|Protesty rodzin.
+Energia|Gaz łupkowy|Firmy chcą wiercić.|Zezwól|-9|-5|Ruszają odwierty.|Zakaż|1|3|Ekolodzy chwalą.
+Energia|Nocne latarnie|Gminy chcą oszczędzać.|Gaś po północy|-3|-4|Ciemno i nerwowo.|Dopłać do LED|5|3|Jasno i taniej.
+Energia|Spółdzielnie energetyczne|Wsie chcą własnego prądu.|Wspieraj|5|4|Rachunki maleją.|Utrudnij|-1|-4|Mówią o obronie monopolu.
+Klimat|Loty na krótkich trasach|Pociąg zdąży tak samo.|Zakaż|-1|-3|Biznes marudzi.|Zostaw|0|1|Samoloty latają.
+Klimat|Jednorazowy plastik|Sklepy chcą zwłoki.|Zakaż od zaraz|2|1|Plaże czystsze.|Daj dwa lata|0|0|Temat odpływa.
+Klimat|Odbudowa bagien|Chronią przed suszą.|Sfinansuj|5|2|Wraca woda.|Osusz pod pola|-3|-4|Naukowcy biją na alarm.
+Transport|Rowerowe szlaki|Gminy mają projekty.|Buduj|5|5|Ruszają peletony.|Odłóż|-1|-2|Cykliści jadą szosą.
+Transport|Stare diesle|Import psuje powietrze.|Ogranicz|-2|-7|Kierowcy wściekli.|Pozwól|0|2|Lawety jadą dalej.
+Transport|Nocne pociągi|Znikły z rozkładu.|Przywróć|6|4|Wagony pełne.|Nie|0|-2|Petycja przepada.
+Transport|Kolej dużych prędkości|Wielki projekt czeka.|Buduj|19|5|Wbito łopatę.|Modernizuj stare|8|2|Trochę szybciej.
+Mieszkania|Eksmisje zimą|Właściciele chcą zmian.|Utrzymaj zakaz|2|3|Nikt nie marznie.|Dopuść|-1|-8|Obrazki z mrozu.
+Mieszkania|Akademiki w biurowcach|Biura stoją puste.|Przerabiaj|7|5|Studenci się wprowadzają.|Zostaw rynkowi|0|-2|Pustka trwa.
+Mieszkania|Ziemia pod bloki|Deweloperzy chcą państwowych działek.|Sprzedaj|-10|-4|Ceny działek szumią w mediach.|Buduj sam|8|5|Ruszają czynszówki.
+Sprawiedliwość|Ławnicy obywatelscy|Ludzie chcą wpływu na wyroki.|Rozszerz|4|3|Sale sądowe ożywają.|Zostaw|0|-2|Bez zmian.
+Sprawiedliwość|Wyższe mandaty|Piraci drogowi kpią z kar.|Podnieś|-5|-2|Jeżdżą wolniej.|Zostaw|0|-1|Po staremu.
+Sprawiedliwość|Jawne majątki|Posłowie się bronią.|Ujawnij wszystko|3|6|Kontrola majątków kosztuje, ale budzi zaufanie.|Utajnij|0|-6|Pojawiają się pytania, co ukrywacie.
+Bezpieczeństwo|Broń dla obywateli|Spór o pozwolenia.|Poluzuj|-1|-5|Strzelnice pełne obaw i fanów.|Zaostrz|1|1|Strzelcy protestują.
+Bezpieczeństwo|Posterunki na wsi|Policja je zamykała.|Przywróć|7|6|Dzielnicowy wraca.|Zostaw|0|-4|Wsie same pilnują.
+Bezpieczeństwo|Stocznia wojenna|Okręty mają po 40 lat.|Buduj u nas|15|6|Stoczniowcy świętują.|Kup używane|7|-3|Okręt przypłynął z rdzą.
+Dyplomacja|Spór o reparacje|Opozycja żąda ostrego tonu.|Żądaj|2|4|Stosunki stygną.|Negocjuj inwestycje|-6|-4|Pieniądze bez fanfar.
+Dyplomacja|Polityka wizowa|Sojusznik chce wzajemności.|Znieś wizy|-2|-3|Turyści płyną, rosną obawy o granice.|Utrzymaj|1|2|Kontrola zostaje, branża turystyczna narzeka.
+Kultura|Darmowe muzea|Raz w tygodniu albo wcale.|Wprowadź|3|4|Kolejki do kas bez opłat.|Odrzuć|0|-2|Cisza w salach.
+Kultura|Ulgi dla filmowców|Chcą kręcić u nas.|Przyznaj|5|2|Gwiazdy na ulicach.|Odmów|0|-1|Kręcą u sąsiada.
+Sport|Stadion narodowy|Dach przecieka.|Remontuj|8|-2|Drogo, ale sucho.|Zamknij na rok|-2|-6|Kibice gwiżdżą.
+Sport|Trenerzy w szkołach|Dzieci się nie ruszają.|Zatrudnij|6|5|Boiska żyją.|Nie|0|-3|Zwolnienia z WF rosną.
+Społeczeństwo|Zakaz telefonów dla premiera|Posłowie grają na sali.|Kary dla posłów|-1|-2|Posłowie się burzą, kary wpływają do kasy.|Zignoruj|1|3|Luz na sali, mniej awantur w koalicji.
+Społeczeństwo|Dzień wyborów dwudniowy|Ma podnieść frekwencję.|Wprowadź|4|3|Kolejki krótsze.|Zostaw|0|-1|Spór ucichł.
+Społeczeństwo|Schroniska dla zwierząt|Są przepełnione.|Dofinansuj|4|6|Adopcje rosną.|Zostaw gminom|0|-5|Zdjęcia psów poruszają kraj.
+Cyfryzacja|Sieć dla dzieci|Rodzice chcą limitów wieku.|Weryfikacja wieku|3|2|Spór o prywatność.|Edukuj|2|1|Ruszają lekcje.
+Cyfryzacja|Państwowa chmura|Dane leżą za granicą.|Zbuduj|10|2|Serwery ruszają.|Wynajmuj dalej|-2|-3|Eksperci ostrzegają.
+Rolnictwo|Targ bez pośredników|Rolnicy chcą placów w miastach.|Zwolnij z opłat|2|5|Świeże i tanie.|Odmów|0|-3|Skargi na sieci.
+Rolnictwo|Ziemia dla cudzoziemców|Inwestorzy pytają o zakup.|Zezwól|-8|-9|Wieś się burzy.|Zakaż|1|4|Rolnicy spokojni.
+Rolnictwo|Pszczoły|Giną od oprysków.|Zakaż środków|3|2|Pasiecznicy dziękują.|Zostaw|-1|-4|Puste ule w wiadomościach.
+`));
+EVENTS.push(...parseEv(`
+Zdrowie|Zegarki na rękę dla zdrowia|Lekarze chcą zdalnej opieki.|Kup|5|3|Alarmy ratują.|Nie|0|-1|Cisza.
+Zdrowie|Krwiodawcy|Banki krwi puste.|Daj ulgi|3|4|Kolejki dawców.|Apeluj|0|-2|Mało chętnych.
+Zdrowie|Sól drogowa i dietetyczna|Sanepid chce limitów soli.|Wprowadź|-1|-3|Zupa bez smaku.|Odpuść|1|1|Po staremu.
+Edukacja|Mundurki|Część rodziców chce ich w szkołach.|Wprowadź|2|3|Rodzice chwalą równość w klasach.|Zostaw|0|-1|Spór o ubiór trwa.
+Edukacja|Drugi język obcy|Szkoły proszą o nauczycieli.|Zatrudnij|6|3|Lekcje ruszają.|Ogranicz|-4|-4|Rodzice źli.
+Edukacja|Olimpijczycy z fizyki|Talenty wyjeżdżają.|Stypendia|3|3|Zostają.|Nic|0|-2|Lecą za ocean.
+Praca|Napiwki|Skarbówka chce je liczyć.|Opodatkuj|-3|-5|Kelnerzy wściekli.|Zwolnij|1|3|Brawa.
+Praca|Praca w upale|Budowlańcy chcą przerw.|Uchwal|1|4|Cień i woda.|Odrzuć|0|-4|Omdlenia w mediach.
+Praca|Sezonowi pracownicy|Sady czekają na ręce.|Ułatw|-4|-3|Jabłka zebrane.|Ogranicz|2|-2|Owoce gniją.
+Gospodarka|Browary rzemieślnicze|Chcą niższej akcyzy.|Obniż|2|2|Nowe etykiety.|Odmów|0|-1|Gorzko.
+Gospodarka|Aukcja częstotliwości|Sieci czekają.|Sprzedaj drogo|-15|-2|Wpływy.|Tanio za zasięg|-5|4|Zasięg rośnie.
+Gospodarka|Kasyno w stolicy|Inwestor kusi.|Zezwól|-7|-5|Protesty i wpływy.|Odmów|0|3|Ulga.
+Budżet|Znaczek na auta elektryczne|Salony chcą dopłat.|Dopłacaj|7|3|Kierowcy elektryków są zadowoleni.|Nie|0|-2|Ekolodzy mówią o straconej szansie.
+Budżet|Danina od firm energetycznych|Zyski rekordowe.|Pobierz|-14|-4|Wpływy duże, inwestycje w sieć stają.|Nie|0|2|Firmy obiecują inwestować.
+Budżet|Archiwum państwowe|Akta butwieją.|Cyfryzuj|4|2|Historycy wdzięczni.|Czekaj|-1|-1|Pleśń.
+Budżet|Koszty reprezentacji|Kancelaria chce więcej.|Obetnij|-3|-3|Wizyty zagraniczne wyglądają biednie.|Zgódź się|3|3|Udany szczyt poprawia prestiż.
+Budżet|Reklama rządowa|Kampania o sukcesach.|Skasuj|-4|-2|Bez kampanii ludzie nie wiedzą o programach.|Puść|5|3|Więcej osób korzysta z pomocy państwa.
+Budżet|Obligacje dla obywateli|Ludzie mają oszczędności.|Wyemituj|-8|-2|Dług maleje, odsetki dla oszczędzających rozczarowują.|Zrezygnuj|0|1|Bez nowych zobowiązań.
+Energia|Geotermia|Gminy chcą odwiertów.|Wspieraj|7|3|Ciepło płynie.|Odmów|-1|-2|Żal.
+Energia|Węgiel dla domów|Zima idzie.|Sprzedaj tanio|9|6|Piwnice pełne.|Rynek|0|-8|Drożyzna.
+Energia|Mały atom|Firmy chcą zgód.|Zezwól|4|3|Przemysł chwali nowe źródło energii.|Wstrzymaj|-1|-3|Firmy boją się braków prądu.
+Klimat|Fajerwerki|Właściciele psów protestują.|Zakaż|1|4|Cisza cieszy, kontrole kosztują.|Zostaw|-1|-3|Akcyza wpływa, właściciele zwierząt są źli.
+Klimat|Kominy w uzdrowiskach|Kuracjusze kaszlą.|Wymień|5|4|Czyściej.|Odłóż|-1|-3|Dym.
+Klimat|Odstrzał wilków|Hodowcy się skarżą.|Zezwól|-1|-5|Burza w sieci.|Płać za straty|3|3|Zgoda.
+Transport|Winiety dla tirów|Drogi się sypią.|Podnieś|-9|-2|Przewoźnicy trąbią.|Zostaw|3|0|Koleiny.
+Transport|Przeprawa promowa|Wyspa chce tunelu.|Kop|11|4|Radość.|Nowy prom|4|2|Płynie.
+Transport|Hulajnogi|Piesi się boją.|Zaostrz|1|3|Chodniki bezpieczniejsze.|Zostaw|0|-2|Wypadków przybywa.
+Transport|Parkingi przy stacjach|Dojeżdżający proszą.|Buduj|5|4|Mniej korków.|Nie|0|-2|Auta na trawie.
+Mieszkania|Domy z drewna|Branża chce norm.|Dopuść|-2|-2|Taniej, ale sąsiedzi boją się pożarów.|Odmów|1|2|Stare normy uspokajają.
+Mieszkania|Opłata za drugi garaż|Miasta chcą wpływów.|Pozwól|-3|-4|Kpiny.|Zakaż|0|2|Ulga.
+Mieszkania|Wspólnoty i windy|Seniorzy bez wind.|Dopłacaj|6|6|Koniec schodów.|Odmów|0|-4|Żal.
+Sprawiedliwość|Mediacje w sądach|Mogą odciążyć.|Promuj|-3|-2|Sądy odciążone, część stron czuje nacisk.|Zostaw|1|2|Każdy zachowuje prawo do rozprawy.
+Sprawiedliwość|Amnestia drobna|Cele pełne.|Ogłoś|-6|-8|Oburzenie.|Odmów|2|2|Porządek.
+Sprawiedliwość|Rejestr lobbystów|Kto doradza posłom?|Stwórz|1|6|Jawność.|Nie|0|-6|Podejrzenia.
+Bezpieczeństwo|Psy służbowe|Na emeryturze bez opieki.|Dofinansuj|1|4|Wzruszenie.|Nie|0|-3|Smutne zdjęcia.
+Bezpieczeństwo|Defilada|Święto armii.|Z rozmachem|6|5|Tłumy.|Skromnie|-2|-2|Niedosyt.
+Bezpieczeństwo|Monitoring w parkach|Mieszkańcy proszą.|Zamontuj|4|3|Bezpieczniej.|Nie|0|-2|Napady w prasie.
+Bezpieczeństwo|Satelita|Wojsko chce własnego.|Kup|12|4|Start.|Wynajmuj|3|0|Cudze oczy.
+Dyplomacja|Konsulaty dla Polonii|Kolejki po paszport.|Otwórz|4|3|Sprawniej.|Nie|0|-2|Skargi.
+Dyplomacja|Ambasador z partii|Koalicja ma kandydata.|Mianuj|0|-6|Kumoterstwo.|Wybierz dyplomatę|1|3|Klasa.
+Dyplomacja|Ekspo|Możemy je zorganizować.|Zgłoś|14|5|Świat patrzy.|Odpuść|0|-2|Szkoda.
+Kultura|Festiwal narodowy|Organizator ma długi.|Ratuj|3|3|Gra muzyka.|Nie|0|-3|Scena pusta.
+Kultura|Lektury|Spór o kanon.|Zmień|2|4|Nowe książki i druk kosztują, młodzi klaszczą.|Zostaw|0|-2|Kanon trąci myszką.
+Sport|Hala w powiecie|Brak miejsca do gry.|Buduj|5|4|Turnieje.|Nie|0|-2|Żal.
+Sport|Premie medalowe|Sportowcy wracają.|Podnieś|2|4|Radość.|Zostaw|0|-2|Skąpstwo.
+Społeczeństwo|Bank żywności|Sklepy wyrzucają jedzenie.|Nakaż oddawać|1|5|Mniej strat.|Dobrowolnie|0|-2|Kosze pełne.
+Społeczeństwo|Zmiana czasu|Ludzie mają dość.|Proś o zniesienie|2|4|Kampania w Brukseli kosztuje, ale się podoba.|Zostaw|0|-2|Temat wraca przy każdej zmianie zegarków.
+Społeczeństwo|Urzędy w soboty|Pracujący nie zdążają.|Otwórz|3|5|Wygoda.|Nie|0|-2|Kolejki.
+Społeczeństwo|Imię dla mostu|Internauci proponują żart.|Przyjmij|1|3|Uroczystość cieszy miasto.|Odrzuć|0|-2|Inicjatorzy czują się zlekceważeni.
+Cyfryzacja|Podpis w telefonie|Koniec papieru.|Wdróż|3|4|Szybko.|Czekaj|-1|-2|Teczki.
+Cyfryzacja|Automaty w okienkach|Zamiast urzędników.|Postaw|-6|-4|Zwolnienia.|Nie|1|1|Po staremu.
+Rolnictwo|Izby rolnicze|Chcą dotacji.|Daj|4|2|Spokój.|Odmów|0|-3|Pisma.
+Rolnictwo|Melioracja|Rowy zarośnięte.|Czyść|6|4|Pola suche.|Zostaw|0|-4|Zalane łąki.
+Rolnictwo|Targi rolne|Branża chce wsparcia.|Wesprzyj|2|2|Gwar.|Nie|0|-1|Cisza.
+`));
+URGENT.push(...parseEv(`
+Pilne|Ebola na lotnisku|Decyzja na już.|Kordon sanitarny|7|4|Rząd działa od razu.|Ankiety dla pasażerów|0|-10|Krytyka nie milknie.
+Pilne|Sankcje na paliwa|Od rana litr drożeje co godzinę.|Dopłać do stacji|10|4|Stacje trzymają ceny.|Ceny rynkowe|-4|-9|Kierowcy liczą każdy litr.
+Pilne|Odwet po naszych sankcjach|Sąsiad blokuje nasze towary.|Tarcza dla eksportu|9|3|Eksporterzy łapią oddech.|Wycofaj sankcje|-2|-8|Cofasz się na oczach sojuszników.
+Pilne|Ptasia grypa|Ognisko na dużych fermach.|Odszkodowania|6|3|Hodowcy zgłaszają chore stada bez strachu.|Sam wybój stad|0|-6|Fermy same likwidują ptaki, wieś ma żal.
+Pilne|Halny niszczy miasta|Zerwane dachy i linie energetyczne.|Pomoc od ręki|7|5|Ekipy kryją dachy przed nocą.|Pożyczki|2|-5|Poszkodowani nie chcą długów.
+Pilne|Pożar szpitala|Spłonęło całe skrzydło z oddziałami.|Ewakuacja i odbudowa|9|6|Rusza odbudowa, pacjenci mają łóżka.|Prowizorka|2|-7|Chorzy leżą w kontenerach.
+Pilne|Strajk kontrolerów lotów|Lotniska stają w szczycie sezonu.|Podwyżki|5|2|Samoloty wracają na niebo.|Odwołaj loty|0|-7|Tysiące pasażerów śpią na walizkach.
+Pilne|Awaria w elektrowni|Padł największy blok w kraju.|Import prądu|8|3|Światło nie gaśnie.|Wyłączenia|-2|-9|Zakłady i domy siedzą po ciemku.
+Pilne|Napad na konwój|Zniknęły pieniądze na wypłaty.|Wzmocnij ochronę|4|2|Kolejne konwoje jadą z obstawą.|Śledztwo wystarczy|0|-5|Ludzie pytają, kto następny.
+Pilne|Protest taksówkarzy|Aplikacje odbierają im kursy.|Ustępstwa|3|2|Ulice odblokowane.|Kary|-1|-5|Kary dolewają benzyny do ognia.
+Pilne|Zawał w tunelu|Robotnicy są uwięzieni pod skałą.|Pełna akcja|5|6|Ratownicy wyciągają ludzi.|Czekaj|0|-11|Rodziny czekają i oskarżają rząd.
+Pilne|Skażenie radiacyjne obok granicy|Ludzie szturmują apteki po jod.|Jod i pomiary|6|5|Pomiary uspokajają kraj.|Uspokajaj|0|-10|Nikt nie wierzy w same zapewnienia.
+Pilne|Padł system wyborczy|Wyniki lokalne się nie zgadzają.|Nowy i audyt|7|3|Audyt przywraca zaufanie.|Licz jak jest|0|-9|Opozycja mówi o fałszerstwie.
+Pilne|Masowe zatrucie|Setki osób po tej samej partii żywności.|Kontrole i pomoc|5|4|Źródło znalezione w dwa dni.|Zwal na sklepy|0|-8|Winny nie jest sklep i wszyscy to wiedzą.
+Pilne|Uchodźcy klimatyczni|Na granicy rośnie tłum po suszy.|Obozy i opieka|9|1|Obozy działają, choć budzą spory.|Zamknij bramę|1|-6|Zdjęcia zza bramy obiegają świat.
+Pilne|Krach kryptogiełdy|Tysiące ludzi straciły oszczędności.|Pomoc poszkodowanym|8|3|Poszkodowani dostają część pieniędzy.|Ich ryzyko|0|-5|Słyszysz, że zostawiłeś ludzi samych.
+Pilne|Strajk śmieciarzy|Worki piętrzą się na chodnikach.|Daj więcej|5|4|Miasta znów są czyste.|Przeczekaj|0|-8|Szczury trafiają na pierwsze strony.
+Pilne|Powódź błyskawiczna|Górskie potoki zalały doliny w godzinę.|Wojsko i zasiłki|8|6|Pomoc dociera przed nocą.|Sprawa gmin|0|-10|Gminy nie mają czym ratować.
+Pilne|Sabotaż kabla na dnie morza|Internet i prąd z importu przerwane.|Patrole floty|8|3|Okręty pilnują kabli.|Nota protestacyjna|0|-6|Nota ląduje w szufladzie sąsiada.
+Pilne|Rekordowy mróz|Minus trzydzieści i pękające rury.|Ogrzewalnie i gaz|6|5|Nikt nie zostaje bez ciepła.|Apel o swetry|0|-9|Rada o swetrach staje się memem.
+Pilne|Brak krwi przed świętami|Banki krwi mają zapas na dwa dni.|Kampania i dowozy|3|3|Kolejki dawców przed punktami.|Przełóż operacje|-1|-7|Pacjenci dostają nowe terminy.
+Pilne|Plaga szkodników|Znikają plony w trzech regionach.|Opryski na koszt państwa|6|3|Pola uratowane.|Niech sami|0|-6|Rolnicy zostają z pustymi polami.
+Pilne|Upadek wielkiej spółdzielni|Tysiące członków może stracić wkłady.|Gwarancje|9|4|Wkłady są bezpieczne.|Syndyk|0|-7|Ludzie czekają latami na syndyka.
+Pilne|Protest studentów|Okupują uczelnie w całym kraju.|Rozmowy i pieniądze|6|4|Studenci wracają na zajęcia.|Kordon policji|0|-9|Nagrania z kordonu oburzają.
+Pilne|Afera z lekami|W obiegu są wadliwe tabletki.|Wycofaj i ukarz|3|3|Partie znikają z aptek.|Milcz|0|-10|Milczenie wygląda jak ukrywanie.
+Pilne|Zagubiony transport broni|Nikt nie wie, gdzie są skrzynie.|Dymisje i kontrola|2|1|Kontrola znajduje winnych.|Zaprzecz|0|-9|Dziennikarze znajdują magazyn przed tobą.
+Pilne|Kosmiczny złom spadł na wieś|Kawał rakiety przebił stodołę.|Odszkodowania|3|3|Gospodarz dostaje pieniądze.|Pozwij sprawcę|0|-3|Pozew utknął, ale mało kto się przejmuje.
+Pilne|Blokada portu przez flotę|Statki z towarem nie mogą wejść.|Konwoje|11|2|Konwoje przebijają blokadę.|Czekaj na sojuszników|3|-8|Półki pustoszeją, sojusznicy zwlekają.
+Pilne|Kolejka po paliwo|Panika po plotce o braku dostaw.|Uwolnij zapasy|8|5|Cysterny gaszą panikę.|Kartki|-3|-10|Kartki budzą złe wspomnienia.
+Pilne|Wirus komputerowy w szpitalach|Znikają karty pacjentów.|Ratunkowy zespół|6|4|Zespół odzyskuje dane.|Papier i długopis|0|-9|Zabiegi są odwoływane.
+Pilne|Deficyt cukru|Sklepy limitują zakupy przed świętami.|Import|4|3|Dostawy wracają na półki.|Limit w sklepach|0|-6|Limity nakręcają wykupowanie.
+`));
+CRISIS_EVENTS.push(...parseEv(`
+KRYZYS · TERROR|Seria alarmów|Fałszywe alarmy paraliżują szkoły i dworce.|Wzmocnij służby|18|9|Sprawcy namierzeni.|Zignoruj kolejne|-3|-20|Rodzice boją się posyłać dzieci do szkół.
+KRYZYS · REGIONY|Województwo chce autonomii|Sejmik grozi własnym referendum.|Daj większy budżet|20|8|Referendum odwołane.|Rozwiąż sejmik|0|-20|Region wychodzi na ulice.
+KRYZYS · SĄDY|Spór o sędziów|Sądy stają, a zagranica wstrzymuje wypłaty.|Ustąp i zapłać zaległości|18|10|Sądy wracają do pracy.|Idź na zwarcie|-2|-19|Protesty pod sądami rosną.
+KRYZYS · KOPALNIE|Górnicy w stolicy|Żądają gwarancji pracy przed zamknięciem kopalń.|Daj osłony i odprawy|22|9|Górnicy wracają do domów.|Zamykaj bez osłon|-8|-21|Płoną opony przed ministerstwem.
+KRYZYS · ROLNICY|Oblężenie miast|Ciągniki blokują wjazdy, w sklepach brakuje towaru.|Dopłać rolnikom|20|10|Blokady znikają.|Usuń ciągniki siłą|-4|-20|Nagrania ze starć obiegają kraj.
+KRYZYS · RATING|Obligacje śmieciowe|Nikt nie chce kupować długu państwa.|Wykup obligacje z rezerw|19|7|Rynek się uspokaja.|Natychmiastowe cięcia|-14|-22|Wypłaty w budżetówce zamrożone.
+KRYZYS · TRANSPORT|Stają wszystkie pociągi|Kolejarze strajkują o płace.|Daj podwyżki|18|11|Pociągi ruszają.|Zakaż strajku|0|-19|Do strajku dołączają inne branże.
+KRYZYS · AFERA|Zniknęły miliardy|Audyt wykrył dziurę w funduszu rządowym.|Zasyp dziurę i zleć śledztwo|21|8|Winni trafiają pod lupę.|Utajnij audyt|0|-21|Przeciek wywołuje furię.
+KRYZYS · MIESZKANIA|Namioty w centrach|Młodzi protestują przeciw cenom mieszkań.|Rusz z tanim najmem|22|11|Namioty powoli znikają.|Usuń miasteczka|-2|-19|Obrazy z akcji oburzają rodziców.
+KRYZYS · ENERGIA|Rachunki nie do zapłacenia|Prąd i gaz drożeją z dnia na dzień.|Zamroź ceny|24|12|Domy odetchnęły.|Zostaw ceny rynkowi|-6|-21|Ludzie palą rachunki przed urzędami.
+KRYZYS · DYPLOMACJA|Całkowita izolacja|Sojusznicy zrywają rozmowy i grożą sankcjami.|Przyjmij ich warunki|18|7|Rozmowy wracają.|Zerwij stosunki|-3|-18|Eksporterzy zwalniają tysiące ludzi.
+KRYZYS · MŁODZI|Fala wyjazdów|Lekarze i inżynierowie masowo opuszczają kraj.|Obniż im podatki|19|9|Część zostaje.|Każ zwracać koszty studiów|-7|-20|Młodzi czują się uwięzieni.
+`));
+SLIDERS.push({ cat:'Zdrowie', title:'Zapas respiratorów', desc:'Jaką część potrzeb pokryć?', min:0, max:100, start:40, unit:'%', k:1.2, a:{d:-4,p:-4}, b:{d:9,p:5}, r:SLIDERS[16].r },
+  { cat:'Dyplomacja', title:'Kontrole na granicy', desc:'Jak szczelne mają być?', min:0, max:100, start:30, unit:'%', k:1.2, a:{d:-3,p:-3}, b:{d:10,p:3}, r:SLIDERS[16].r });
+// każde wydarzenie z puli kryzysowej dostaje flagę, także te dodane przez parseEv
+CRISIS_EVENTS.forEach(e => e.crisis = true);
+URGENT.forEach(e => { e.miss = e.miss || { d:9, p:-10, r:'Rząd zwlekał za długo i płaci za to podwójnie.' }; });
+// własne opisy suwaków zamiast jednego powtarzanego zdania
+const SLIDER_DESC = `Pensje pielęgniarek~Dyżury trudno obsadzić. Jak duża podwyżka?
+Refundacja in vitro~Pary czekają. Ile procedur opłaci państwo?
+Karetki na wsi~Dojazd trwa za długo. Ile stacji dołożyć?
+Profilaktyka raka~Badania ratują życie. Ilu osobom je sfinansować?
+Remonty szkół~Dachy ciekną. Ile budynków naprawić?
+Darmowe podręczniki~Wrzesień boli portfele. Ilu uczniów objąć?
+Miejsca w przedszkolach~Rodzice nie mogą wrócić do pracy.
+Kontrole inspekcji pracy~Ile firm sprawdzić w tym roku?
+Kwota wolna od podatku~Od jakiej kwoty pobierać podatek?
+Rezerwa na czarną godzinę~Ile dochodów odłożyć na kryzys?
+Ściąganie VAT~Jak mocno ścigać luki w podatku?
+Fundusze dla gmin~Samorządy liczą każdą złotówkę.
+Akcyza na alkohol~O ile podnieść cenę butelki?
+Akcyza na tytoń~O ile podrożeją papierosy?
+Modernizacja sieci~Stare linie nie wytrzymują upałów.
+Farmy na morzu~Wiatr z Bałtyku kosztuje na starcie.
+Ocieplanie domów~Ile gospodarstw dostanie dopłatę?
+Ochrona przeciwpowodziowa~Wały pamiętają poprzednie stulecie.
+Opłata za emisje~Jak drogo ma kosztować dym z komina?
+Obrona cywilna~Syreny i schrony czekają na przegląd.
+Straż graniczna~Ilu funkcjonariuszy i ile sprzętu?
+Pensje żołnierzy~Z wojska odchodzą doświadczeni ludzie.
+Pomoc dla uchodźców~Ośrodki pękają w szwach.
+Placówki zagraniczne~Ile ambasad i konsulatów utrzymać?
+Zakaz importu od agresora~Jak dużą część handlu zamknąć?
+Dopłaty do autobusów~Wsie bez kursów są odcięte.
+Obwodnice miast~Tiry jadą przez rynki. Ile obwodnic?
+Metro w miastach~Ile odcinków dofinansować?
+Remonty komunalne~W lokalach gminnych rośnie grzyb.
+Skup interwencyjny~Magazyny rolników są pełne.
+Granty na badania~Naukowcy wyjeżdżają za pieniędzmi.
+Ulgi inwestycyjne~Ile firma odliczy od nowej maszyny?
+Świadczenia dla opiekunów~O ile je podnieść?
+Orliki i baseny~Ile obiektów wybudować?
+Renowacja zabytków~Zamki sypią się po cichu.
+E-usługi w urzędach~Ile spraw da się załatwić z kanapy?
+Dodatek dla samotnych seniorów~Jednej emerytury nie starcza na czynsz.
+Obrońcy z urzędu~O ile podnieść ich stawki?`.split('\n').map(x => x.split('~'));
+SLIDERS.forEach(s => { const x = SLIDER_DESC.find(y => y[0] === s.title); if (x) s.desc = x[1]; });
+// Rotacja: stała kolejność całej puli, a każdy kolejny dzień zaczyna w innym miejscu.
+// Wszyscy mają tego samego dnia to samo, a w jednej grze nic się nie powtarza, dopóki pula się nie skończy.
+// krok musi być względnie pierwszy z długością puli, inaczej talie szybko się powtarzają
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const rotate = (list, day, step) => {
+  const pool = shuffle(list, seededRand('2027-pula'));
+  while (gcd(step, pool.length) !== 1) step++;
+  const at = (Math.floor(Date.parse(day) / 864e5) * step) % pool.length;
+  return [...pool.slice(at), ...pool.slice(0, at)];
+};
+
 let urgentTimer = null;
 const stopTimer = () => { clearInterval(urgentTimer); urgentTimer = null; };
 
 function nextEvent() {
   const prevTitle = game.curEv?.title || '';
   if (game.pop < YEAR_MIN && roll('crisis') < 0.65) {
-    const pool = CRISIS_EVENTS.filter(e => e.title !== prevTitle);
-    return pool[Math.floor(roll('crisisPick') * pool.length)];
+    const used = game.usedCrisis || [];
+    let pool = CRISIS_EVENTS.filter(e => !used.includes(e.title));
+    if (!pool.length) pool = CRISIS_EVENTS.filter(e => e.title !== prevTitle);
+    const crisis = pool[Math.floor(roll('crisisPick') * pool.length)];
+    game.usedCrisis = [...used, crisis.title];
+    return crisis;
   }
-  if (game.turn % 5 === 0) return URGENT[Math.floor(game.turn / 5 - 1 + game.shift) % URGENT.length];
-  if (game.turn % 3 === 0) return SLIDERS[Math.floor(game.turn / 3 - 1 + game.shift) % SLIDERS.length];
+  if (game.turn % 5 === 0) return rotate(URGENT, game.day, 5)[(game.turn / 5 - 1) % URGENT.length];
+  if (game.turn % 3 === 0) return rotate(SLIDERS, game.day, 7)[(Math.floor(game.turn / 3) - Math.floor(game.turn / 15) - 1) % SLIDERS.length];
   if (game.deckPos >= game.deck.length) {
     game.deck = dayShuffle(EVENTS, 'deck');
     game.deckPos = 0;
@@ -1429,6 +1972,51 @@ const MINISTERS = [
 .forEach(([name,role,suit,hair,g,dd,dp,h1,h2,r1,r2]) => MINISTERS.push({ id:name, name, role, suit, hair, tie:'#f59e0b', skin:'#f1c27d', glasses:!!g,
   hint:h1, alt:h2, apply: b => ({ d: b.d + dd, p: b.p + dp, r: roll('react') < .5 ? r1 : r2 }) }));
 const ALT = { kasa:'Kalkulator nosi w kieszeni i z niego korzysta.', pr:'Zanim podpisze, układa tytuł na pierwszą stronę.', ryzyko:'Gra va banque. Czasem wygrywa.', prawo:'Żaden przecinek nie przejdzie bez jej zgody.', biznes:'Przyniósł prezentację o wzroście. Znowu.' };
+// nowi ministrowie z własnymi mocami
+const POWERS = {
+  audit:  ['Audyt: tnie 6 mld z wydatku, z oszczędności tylko 2 mld', b => ({ d: b.d - (b.d > 0 ? 6 : 2), p: b.p })],
+  shield: ['Tarcza: spadek poparcia o połowę mniejszy, +3 mld kosztu', b => ({ d: b.d + 3, p: b.p < 0 ? Math.ceil(b.p / 2) : b.p })],
+  gamble: ['Ruletka: albo −8 mld i +5 pkt, albo +8 mld i −5 pkt', b => roll('gamble') < .5 ? { d: b.d - 8, p: b.p + 5 } : { d: b.d + 8, p: b.p - 5 }],
+  crisis: ['Poniżej 45% poparcia daje dodatkowe +5 pkt', b => ({ d: b.d + 3, p: b.p + (game.pop < 45 ? 7 : 2) })],
+  debt:   ['Przy długu od 130 mld tnie 8 mld, inaczej 2 mld', b => ({ d: b.d - (game.debt >= 130 ? 8 : 2), p: b.p - 1 })],
+  double: ['Podwaja skutki decyzji: dług i poparcie', b => ({ d: b.d * 2, p: b.p * 2 })]
+};
+`Helena Sowa|Seniorzy|#7e22ce|#d1d5db|bun|0|5|6||„Babcie głosują. Zawsze.”
+Borys Wilk|Cięcia|#7f1d1d|#111827|bald|1|-10|-7||„Boli? To znaczy, że działa.”
+Nina Orłowska|Cyfryzacja|#0369a1|#ec4899|long|0|-2|2||„Mam na to skrypt.”
+Igor Kruk|Audyt|#44403c|#57534e|short|1|0|0|audit|„Pokażcie faktury.”
+Alicja Baran|Negocjacje|#b45309|#451a03|long|0|0|0|shield|„Dogadam się z każdym.”
+Kazimierz Dudek|Wieś|#4d7c0f|#e5e7eb|short|1|2|4||„Najpierw żniwa, potem polityka.”
+Wiktor Lew|Hazard|#a21caf|#f59e0b|short|0|0|0|gamble|„Wszystko na czerwone.”
+Maria Jeż|Ratownictwo|#c2410c|#1c1917|bun|0|3|2|crisis|„W kryzysie śpię spokojnie.”
+Paweł Sokół|Obrona|#1e3a5f|#292524|bald|0|4|1||„Spokój kosztuje.”
+Julia Czajka|Młodzież|#db2777|#7c3aed|long|0|4|5||„Sprawdziłam komentarze.”
+Stefan Żuk|Dług|#334155|#9ca3af|bald|1|0|0|debt|„Im gorzej, tym lepiej liczę.”
+Lena Ryba|Turystyka|#0891b2|#fbbf24|long|0|-3|1||„Sprzedajmy im widoki.”
+Oskar Bóbr|Infrastruktura|#ca8a04|#713f12|short|1|7|7||„Wstęga sama się nie przetnie.”
+Irena Puchacz|Sprawiedliwość|#1f2937|#6b7280|bun|0|1|0|shield|„Spokojnie, paragraf po paragrafie.”
+Dawid Ryś|Energia|#15803d|#000000|short|0|-5|-2||„Zgaście te światła.”
+Kornelia Wróbel|Kultura|#9f1239|#b91c1c|long|0|3|3||„Dobra historia robi resztę.”
+Szymon Kret|Tajne służby|#18181b|#3f3f46|short|1|0|0|double|„Gramy o podwójną stawkę.”
+Teresa Gil|Zdrowie publiczne|#0d9488|#a8a29e|bun|0|5|5||„Profilaktyka, panie premierze.”`.split('\n').forEach(line => {
+  const [name, role, suit, hair, cut, beard, dd, dp, power, quote] = line.split('|');
+  const pw = POWERS[power];
+  MINISTERS.push({ id: name, name, role, suit, hair, cut, beard: +beard, tie: '#f5f5f7', skin: '#f1c27d', glasses: name.length % 3 === 0,
+    hint: quote, alt: quote, power: pw?.[0], fx: pw ? null : [+dd, +dp],
+    apply: b => {
+      const x = pw ? pw[1](b) : { d: b.d + +dd, p: b.p + +dp };
+      const better = x.d <= b.d && x.p >= b.p;
+      return { ...x, r: `${name}: ${better ? 'plan wypalił.' : x.d > b.d ? 'projekt przeszedł, ale rachunek urósł.' : 'kasa oszczędzona, ludzie to odczuli.'}` };
+    } });
+});
+const LONG_HAIR = ['Anna Nowak','Ewa Kamińska','Katarzyna Lis','Magda Dąbrowska','Olga Krawczyk','Zofia Kaczmarek'];
+const ministerFx = m => {
+  if (m.power) return `<span class="min-power">★ ${m.power}</span>`;
+  if (!m.fx) return '';
+  const [d, p] = m.fx;
+  const chip = (good, t) => `<i class="${good ? 'up' : 'dn'}">${t}</i>`;
+  return `<span class="min-chips">${d ? chip(d < 0, d < 0 ? 'Tańszy projekt' : 'Droższy projekt') : ''}${p ? chip(p > 0, p > 0 ? 'Więcej poparcia' : 'Mniej poparcia') : ''}</span>`;
+};
 function ministerSvg(m) {
   const gl = m.glasses
     ? `<rect x="25" y="26" width="12" height="8.5" rx="3" fill="rgba(255,255,255,.12)" stroke="#18181b" stroke-width="1.8"/>
@@ -1437,6 +2025,8 @@ function ministerSvg(m) {
     : '';
   return `<svg class="min-avatar" viewBox="0 0 80 92" aria-hidden="true">
     <circle cx="40" cy="40" r="34" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.09)" stroke-width="1"/>
+    ${m.cut === 'long' || LONG_HAIR.includes(m.name) ? `<path d="M20 58C16 2 64 2 60 58Z" fill="${m.hair}"/>` : ''}
+    ${m.cut === 'bun' ? `<circle cx="40" cy="9" r="8" fill="${m.hair}"/>` : ''}
     <path d="M8 90c2-24 14-35 32-35s30 11 32 35z" fill="${m.suit}"/>
     <path d="M29 55l11 22 11-22-4-2-7 10-7-10z" fill="#f5f5f7"/>
     <path d="M38 59l2 24 2-24-2-4z" fill="${m.tie}"/>
@@ -1447,7 +2037,8 @@ function ministerSvg(m) {
     <ellipse cx="40" cy="30" rx="16.5" ry="18" fill="${m.skin}"/>
     <circle cx="23.5" cy="31" r="3.2" fill="${m.skin}"/>
     <circle cx="56.5" cy="31" r="3.2" fill="${m.skin}"/>
-    <path d="M22.5 28C22 14 31 9 40 9s18 5 17.5 19c-4-7-10-10-17.5-10S26.5 21 22.5 28z" fill="${m.hair}"/>
+    ${m.cut === 'bald' ? '' : `<path d="M22.5 28C22 14 31 9 40 9s18 5 17.5 19c-4-7-10-10-17.5-10S26.5 21 22.5 28z" fill="${m.hair}"/>`}
+    ${m.beard ? `<path d="M25 34c1 21 29 21 30 0-5 12-25 12-30 0z" fill="${m.hair}"/>` : ''}
     <path d="M28 24c3-1.5 5.5-1.5 8 0" fill="none" stroke="${m.hair}" stroke-width="1.8" stroke-linecap="round"/>
     <path d="M44 24c2.5-1.5 5-1.5 8 0" fill="none" stroke="${m.hair}" stroke-width="1.8" stroke-linecap="round"/>
     <circle cx="31.5" cy="30" r="2.2" fill="#18181b"/>
@@ -1477,12 +2068,13 @@ function openMinisterChoice(opt) {
       <p>Kto ma poprowadzić ten projekt?</p>
       <div class="ministers-grid">
         ${pool.map((m, i) => `
-          <button class="min-card" type="button" data-mi="${i}">
+          <button class="min-card" type="button" data-mi="${i}" style="--c:${m.suit}">
             ${ministerSvg(m)}
             <div class="min-info">
-              <div class="min-role">${m.role}</div>
+              <div class="min-role" style="--c:${m.suit}">${m.role}</div>
               <b>${m.name}</b>
               <span class="min-hint">${roll('hint' + i) < .5 ? m.hint : (m.alt || ALT[m.id])}</span>
+            ${ministerFx(m)}
             </div>
           </button>
         `).join('')}
@@ -1598,17 +2190,61 @@ const PROMISES = {
   trust:{ name:'Większość na koniec', desc:'Po 12 miesiącach poparcie wyniesie co najmniej 55%.' }
 };
 function promMet() {
-  const q = game.promise;
+  const q = game.promise, x = PROMISES[q.id];
+  if (x.met) return x.met(q);
   return { debt: game.debt <= q.target, cuts: q.cuts >= 7, care: q.care >= 6, floor: !q.broken, trust: game.pop >= 55 }[q.id];
 }
 function promStatus() {
-  const q = game.promise;
+  const q = game.promise, x = PROMISES[q.id];
+  if (x.status) return x.status(q);
   return { debt:`Cel: ${q.target} mld`, cuts:`${q.cuts}/7 decyzji`, care:`${q.care}/6 decyzji`, floor: q.broken ? 'Złamana' : 'Trzymasz', trust:'Cel: 55% na koniec' }[q.id];
 }
+// Dodatkowe obietnice. fam = rodzina (w jednej ofercie nie ma dwóch z tej samej), can = czy da się ją jeszcze spełnić
+const addProm = (id, fam, name, desc, met, status, can) => { PROMISES[id] = { fam, name, desc, met, status, can }; };
+Object.keys(PROMISES).forEach(k => PROMISES[k].fam = k);
+const hold = ok => ok ? 'Trzymasz' : 'Złamana';
+[[10,'Ostrożna spłata'],[15,'Porządek w kasie'],[20,'Solidny gospodarz'],[30,'Wielka spłata'],[40,'Koniec z długiem']].forEach(([n,name]) =>
+  addProm('dp'+n, 'debt', name, `Za 12 miesięcy dług będzie niższy o co najmniej ${n}%.`,
+    q => game.debt <= q.debt0 * (1 - n / 100), q => `Cel: ${Math.round(q.debt0 * (1 - n / 100))} mld`));
+[[20,'Dwadzieścia miliardów'],[35,'Plan oszczędnościowy'],[50,'Pół setki mniej']].forEach(([n,name]) =>
+  addProm('da'+n, 'debt', name, `W rok zmniejszysz dług o co najmniej ${n} mld.`,
+    q => q.debt0 - game.debt >= n, q => `${Math.round(q.debt0 - game.debt)}/${n} mld`, () => game.debt >= n));
+addProm('nogrow', 'debt', 'Ani złotówki więcej', 'Po roku dług nie będzie wyższy niż dziś.',
+  q => game.debt <= q.debt0, q => `Limit: ${q.debt0} mld`);
+[[5,'Zaciskanie pasa'],[6,'Rozsądny budżet'],[8,'Twarda ręka']].forEach(([n,name]) =>
+  addProm('cu'+n, 'cuts', name, `Co najmniej ${n} decyzji w roku zmniejszy dług.`, q => q.cuts >= n, q => `${q.cuts}/${n} decyzji`));
+[[5,'Ucho dla ludzi'],[7,'Rząd dla każdego'],[8,'Czas obywateli']].forEach(([n,name]) =>
+  addProm('ca'+n, 'care', name, `Co najmniej ${n} decyzji w roku podniesie poparcie.`, q => q.care >= n, q => `${q.care}/${n} decyzji`));
+[[35,'Bez przepaści'],[40,'Bez kryzysu'],[50,'Zawsze z większością']].forEach(([n,name]) =>
+  addProm('fl'+n, 'floor', name, `Poparcie ani razu nie spadnie poniżej ${n}%.`, q => q.low >= n, q => hold(q.low >= n), () => game.pop >= n));
+[[50,'Połowa za nami'],[60,'Mocny mandat'],[65,'Rekordowe zaufanie']].forEach(([n,name]) =>
+  addProm('tr'+n, 'trust', name, `Po 12 miesiącach poparcie wyniesie co najmniej ${n}%.`, () => game.pop >= n, () => `Cel: ${n}% na koniec`));
+[[5,'Lepiej niż dziś'],[10,'Wielkie odbicie']].forEach(([n,name]) =>
+  addProm('up'+n, 'trust', name, `Po roku poparcie będzie wyższe o co najmniej ${n} pkt.`,
+    q => game.pop >= q.pop0 + n, q => `Cel: ${Math.round(q.pop0 + n)}%`, () => game.pop + n <= 75));
+[[10,'Bez wstrząsów'],[15,'Bez katastrof']].forEach(([n,name]) =>
+  addProm('nd'+n, 'calm', name, `Żadna decyzja nie obniży poparcia o więcej niż ${n} pkt.`, q => q.worst >= -n, q => hold(q.worst >= -n)));
+[[4,'Złoty środek'],[5,'Dwie pieczenie']].forEach(([n,name]) =>
+  addProm('mx'+n, 'mix', name, `W rok: ${n} decyzji obniży dług i ${n} podniesie poparcie.`,
+    q => q.cuts >= n && q.care >= n, q => `Dług ${q.cuts}/${n}, poparcie ${q.care}/${n}`));
+[[3,'Seria oszczędności'],[4,'Żelazna seria']].forEach(([n,name]) =>
+  addProm('sd'+n, 'runD', name, `${n} decyzje z rzędu obniżą dług.`, q => q.bestD >= n, q => `Najlepsza seria: ${q.bestD}/${n}`));
+[[3,'Dobra passa'],[4,'Miesiąc miodowy']].forEach(([n,name]) =>
+  addProm('sp'+n, 'runP', name, `${n} decyzje z rzędu podniosą poparcie.`, q => q.bestP >= n, q => `Najlepsza seria: ${q.bestP}/${n}`));
+addProm('combo1', 'combo', 'Tanio i lubiany', 'Po roku dług niższy o 10%, a poparcie co najmniej 50%.',
+  q => game.debt <= q.debt0 * .9 && game.pop >= 50, q => `Dług ${Math.round(q.debt0 * .9)} mld, poparcie 50%`);
+addProm('combo2', 'combo', 'Reformy bez buntu', 'Po roku dług niższy o 15%, a poparcie ani razu poniżej 40%.',
+  q => game.debt <= q.debt0 * .85 && q.low >= 40, q => q.low >= 40 ? `Cel: ${Math.round(q.debt0 * .85)} mld` : 'Złamana', () => game.pop >= 40);
+
 function showPromise() {
   // „Spokój w kraju” poniżej 45% byłby złamany już w chwili wyboru
   if (!game.offer) {
-    game.offer = dayShuffle(Object.keys(PROMISES).filter(k => k !== game.lastProm && !(k === 'floor' && game.pop < 45)), 'prom').slice(0, 3);
+    const open = k => k !== game.lastProm && !(k === 'floor' && game.pop < 45) && (!PROMISES[k].can || PROMISES[k].can());
+    let pool = Object.keys(PROMISES).filter(k => open(k) && !(game.shownProm || []).includes(k));
+    if (pool.length < 8) { game.shownProm = []; pool = Object.keys(PROMISES).filter(open); }
+    const fams = new Set();
+    game.offer = dayShuffle(pool, 'prom' + game.turn).filter(k => !fams.has(PROMISES[k].fam) && fams.add(PROMISES[k].fam)).slice(0, 3);
+    game.shownProm = [...(game.shownProm || []), ...game.offer];
     writeSave(game.day, game);
   }
   $('evBox').style.display = 'none';
@@ -1616,7 +2252,7 @@ function showPromise() {
     <p>${game.verdict || 'Dotrzymasz słowa: +7% poparcia i −8 mld długu. Złamiesz je: −9%.'} Rok zakończony poniżej ${YEAR_MIN}% to koniec rządów.</p>
     ${game.offer.map(k => `<button type="button" data-k="${k}"><b>${PROMISES[k].name}</b><span>${PROMISES[k].desc}</span></button>`).join('')}</div>`;
   document.querySelectorAll('.prom button').forEach(b => b.onclick = () => {
-    game.promise = { id: b.dataset.k, from: game.turn, target: Math.round(game.debt * .75), cuts: 0, care: 0, broken: game.pop < 45 };
+    game.promise = { id: b.dataset.k, from: game.turn, target: Math.round(game.debt * .75), cuts: 0, care: 0, broken: game.pop < 45, debt0: Math.round(game.debt), pop0: game.pop, low: game.pop, worst: 0, runD: 0, bestD: 0, runP: 0, bestP: 0 };
     delete game.offer; delete game.verdict;
     chordWin(); renderEvent();
   });
@@ -1719,10 +2355,11 @@ function rules(d, p) {
     if (p > 0 && game.cuts >= 2) { p += 3; notes.push('Oddech po serii cięć: +3% poparcia.'); }
     game.cuts = 0;
   }
+  const reform = d < 0; // zapamiętane przed bonusem ratingowym
   game.calm = game.pop + p >= 60 ? game.calm + 1 : 0;
   if (game.calm === 3) { d -= 6; game.calm = 0; notes.push('3 miesiące z poparciem od 60%: lepszy rating, dług −6 mld.'); }
   // seria reform: kolejne miesiące spłacania przy poparciu od 50% dają rosnący bonus
-  game.combo = d < 0 && game.pop + p >= 50 ? (game.combo || 0) + 1 : 0;
+  game.combo = reform && game.pop + p >= 50 ? (game.combo || 0) + 1 : 0;
   if (game.combo >= 3) { const b = Math.min(game.combo - 2, 3) * 2; d -= b; notes.push(`Seria reform ×${game.combo}: rynki ufają, dług dodatkowo −${b} mld.`); }
   const left = Math.max(0, game.debt + d);
   if (game.turn % 6 === 0 && left > 0) { const odsetki = Math.round(left * .04); d += odsetki; notes.push(`Półroczne odsetki od długu: +${odsetki} mld.`); }
@@ -1755,7 +2392,10 @@ function resolveChoice(opt) {
   game.pop = Math.max(0, Math.min(100, game.pop + p));
   game.popHist.push(game.pop);
   const q = game.promise;
-  if (q) { if (base.d < 0) q.cuts++; if (base.p > 0) q.care++; if (game.pop < 45) q.broken = true; }
+  if (q) { if (base.d < 0) q.cuts++; if (base.p > 0) q.care++; if (game.pop < 45) q.broken = true;
+    q.low = Math.min(q.low, game.pop); q.worst = Math.min(q.worst, p);
+    q.runD = base.d < 0 ? q.runD + 1 : 0; q.bestD = Math.max(q.bestD, q.runD);
+    q.runP = base.p > 0 ? q.runP + 1 : 0; q.bestP = Math.max(q.bestP, q.runP); }
 
   floatText($('debtTile'), `${d>0?'+':''}${d} mld`, d===0?'#38bdf8':(d<0?'#30d158':'#ff453a'));
   floatText($('popTile'), `${p>0?'+':''}${p}%`, p===0?'#38bdf8':(p>0?'#30d158':'#ff453a'));
@@ -1805,7 +2445,7 @@ function finish(win, reason='') {
   const prev = results[game.day];
   const better = !prev || (win && !prev.win) || (win === prev.win && (win ? game.turn < prev.turns : game.turn > prev.turns));
   if (better) results[game.day] = { win, turns: game.turn, pop: Math.round(game.pop), debt: Math.round(game.debt) };
-  localStorage.setItem(LS_RESULTS, JSON.stringify(results));
+  lsSet(LS_RESULTS, JSON.stringify(results));
 
   writeSave(game.day, null);
 
@@ -1947,11 +2587,18 @@ setInterval(checkDay, 1000);
 document.addEventListener('visibilitychange', checkDay);
 
 // === zapis rozgrywki ===
-function readSaves() { try { return JSON.parse(localStorage.getItem(LS_SAVE) || '{}'); } catch(_) { return {}; } }
+function readSaves() { try { return JSON.parse(lsGet(LS_SAVE)) || {}; } catch(_) { return {}; } }
+// w zapisie talia to same tytuły; starsze zapisy z całymi kartami też są przy okazji odchudzane
+const packSave = g => g.deck ? { ...g, deck: g.deck.map(e => typeof e === 'string' ? e : e.title) } : g;
+function unpackSave(g) {
+  const byTitle = new Map(EVENTS.map(e => [e.title, e]));
+  return { ...g, deck: g.deck.map(e => typeof e === 'string' ? byTitle.get(e) : e).filter(Boolean) };
+}
 function writeSave(day, data) {
   const all = readSaves();
   if (data) all[day] = data; else delete all[day];
-  localStorage.setItem(LS_SAVE, JSON.stringify(all));
+  Object.keys(all).forEach(k => all[k] = packSave(all[k]));
+  return lsSet(LS_SAVE, JSON.stringify(all));
 }
 // wyjście w trakcie rozgrywki zawsze pyta; quitUrl = adres docelowy albo null (menu gry)
 let quitUrl = null;
@@ -1964,19 +2611,24 @@ function askQuit(url) {
 $('navMenu').onclick = () => { if (playing()) askQuit(null); else showScreen('screenMenu'); };
 $('navOther').onclick = e => { if (playing()) { e.preventDefault(); askQuit($('navOther').href); } };
 $('qBack').onclick = () => { $('quit').hidden = true; };
-$('qSave').onclick = () => { writeSave(game.day, game); leave(); };
+$('qSave').onclick = () => {
+  if (writeSave(game.day, game)) leave();
+  else $('qTitle').textContent = 'Nie udało się zapisać: pamięć przeglądarki jest pełna lub zablokowana.';
+};
 $('qReset').onclick = () => { writeSave(game.day, null); leave(); };
 function leave() { stopTimer(); $('quit').hidden = true; $('app').classList.remove('crisis', 'highpop', 'special', 'promise'); showScreen('screenMenu'); if (quitUrl) location.href = quitUrl; }
 
 // === seria dni: liczy się każdy dzień, w którym zagrano wyzwanie (wygrana lub nie) ===
-function lastPlay() { return localStorage.getItem(LS_LAST_PLAY) || localStorage.getItem(LS_LAST_WIN); }
+function lastPlay() { return lsGet(LS_LAST_PLAY) || lsGet(LS_LAST_WIN); }
 function liveStreak() { return [localDay(), localDay(1)].includes(lastPlay()) ? streak : 0; }
 function countPlay() {
-  const today = localDay();
-  if (game.day !== today || lastPlay() === today) return;
-  streak = lastPlay() === localDay(1) ? streak + 1 : 1;
-  localStorage.setItem(LS_STREAK, String(streak));
-  localStorage.setItem(LS_LAST_PLAY, today);
+  // gra otwarta przed północą (maks. godzinę temu) liczy się do dnia, w którym ją otwarto
+  const late = game.day === localDay(1) && Date.now() - liveStart < 36e5;
+  const day = late ? game.day : localDay();
+  if (game.day !== day || lastPlay() === day) return;
+  streak = lastPlay() === localDay(late ? 2 : 1) ? streak + 1 : 1;
+  lsSet(LS_STREAK, String(streak));
+  lsSet(LS_LAST_PLAY, day);
 }
 
 // === licznik do północy ===
@@ -2005,6 +2657,41 @@ function showGuide(i) {
 guideTabs.forEach((t, k) => { t.onclick = () => showGuide(k); });
 $('gNext').onclick = () => { if (guidePage === guideTabs.length - 1) $('guide').hidden = true; else showGuide(guidePage + 1); };
 $('guideBtn').addEventListener('click', () => showGuide(0));
+// === przewodnik po ekranie gry: pokazowe dane, nie dotyka zapisów ani trwającej rozgrywki ===
+(() => {
+  const base = { cat:'Zdrowie', head:'Kolejki w szpitalach', desc:'Szpitale proszą o pilną dotację.', ch:['Odmów dotacji','Dosyp pieniędzy'], month:1, pop:'61%' };
+  // k = podświetlony element, reszta pól podmienia zawartość okna
+  const STEPS = [
+    { k:'tiles', t:'Dług i poparcie', x:'Spłać cały dług i miej przy tym ponad 50% poparcia. Przy 210 mld długu albo 0% poparcia przegrywasz.' },
+    { k:'month', t:'Miesiąc i obietnica', x:'Jedna decyzja to jeden miesiąc. Co 12 miesięcy składasz obietnicę: dotrzymana daje +7% poparcia i −8 mld, złamana −9%.' },
+    { k:'event', t:'Sprawa miesiąca', x:'Tu widzisz, czym musisz się zająć. Przeczytaj opis przed wyborem.' },
+    { k:'choices', t:'Twoja decyzja', x:'Wybierz opcję. Skutki dla długu i poparcia zobaczysz dopiero po kliknięciu.' },
+    { k:'choices', t:'Suwak', x:'Co 3. miesiąc sam ustawiasz wysokość podatku, wydatku lub cięć i zatwierdzasz.', cat:'Podatki', head:'Stawka VAT', desc:'Ustal stawkę na przyszły rok.', ch:['18% ━━━●━━━ 28%','Zatwierdź decyzję'], month:3 },
+    { k:'choices', t:'Pilna sprawa', x:'Co 5. miesiąc masz 12 sekund. Jeśli nie zdążysz, płacisz karę.', cat:'Pilne', head:'Pęknięta tama', desc:'Woda ruszy za godzinę.', ch:['⏱ 12 s','Ewakuuj wszystkich','Czekaj na ekspertów'], month:5 },
+    { k:'choices', t:'Rada Ministrów', x:'Przy części decyzji co 4. miesiąc wybierasz ministra. Każdy zmienia skutki po swojemu.', ch:['🧮 Skarb','📣 Wizerunek','🎲 Ruletka'], month:4 },
+    { k:'polls', t:'Sondaże', x:'Wykres pokazuje, jak zmienia się poparcie z miesiąca na miesiąc.', month:6 },
+    { k:'event', t:'Kryzys', x:'Poniżej 40% poparcia pojawiają się kryzysy. Jeśli tak skończysz rok, tracisz władzę.', cat:'Kryzys', head:'Paraliż kraju!', desc:'Kolej, porty i fabryki stoją.', ch:['Wypłać pakiet socjalny','Wyślij służby'], month:8, pop:'34%' }
+  ];
+  let at = 0;
+  function show(n) {
+    at = Math.max(0, Math.min(STEPS.length - 1, n));
+    const v = { ...base, ...STEPS[at] };
+    for (const [id, val] of [['tTitle', v.t], ['tText', v.x], ['tCat', v.cat], ['tHead', v.head], ['tDesc', v.desc], ['tMonth', v.month], ['tPop', v.pop]]) $(id).textContent = val;
+    $('tChoices').innerHTML = v.ch.map(c => `<div>${c}</div>`).join('');
+    $('tCount').textContent = `${at + 1} / ${STEPS.length}`;
+    $('tPrev').disabled = !at;
+    $('tNext').textContent = at === STEPS.length - 1 ? 'Gotowe' : 'Dalej ›';
+    document.querySelectorAll('#tGame > *').forEach(e => e.classList.toggle('on', e.dataset.k === v.k));
+    document.querySelector('#tGame > .on').scrollIntoView?.({ block:'nearest' });
+  }
+  const close = () => { $('tour').hidden = true; };
+  $('tourBtn').onclick = () => { $('tour').hidden = false; show(0); $('tNext').focus(); };
+  $('tX').onclick = close;
+  $('tPrev').onclick = () => show(at - 1);
+  $('tNext').onclick = () => at === STEPS.length - 1 ? close() : show(at + 1);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
+
 </script>
 <script>
 // === animowany tytuł karty ===
