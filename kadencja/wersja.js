@@ -3,4 +3,4 @@
 //   PATCH (1.0.0 -> 1.0.1)  poprawki
 //   MINOR (1.0.1 -> 1.1.0)  nowa funkcja lub treść
 //   MAJOR (1.1.0 -> 2.0.0)  duża zmiana gry
-window.WERSJA_GRY = '1.1.0';
+window.WERSJA_GRY = '2.0.0';
