@@ -33,7 +33,7 @@
     --line: rgba(255,255,255,0.1);
     --txt: #f5f5f7;
     --mut: #8e8e93;
-    --grn: #30d158;
+    --grn: #1ed760;
     --red: #ff453a;
     --amb: #ff9f0a;
     --blu: #0a84ff;
@@ -153,7 +153,7 @@
   .cal-day.empty { border-color: transparent; background: transparent; cursor: default; }
   .cal-day.future { opacity: .28; cursor: not-allowed; }
   .cal-day.today { border-color: var(--blu); box-shadow: inset 0 0 0 1px var(--blu); }
-  .cal-day.win { background: rgba(48,209,88,0.16); border-color: rgba(48,209,88,0.45); color: var(--grn); }
+  .cal-day.win { background: rgba(30,215,96,0.16); border-color: rgba(30,215,96,0.45); color: var(--grn); }
   .cal-day.lose { background: rgba(255,69,58,0.16); border-color: rgba(255,69,58,0.45); color: var(--red); }
   .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
   .cal-preview {
@@ -179,7 +179,7 @@
   .chart { background: var(--tile); border: 1px solid var(--line); border-radius: 22px; padding: 11px 14px 9px; }
   .chart-top { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 700; color: var(--mut); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 5px; }
   .chart-badge { padding: 2px 8px; border-radius: 99px; font-size: 10px; font-weight: 700; }
-  .chart-badge.ok { color: var(--grn); background: rgba(48,209,88,0.13); }
+  .chart-badge.ok { color: var(--grn); background: rgba(30,215,96,0.13); }
   .chart-badge.warn { color: var(--red); background: rgba(255,69,58,0.16); }
   svg { width: 100%; height: 60px; overflow: visible; display: block; }
 
@@ -342,7 +342,7 @@
   #qSave { background:#ff1010; color:#000; }
   @media (min-width:900px) and (min-height:500px) { .chart svg { flex:1 1 0; height:auto; min-height:180px; } }
   .tile .chg { display:inline-block; margin-top:5px; padding:2px 8px; border-radius:99px; font-size:10px; font-weight:700; color:var(--mut); background:rgba(128,128,128,.14); white-space:nowrap; }
-  .tile .chg.ok { color:#30d158; background:rgba(48,209,88,.14); }
+  .tile .chg.ok { color:#1ed760; background:rgba(30,215,96,.14); }
   .tile .chg.warn { color:#ff453a; background:rgba(255,69,58,.18); }
   .tile .chg.zero { color:#38bdf8; background:rgba(56,189,248,.16); }
   .modal .box.guide { width:min(520px,100%); max-height:100%; overflow:auto; display:block; text-align:left; padding:0 20px 22px; font-size:13px; line-height:1.5; }
@@ -358,7 +358,7 @@
   .guide li { display:flex; gap:12px; align-items:center; padding:10px 12px; border-radius:16px; background:var(--tile); border:1px solid var(--line); }
   .guide li i { flex:none; width:44px; text-align:center; font-style:normal; font-weight:800; font-size:16px; }
   .guide li div > b { display:block; }
-  .guide .good i { color:#30d158; } .guide .bad i { color:#ff453a; }
+  .guide .good i { color:#1ed760; } .guide .bad i { color:#ff453a; }
   @media (max-width:420px) { .hdr-menu { gap:4px; } .hdr-menu .icon-btn { padding:0 8px; } }
   .hdr-menu .icon-btn { white-space:nowrap; }
   @media (max-width:420px) { .hdr-menu .icon-btn { font-size:10.5px; padding:0 7px; } .app:has(#screenMenu.active) .brand { font-size:11px; } }
@@ -386,7 +386,7 @@
   .guide li { padding:13px 14px; gap:14px; }
   .guide li i { width:42px; height:42px; display:grid; place-items:center; border-radius:13px; background:rgba(128,128,128,.14); color:#ff1010; font-size:17px; }
   .guide li div > b { font-size:15.5px; margin-bottom:2px; }
-  .guide .good i { color:#30d158; } .guide .bad i { color:#ff453a; }
+  .guide .good i { color:#1ed760; } .guide .bad i { color:#ff453a; }
   .guide h3 { margin:6px 0 8px; } .guide ul + h3 { margin-top:16px; }
   .guide p { margin-bottom:10px; }
   .goal div { animation:gPop .55s cubic-bezier(.34,1.56,.64,1) both; } .goal div:last-child { animation-delay:.15s; }
@@ -409,19 +409,19 @@
   .cal-stats div + div { border-left:1px solid var(--line); }
   .cal-stats b { display:block; font:800 28px Sora,system-ui,sans-serif; font-variant-numeric:tabular-nums; }
   .cal-stats span { font-size:12px; color:var(--mut); }
-  .cal-stats .fire b { color:#ff9f0a; } .cal-stats .won b { color:#30d158; } .cal-stats .lost b { color:#ff453a; }
+  .cal-stats .fire b { color:#ff9f0a; } .cal-stats .won b { color:#1ed760; } .cal-stats .lost b { color:#ff453a; }
   .cal-head h2 { font:800 20px Sora,system-ui,sans-serif; }
   .cal-nav .icon-btn { width:38px; height:38px; padding:0; border-radius:50%; font-size:20px; }
   .cal-day { position:relative; border-radius:12px; border-color:transparent; }
   .cal-day i { font-style:normal; font-size:10px; line-height:10px; height:10px; font-weight:900; }
-  .cal-day.win { background:rgba(48,209,88,.24); border-color:#30d158; }
+  .cal-day.win { background:rgba(30,215,96,.24); border-color:#1ed760; }
   .cal-day.lose { background:rgba(255,69,58,.2); border-color:#ff453a; }
   .cal-day.saved { border-color:#ff9f0a; color:#ff9f0a; }
   .cal-day.sel { outline:2px solid var(--txt); outline-offset:2px; }
   .cal-legend { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; font-size:11px; color:var(--mut); }
   .cal-legend span { display:flex; align-items:center; gap:5px; }
   .cal-legend i { font-style:normal; font-weight:900; }
-  .cal-legend .w { color:#30d158; } .cal-legend .l { color:#ff453a; } .cal-legend .p { color:#ff9f0a; }
+  .cal-legend .w { color:#1ed760; } .cal-legend .l { color:#ff453a; } .cal-legend .p { color:#ff9f0a; }
   .cal-legend .t { width:10px; height:10px; border-radius:3px; background:#ff1010; }
   .prev-nums { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   .prev-nums div { padding:10px 12px; border-radius:14px; background:var(--tile); }
@@ -599,7 +599,11 @@
 #mood i{position:absolute;inset:0;background:var(--c);animation:fill .7s cubic-bezier(.4,0,.2,1) both;transition:opacity .6s}
 #mood i.out{opacity:0}
 @keyframes fill{from{clip-path:circle(0 at 50% 45%)}to{clip-path:circle(150% at 50% 45%)}}
-#mood [data-m=crisis]{--c:#4a0606}#mood [data-m=highpop],#mood [data-m=win]{--c:#093d1c}#mood [data-m=promise]{--c:#06245c}#mood [data-m=special]{--c:#f5c400}
+#mood [data-m=crisis]{--c:radial-gradient(120% 80% at 50% 0,#c8102e 0,#7a0719 38%,#35030c 72%,#160105 100%)}#mood [data-m=highpop],#mood [data-m=win]{--c:#1db954}
+#mood i[data-m=crisis]::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(255,30,60,.38));animation:alarm 1.6s ease-in-out infinite}
+@keyframes alarm{0%,100%{opacity:.25}50%{opacity:1}}
+html:is([data-theme=night],[data-theme=light-readable]) #mood i::after{display:none}
+@media(prefers-reduced-motion:reduce){#mood i[data-m=crisis]::after{animation:none;opacity:.6}}#mood [data-m=promise]{--c:#06245c}#mood [data-m=special]{--c:#f5c400}
 body[data-m]{--panel:rgba(0,0,0,.28);--bd:rgba(255,255,255,.28)}
 body[data-m=special]{--txt:#171200;--mut:#3f3500;--panel:#fff3b0;--bd:#8a7000;color:var(--txt)}
 body[data-m] .app{background:transparent!important;border-color:var(--bd);box-shadow:none}
@@ -633,7 +637,7 @@ html[data-theme=night] .prom button{background:#18294a;color:#d6e4f7}
 .min-card span.min-hint{font-style:italic}
 .min-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .min-chips i{font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid currentColor}
-.min-chips .up{color:#30d158}.min-chips .dn{color:#ff6961}
+.min-chips .up{color:#1ed760}.min-chips .dn{color:#ff6961}
 .min-power{display:block;font-size:12.5px;font-weight:700;line-height:1.4;padding:8px 10px;border-radius:12px;border:1px dashed var(--c);color:var(--txt)}
 /* przewodnik po ekranie gry */
 #tChoices{display:grid;gap:6px}#tChoices div{padding:11px;border-radius:12px;background:var(--tile);font-weight:700}
@@ -822,7 +826,7 @@ html[data-theme=night] .prom button{background:#18294a;color:#d6e4f7}
 .edt{grid-column:1/-1;display:grid;gap:4px;padding:14px 16px;border-radius:20px;border:2px dashed rgba(128,128,128,.45);background:var(--tile);cursor:grab;user-select:none;transition:transform .15s,border-color .15s}
 .edt:is([data-k=debt],[data-k=pop]){grid-column:auto}
 .edt small{color:var(--mut);font-size:12px}.edt b{font-size:19px}
-.edt svg{width:100%;height:34px;fill:none;stroke:#30d158;stroke-width:3}
+.edt svg{width:100%;height:34px;fill:none;stroke:#1ed760;stroke-width:3}
 .edt.drag{transform:scale(1.03);border-color:#ff1010;cursor:grabbing}
 #editor footer{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}
 #editor footer button{min-height:50px;border:0;border-radius:15px;background:rgba(128,128,128,.18);color:var(--txt);font-weight:700;cursor:pointer}
@@ -951,7 +955,7 @@ body:has(#screenCal.active) .app{background:transparent;border-color:var(--edge)
 body:has(#screenCal.active) .brand{color:var(--txt)}
 @media (min-width:900px) and (min-height:500px){.app:has(#screenCal.active) .hdr{width:100%;max-width:1040px;margin:0 auto}}
 #screenCal #prevDate{font-size:17px}
-#screenCal .cal-day.win{background:rgba(48,209,88,.2)!important;border-color:rgba(48,209,88,.6)}
+#screenCal .cal-day.win{background:rgba(30,215,96,.2)!important;border-color:rgba(30,215,96,.6)}
 #screenCal .cal-day.lose{background:rgba(255,69,58,.18)!important;border-color:rgba(255,69,58,.6)}
 #screenCal .cal-day.saved{border-color:#ff9f0a}
 #screenCal .cal-day.today{background:var(--grad)!important;border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(61,100,220,.45);font-weight:800}
@@ -1001,7 +1005,7 @@ body:has(#screenCal.active) .brand{color:var(--txt)}
 .guide li{align-items:center;gap:14px;padding:12px 14px;border-radius:18px;font-size:14.5px;line-height:1.5;background:var(--glass);border-color:var(--edge)}
 .guide li i{flex:none;width:44px;height:44px;border-radius:14px;font-size:17px;color:var(--txt);background:rgba(61,139,255,.18)}
 .guide li div>b{font-size:15.5px;line-height:1.35;margin-bottom:2px}
-.guide .good i{color:#30d158;background:rgba(48,209,88,.15)}
+.guide .good i{color:#1ed760;background:rgba(30,215,96,.15)}
 .guide .bad i{color:#ff6961;background:rgba(255,69,58,.16)}
 .guide .goal{margin:0 0 10px}
 .guide .goal div{background:var(--glass);border-color:var(--edge)}
@@ -1065,7 +1069,7 @@ body:has(#screenMenu.active) #screenMenu #openCalBtn:hover,#screenMenu .gtip #me
 .gd ul{list-style:none;display:grid;gap:10px}
 .gd li{display:flex;align-items:center;gap:16px;padding:16px;border-radius:20px;border:1px solid var(--edge);background:var(--glass)}
 .gd li i{flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:rgba(61,139,255,.18);font:800 17px system-ui,sans-serif;font-style:normal}
-.gd li.good i{color:#30d158;background:rgba(48,209,88,.15)}
+.gd li.good i{color:#1ed760;background:rgba(30,215,96,.15)}
 .gd li.bad i{color:#ff6961;background:rgba(255,69,58,.16)}
 .gd li b{display:block;font-size:17px;line-height:1.35}
 .gd li span{display:block;font-size:15px;line-height:1.5;color:var(--mut)}
@@ -1080,7 +1084,7 @@ body:has(#screenMenu.active) #screenMenu #openCalBtn:hover,#screenMenu .gtip #me
 .gd-demo>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06)}
 .gd-demo em{font-style:normal;font-weight:700}
 .gd-demo u{text-decoration:none;display:inline-block;margin-left:6px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700}
-.gd-demo u.ok{color:#30d158;background:rgba(48,209,88,.14)}
+.gd-demo u.ok{color:#1ed760;background:rgba(30,215,96,.14)}
 .gd-demo u.no{color:#ff6961;background:rgba(255,69,58,.16)}
 .gd details{margin-bottom:10px}
 .gd summary{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;border-radius:18px;border:1px solid var(--edge);background:var(--glass);font-weight:700;font-size:16px;cursor:pointer;list-style:none}
@@ -1132,6 +1136,97 @@ body:has(#screenMenu.active) #screenMenu #openCalBtn:hover,#screenMenu .gtip #me
  #screenMenu .cta{min-height:clamp(54px,9.5vh,68px);font-size:16.5px}
  #playTodayBtn::before,#openCalBtn::before,#menuGuide::before{width:22px;height:22px}
 }
+
+/* === okno z wynikiem === */
+#endPop.end-win{--acc:#1ed760;--on:#000}
+#endPop.end-lose{--acc:#ff4d63;--on:#000}
+#endPop .endbox{width:min(400px,100%);max-height:100%;overflow:auto;display:grid;justify-items:center;gap:10px;text-align:center;padding:22px 20px 14px;border-radius:26px;background:#121212;color:#fff;border:2px solid var(--acc);box-shadow:0 0 50px color-mix(in srgb,var(--acc) 40%,transparent)}
+#endPop .end-icon{font-size:36px;width:68px;height:68px;display:grid;place-items:center;border-radius:50%;background:var(--acc)}
+#endPop h2{font:800 26px/1.15 Sora,system-ui,sans-serif}
+#endPop p{font-size:15px;line-height:1.45;color:#d4d4d4}
+.end-stats{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.end-stats div{display:grid;gap:2px;padding:10px 4px;border-radius:14px;background:#242424}
+.end-stats b{white-space:nowrap;font:800 18px Sora,system-ui,sans-serif}
+.end-stats span{font-size:12px;color:#b3b3b3}
+#endPop button{width:100%;min-height:46px;border:0;border-radius:99px;font:700 15px system-ui,sans-serif;cursor:pointer;background:#2a2a2a;color:#fff}
+#endPop .go{background:var(--acc);color:var(--on)}
+#endPop .x{min-height:34px;background:none;color:#b3b3b3}
+
+/* jasne zielone tło: ciemne kafelki i czarne napisy poza nimi */
+html[data-theme=crimson-55] body:is([data-m=highpop],[data-m=win]){--panel:rgba(0,0,0,.8);--bd:rgba(0,0,0,.25)}
+html[data-theme=crimson-55] body:is([data-m=highpop],[data-m=win]) :is(.brand,#nextDailyTxt){color:#000!important}
+html[data-theme=crimson-55] body:is([data-m=highpop],[data-m=win]) .app :is(.icon-btn,#copyBtn){background:rgba(0,0,0,.8)!important;color:#fff}
+
+/* === dłuższe opisy: zwinięte do 2 linii === */
+.clamp{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.more{justify-self:start;background:none;border:0;padding:4px 0;color:inherit;font:700 13px system-ui,sans-serif;text-decoration:underline;cursor:pointer;opacity:.85}
+
+/* === rozwinięty opis przewija się w swoim kafelku === */
+.open{display:block;max-height:min(180px,30vh);overflow-y:auto;overscroll-behavior:contain;padding-right:8px;scrollbar-width:thin}
+/* === reakcja kraju === */
+body .app #screenGame #reactBox.react{position:relative;padding:16px 18px 16px 20px;border-radius:22px;border:1px solid rgba(255,255,255,.16)!important;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.28);font-size:15.5px;line-height:1.5;text-align:left}
+#reactBox::before{content:'';position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(#ff3b4e,#3d8bff)}
+#reactBox small{display:flex;align-items:center;gap:10px;margin-bottom:10px;font:800 14px Sora,system-ui,sans-serif;text-transform:none;letter-spacing:0;color:inherit}
+#reactBox small::before{content:'📣';width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:rgba(128,128,128,.22);font-size:17px}
+#reactTxt{display:block}
+#reactBox .react em,#reactTxt em{margin-top:8px;padding:8px 12px;border-radius:12px;background:rgba(128,128,128,.18);color:inherit!important;font-size:13px}
+/* === powiadomienie jak w telefonie === */
+#screenGame #banner{display:none!important}
+#toast{position:fixed;z-index:990;top:calc(10px + env(safe-area-inset-top,0px));left:50%;translate:-50% 0;width:min(440px,calc(100% - 20px));display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:14px;border-radius:24px;background:rgba(30,30,34,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.55);color:#fff;text-align:left;animation:toast .45s cubic-bezier(.16,1,.3,1)}
+#toast i{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#ff5263,#b00d25);font-style:normal;font-size:20px}
+#toast b{display:block;font:800 15px/1.3 Sora,system-ui,sans-serif;margin-bottom:3px}
+#toast p{margin:0;font-size:13.5px;line-height:1.45;color:#dcdce1;max-height:30vh;overflow-y:auto}
+#toast button{width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:15px;cursor:pointer}
+#toast button:hover{background:rgba(255,255,255,.24)}
+@keyframes toast{from{opacity:0;transform:translateY(-120%)}}
+@media(prefers-reduced-motion:reduce){#toast{animation:none}}
+
+/* === karta reakcji kraju 2.0 === */
+#reactBox::before,#reactBox small{display:none!important}
+body .app #screenGame #reactBox.react{padding:14px!important}
+.rx{display:grid;gap:10px}
+.rx.good{--t:#1ed760}.rx.bad{--t:#ff4d63}.rx.mid{--t:#ffb020}.rx.calm{--t:#4cc2ff}
+.rx-head{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:#141418;color:#fff;border-left:5px solid var(--t)}
+.rx-head i{font-style:normal;font-size:28px}
+.rx-head strong{font:800 17px/1.25 Sora,system-ui,sans-serif}
+.rx p{margin:0;font-size:15.5px;line-height:1.45}
+.rx .rx-revolt{font-weight:800}
+.rx-row{display:grid;grid-template-columns:1fr auto 74px;align-items:center;gap:10px;font-size:14px}
+.rx-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rx-row u{text-decoration:none;text-align:center;padding:4px 0;border-radius:99px;background:#141418;color:#bbb;font:800 12px system-ui,sans-serif}
+.rx-row.up u{color:#1ed760}.rx-row.down u{color:#ff6577}
+.rx-bar{position:relative;height:8px;border-radius:9px;background:rgba(128,128,128,.28);overflow:hidden}
+.rx-bar i{display:block;height:100%;width:var(--b);background:var(--t);border-radius:9px;animation:rxbar .9s cubic-bezier(.16,1,.3,1) .15s backwards}
+.rx-bar::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:currentColor;opacity:.7}
+@keyframes rxbar{from{width:var(--a)}}
+.rx summary{cursor:pointer;font-weight:800;font-size:13px;padding:6px 0}
+.rx ul{list-style:none;margin:4px 0 0;padding:0 4px 0 0;display:grid;gap:6px;max-height:min(160px,28vh);overflow-y:auto}
+.rx li{padding:8px 12px;border-radius:12px;background:rgba(128,128,128,.18);font-size:13px}
+.app.nonotes .rx details{display:none}
+@media(prefers-reduced-motion:reduce){.rx-bar i{animation:none}}
+/* === czytelne ostrzeżenie === */
+#toast{grid-template-columns:auto 1fr auto;align-items:center;row-gap:12px}
+#toast b{margin:0;font-size:16px}
+#toast dl{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin:0;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.4}
+#toast dt{color:#ff8592;font-weight:800}
+#toast dd{margin:0;color:#e8e8ec}
+#toast strong{color:#fff}
+
+/* === reakcja pod długiem i poparciem === */
+#screenGame #reactBox{order:1}
+body .app #screenGame #reactBox.react{padding:10px!important;font-size:14px}
+#reactBox .rx{gap:8px}
+#reactBox .rx p{font-size:14px;padding:0 4px}
+#reactBox .rx-head{padding:8px 12px}
+#reactBox .rx-head i{font-size:22px}
+#reactBox .rx-head strong{font-size:15px}
+.rx details{border-radius:12px;background:rgba(128,128,128,.14);padding:0 10px}
+.rx details[open]{padding-bottom:10px}
+.rx summary{padding:10px 0}
+.rx-stats summary span{float:right;display:inline-flex;gap:6px}
+.rx-stats summary u{text-decoration:none;padding:2px 8px;border-radius:99px;background:#141418;color:#bbb;font-size:12px}
+.rx-stats summary u.up{color:#1ed760}.rx-stats summary u.down{color:#ff6577}
+.rx-stats .rx-row{margin:6px 0}
 </style>
 </head>
 <body>
@@ -1163,7 +1258,7 @@ body:has(#screenMenu.active) #screenMenu #openCalBtn:hover,#screenMenu .gtip #me
 <div id="drawer" hidden><nav aria-label="Menu gry"><header><b>Menu</b><button type="button" id="drX" aria-label="Zamknij">✕</button></header>
   <div class="cats">
 <section><h3>Nawigacja</h3><button type="button" id="navMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg><span>Menu gry<small>Ekran startowy z dzisiejszym wyzwaniem</small></span></button><button type="button" id="navCal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span>Kalendarz<small>Zagraj inne dni i sprawdź wyniki</small></span></button><button type="button" id="guideBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>Poradnik<small>Zasady, premie i kary</small></span></button><a id="navOther" href="https://my55.pl/gry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Inne gry<small>Przejdź do my55.pl/gry</small></span></a></section>
-<section><h3>Ustawienia gry</h3><button type="button" id="timerBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M12 4a9 9 0 100 18 9 9 0 000-18zM9 2h6"/></svg><span>Limit czasu<small>Pilna sprawa: 12 sekund na decyzję, potem kara. Po wyłączeniu nie ma odliczania, z wyjątkiem dzisiejszego Daily.</small></span></button><button type="button" id="longBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg><span>Więcej czasu<small>20 sekund zamiast 12 na pilną sprawę. Nie działa w dzisiejszym Daily.</small></span></button><button type="button" id="confirmBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg><span>Potwierdzanie decyzji<small>Opcję trzeba kliknąć dwa razy, żeby nie wybrać jej przez przypadek.</small></span></button><button type="button" id="chartBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M7 15l4-4 3 3 5-6"/></svg><span>Wykres sondaży<small>Pokazuje poparcie z kolejnych miesięcy.</small></span></button><button type="button" id="notesBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h9"/></svg><span>Szczegóły decyzji<small>Premie, kary i ostrzeżenia pod reakcją kraju.</small></span></button><button type="button" id="vibBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v16H9zM5 8v8M19 8v8"/></svg><span>Wibracje<small>Krótka wibracja po decyzji, jeśli telefon to obsługuje.</small></span></button></section>
+<section><h3>Ustawienia gry</h3><button type="button" id="timerBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M12 4a9 9 0 100 18 9 9 0 000-18zM9 2h6"/></svg><span>Limit czasu<small>Pilna sprawa: 12 sekund na decyzję, potem kara. Po wyłączeniu nie ma odliczania, z wyjątkiem dzisiejszego Daily.</small></span></button><button type="button" id="alertBtn" class="sw" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg><span>Ostrzeżenia<small>Powiadomienia wyskakujące u góry, gdy rząd traci większość.</small></span></button><button type="button" id="longBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg><span>Więcej czasu<small>20 sekund zamiast 12 na pilną sprawę. Nie działa w dzisiejszym Daily.</small></span></button><button type="button" id="confirmBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg><span>Potwierdzanie decyzji<small>Opcję trzeba kliknąć dwa razy, żeby nie wybrać jej przez przypadek.</small></span></button><button type="button" id="chartBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M7 15l4-4 3 3 5-6"/></svg><span>Wykres sondaży<small>Pokazuje poparcie z kolejnych miesięcy.</small></span></button><button type="button" id="notesBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h9"/></svg><span>Szczegóły decyzji<small>Premie, kary i ostrzeżenia pod reakcją kraju.</small></span></button><button type="button" id="vibBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v16H9zM5 8v8M19 8v8"/></svg><span>Wibracje<small>Krótka wibracja po decyzji, jeśli telefon to obsługuje.</small></span></button></section>
 <section><h3>Dźwięk</h3><button type="button" id="musicBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span>Muzyka<small>Podkład, który zmienia się z sytuacją w grze</small></span></button><label class="vol"><span>Głośność muzyki<output></output></span><input type="range" min="0" max="100" step="5" data-vol="musicVol"></label><button type="button" id="soundBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 010 6M19 6a8 8 0 010 12"/></svg><span>Dźwięki<small>Sygnały po każdej decyzji</small></span></button><label class="vol"><span>Głośność dźwięków<output></output></span><input type="range" min="0" max="100" step="5" data-vol="sfxVol"></label></section>
 <section><h3>Wygląd</h3><button type="button" id="nightBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/></svg><span>Tryb nocny<small>Nocny wariant kolorów</small></span></button><button type="button" id="fxBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg><span>Efekty<small>Ekran trzęsie się po dużym spadku poparcia, a po wygranej leci konfetti. Nie wpływa na wynik.</small></span></button><button type="button" id="a11y" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19L9 5l6 14M5 14h8M15 19l3-8 3 8M16 16h4"/></svg><span>Czytelność<small>Motyw, rozmiar i odstępy tekstu</small></span></button><div class="vol"><span>Tło gry</span><div class="swatches"><button type="button" data-bgc="" style="--c:radial-gradient(70% 90% at 0 45%,rgba(200,20,40,0.34),transparent 70%),radial-gradient(70% 90% at 100% 45%,rgba(20,90,220,0.38),transparent 70%),#07080c" title="Klasyk" aria-label="Tło: Klasyk"></button><button type="button" data-bgc="swap" style="--c:radial-gradient(70% 90% at 0 45%,rgba(20,90,220,0.38),transparent 70%),radial-gradient(70% 90% at 100% 45%,rgba(200,20,40,0.34),transparent 70%),#07080c" title="Zamiana stron" aria-label="Tło: Zamiana stron"></button><button type="button" data-bgc="top" style="--c:radial-gradient(80% 70% at 15% 0,rgba(200,20,40,0.42),transparent 70%),radial-gradient(80% 70% at 85% 0,rgba(20,90,220,0.46),transparent 70%),#07080c" title="Światła sali" aria-label="Tło: Światła sali"></button><button type="button" data-bgc="bottom" style="--c:radial-gradient(80% 70% at 15% 100%,rgba(200,20,40,0.42),transparent 70%),radial-gradient(80% 70% at 85% 100%,rgba(20,90,220,0.46),transparent 70%),#07080c" title="Świt" aria-label="Tło: Świt"></button><button type="button" data-bgc="cross" style="--c:radial-gradient(90% 90% at 0 0,rgba(200,20,40,0.46),transparent 70%),radial-gradient(90% 90% at 100% 100%,rgba(20,90,220,0.5),transparent 70%),#07080c" title="Na skos" aria-label="Tło: Na skos"></button><button type="button" data-bgc="debate" style="--c:linear-gradient(105deg,#3d0a12,#10080d 46%,#080b16 54%,#0a2250)" title="Debata" aria-label="Tło: Debata"></button><button type="button" data-bgc="calm" style="--c:radial-gradient(70% 90% at 0 45%,rgba(200,20,40,0.15),transparent 70%),radial-gradient(70% 90% at 100% 45%,rgba(20,90,220,0.18),transparent 70%),#050507" title="Cisza" aria-label="Tło: Cisza"></button></div></div><label class="vol"><span>Rozmiar tekstu<output id="txtOut"></output></span><input type="range" id="txtSize" min="80" max="140" step="5"></label></section><section><h3>Układ gry</h3><button type="button" id="editBtn"><span>Dostosuj układ<small>Przeciągaj kafelki na podglądzie gry i zapisz</small></span></button></section>
 </div>
@@ -1356,7 +1451,7 @@ function floatText(el, txt, color) {
 }
 function burstConfetti(count=34) {
   if (prefs().fx === false) return;
-  const colors = ['#30d158','#0a84ff','#ff9f0a','#f5f5f7','#bf5af2'];
+  const colors = ['#1ed760','#0a84ff','#ff9f0a','#f5f5f7','#bf5af2'];
   const cx = window.innerWidth/2, cy = window.innerHeight/2;
   for (let i=0;i<count;i++) {
     const p = document.createElement('div');
@@ -1656,6 +1751,7 @@ const CRISIS_EVENTS = [
 // === NAWIGACJA ===
 const $ = id => document.getElementById(id);
 function showScreen(name) {
+  if (name !== 'screenGame') $('endPop')?.remove();
   document.getElementById('minOv')?.remove();
   $('navMenu').hidden = name === 'screenMenu';
   $('navCal').hidden = name !== 'screenMenu';
@@ -2439,7 +2535,7 @@ const MINISTERS = [
   { id:'pr', name:'Anna Nowak', role:'Wizerunek', suit:'#be123c', tie:'#f5f5f7', hair:'#5c3a21', skin:'#ffdbac', glasses:false,
     hint:'Myśli o nagłówkach i sondażach. Łagodzi ciosy, choć ktoś za to płaci.',
     apply: b => ({ d: b.d + 6, p: b.p + 5, r: 'Minister Wizerunku zrobiła z tego hit w mediach. Poparcie rośnie, rachunek też.' }) },
-  { id:'ryzyko', name:'Piotr Zieliński', role:'Strategia', suit:'#166534', tie:'#30d158', hair:'#1f2937', skin:'#e0ac69', glasses:false,
+  { id:'ryzyko', name:'Piotr Zieliński', role:'Strategia', suit:'#166534', tie:'#1ed760', hair:'#1f2937', skin:'#e0ac69', glasses:false,
     hint:'Zawsze szuka kompromisu, ale jego zagrania potrafią zaskoczyć.',
     apply: b => {
       const lucky = roll('lucky') < 0.55;
@@ -2610,7 +2706,7 @@ function drawChart() {
   const svg = $('chartSvg'), W = svg.clientWidth, H = svg.clientHeight;
   if (!W || !H || !game) return;
   const hist = game.popHist.slice(-12), n = hist.length;
-  const trend = i => { const x = i ? Math.round(hist[i]) - Math.round(hist[i-1]) : 0; return x > 0 ? '#30d158' : x < 0 ? '#ff453a' : '#38bdf8'; };
+  const trend = i => { const x = i ? Math.round(hist[i]) - Math.round(hist[i-1]) : 0; return x > 0 ? '#1ed760' : x < 0 ? '#ff453a' : '#38bdf8'; };
   const lo = Math.max(0, Math.floor((Math.min(40, ...hist) - 5) / 10) * 10);
   const hi = Math.min(100, Math.ceil((Math.max(50, ...hist) + 5) / 10) * 10);
   const X = i => n === 1 ? 14 : 14 + i * (W - 44) / (n - 1);
@@ -2671,9 +2767,8 @@ function updateUI() {
   $('banner').classList.toggle('show', isCrisis);
   if (isCrisis) {
     const left = pr ? pr.from + 12 - game.turn - (game.locked ? 1 : 0) : 0;
-    $('banner').textContent = '⚠️ Opozycja ma większość! Posłowie się buntują, wisi nad Tobą wotum nieufności. ' + (left > 0
-      ? `Odbij do ${YEAR_MIN}% przed końcem roku (zostało decyzji: ${left}). `
-      : `Rok się kończy, bez ${YEAR_MIN}% rząd upadnie. `) + 'W sprawie kryzysowej spadek poparcia obala rząd.';
+    $('banner').dataset.left = Math.max(0, left);
+    $('banner').textContent = `Rząd stracił większość. Cel: ${YEAR_MIN}% poparcia. Zostało decyzji: ${Math.max(0, left)}.`;
   }
   const cb = $('comboBox');
   if (game.combo >= 2 && !game.done) { cb.textContent = `⚡ Seria: ×${game.combo}`; cb.classList.add('show'); }
@@ -2907,8 +3002,8 @@ function resolveChoice(opt) {
     notes.push(`Razem w tym miesiącu: ${f(dp)} pkt (decyzja ${f(base.p)}, premie i kary ${f(dp - base.p)}).`);
   }
 
-  floatText($('debtTile'), `${d>0?'+':''}${d} mld`, d===0?'#38bdf8':(d<0?'#30d158':'#ff453a'));
-  floatText($('popTile'), `${p>0?'+':''}${p}%`, p===0?'#38bdf8':(p>0?'#30d158':'#ff453a'));
+  floatText($('debtTile'), `${d>0?'+':''}${d} mld`, d===0?'#38bdf8':(d<0?'#1ed760':'#ff453a'));
+  floatText($('popTile'), `${p>0?'+':''}${p}%`, p===0?'#38bdf8':(p>0?'#1ed760':'#ff453a'));
   $('debtTile').classList.add('bump'); $('popTile').classList.add('bump');
   setTimeout(()=>{ $('debtTile').classList.remove('bump'); $('popTile').classList.remove('bump'); }, 200);
 
@@ -2922,7 +3017,8 @@ function resolveChoice(opt) {
   if (game.debt <= 0 && game.pop > 0 && game.pop <= 50) notes.push('Dług spłacony! Do wygranej potrzebujesz poparcia > 50%. Grasz dalej.');
   if (game.debt >= DEBT_MAX - 30 && game.debt < DEBT_MAX) notes.push(`Uwaga: przy ${DEBT_MAX} mld długu państwo bankrutuje.`);
   const revolt = p < 0 && game.pop < YEAR_MIN;
-  $('reactTxt').innerHTML = opt.r + (revolt ? '<br><b>Bunt na sali rośnie.</b>' : '') + notes.map(t => `<em>${t}</em>`).join('');
+  renderReact(opt.r, revolt, notes, dp, before);
+  requestAnimationFrame(() => $('reactBox').scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
   $('reactBox').classList.add('show');
   $('choices').innerHTML = '';
   updateUI();
@@ -2938,6 +3034,24 @@ function resolveChoice(opt) {
     $('nextBtn').onclick = nextMonth;
   }
 }
+// karta reakcji: nastrój, komentarz, skutki w liczbach i zwijane premie oraz kary
+function renderReact(story, revolt, notes, dp, debtBefore) {
+  const debt = Math.round(game.debt), dd = debt - debtBefore, pop = Math.round(game.pop), was = pop - dp;
+  const [tone, face, head] = dp <= -8 ? ['bad', '😡', 'Kraj wrze']
+    : dp < 0 ? (dd < 0 ? ['mid', '😬', 'Boli, ale dług spada'] : ['bad', '👎', 'Ludzie są źli'])
+    : dp > 0 ? (dd > 0 ? ['mid', '💸', 'Radość na kredyt'] : ['good', '👏', 'Kraj bije brawo'])
+    : ['calm', '😐', 'Kraj przyjął to spokojnie'];
+  // good: czy zmiana jest dla gracza korzystna
+  const row = (name, from, to, unit, diff, good) => `<div class="rx-row ${diff ? good ? 'up' : 'down' : ''}"><span>${name}</span><b>${from} → ${to}${unit}</b><u>${diff > 0 ? '▲ +' : diff < 0 ? '▼ −' : ''}${Math.abs(diff)}</u></div>`;
+  $('reactTxt').innerHTML = `<div class="rx ${tone}">
+    <div class="rx-head"><i aria-hidden="true">${face}</i><strong>${head}</strong></div>
+    <p>${story}</p>${revolt ? '<p class="rx-revolt">🔥 Bunt na sali rośnie</p>' : ''}
+    <details class="rx-stats"><summary>Poparcie i dług<span><u class="${dp > 0 ? 'up' : dp < 0 ? 'down' : ''}">${dp > 0 ? '+' : dp < 0 ? '−' : ''}${Math.abs(dp)}%</u><u class="${dd < 0 ? 'up' : dd > 0 ? 'down' : ''}">${dd > 0 ? '+' : dd < 0 ? '−' : ''}${Math.abs(dd)} mld</u></span></summary>
+    ${row('Poparcie', was, pop, '%', dp, dp > 0)}
+    <div class="rx-bar" aria-hidden="true"><i style="--a:${was}%;--b:${pop}%"></i></div>
+    ${row('Dług', debtBefore, debt, ' mld', dd, dd < 0)}</details>
+    ${notes.length ? `<details><summary>Premie i kary (${notes.length})</summary><ul>${notes.map(t => `<li>${t}</li>`).join('')}</ul></details>` : ''}</div>`;
+}
 function nextMonth() {
   game.turn++;
   if (settlePromise()) {
@@ -2949,6 +3063,24 @@ function nextMonth() {
   renderEvent();
 }
 
+function endPopup(win, icon, title, desc, stats) {
+  $('endPop')?.remove();
+  const o = document.createElement('div');
+  o.id = 'endPop'; o.className = 'modal ' + (win ? 'end-win' : 'end-lose');
+  o.innerHTML = `<div class="endbox" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+    <span class="end-icon" aria-hidden="true">${icon}</span><h2 id="endTitle">${title}</h2><p></p>
+    <div class="end-stats">${stats.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+    <button type="button" class="go">Kalendarz dni</button><button type="button" class="share">Udostępnij wynik</button><button type="button" class="x">Zamknij</button></div>`;
+  o.querySelector('p').textContent = desc;
+  const close = () => o.remove();
+  o.querySelector('.go').onclick = () => { close(); showScreen('screenCal'); };
+  o.querySelector('.share').onclick = e => { const btn = e.currentTarget; $('copyBtn').click(); setTimeout(() => { btn.textContent = $('copyBtn').textContent; }, 300); };
+  o.querySelector('.x').onclick = close;
+  o.onclick = e => { if (e.target === o) close(); };
+  o.onkeydown = e => { if (e.key === 'Escape') close(); };
+  document.body.appendChild(o);
+  o.querySelector('.go').focus();
+}
 function finish(win, reason='') {
   game.done = true;
   stopTimer();
@@ -2966,11 +3098,19 @@ function finish(win, reason='') {
   $('banner').classList.remove('show');
   $('comboBox').classList.remove('show');
   $('evBox').className = 'event';
-  $('evCat').textContent = win ? 'Zwycięstwo' : 'Upadek rządu';
-  $('evTitle').textContent = win ? `Dług spłacony w ${game.turn} mies.` : 'Utracono władzę';
-  $('evDesc').textContent = win
-    ? `Dzień ${game.day} · Większość ${Math.round(game.pop)}% utrzymana.`
-    : (reason || `Dzień ${game.day} · Dług: ${Math.round(game.debt)} mld, poparcie: ${Math.round(game.pop)}%.`);
+  $('evCat').textContent = win ? 'Zwycięstwo' : 'Koniec kadencji';
+  const [icon, title] = win ? ['🏆', 'Dług spłacony!']
+    : game.pop <= 0 ? ['✊', 'Ulica obaliła rząd']
+    : game.debt >= DEBT_MAX ? ['💸', 'Państwo zbankrutowało']
+    : ['🗳️', 'Sejm odwołał rząd'];
+  const desc = win ? 'Kraj jest bez długu, a większość nadal stoi za Tobą. To była udana kadencja.' : (reason || 'Twój rząd stracił władzę.');
+  $('evTitle').textContent = title;
+  $('evDesc').textContent = desc;
+  const stats = [
+    [game.turn, game.turn === 1 ? 'miesiąc' : game.turn % 10 >= 2 && game.turn % 10 <= 4 && (game.turn % 100 < 12 || game.turn % 100 > 14) ? 'miesiące' : 'miesięcy'], [Math.round(game.pop) + '%', 'poparcie'], [Math.max(0, Math.round(game.debt)) + ' mld', 'dług']
+  ];
+  const done = game;
+  setTimeout(() => { if (game === done && $('screenGame').classList.contains('active')) endPopup(win, icon, title, desc, stats); }, 900);
 
   if (win) { chordWin(); burstConfetti(36); }
 
@@ -3007,10 +3147,11 @@ const PK = 'my55_pl_prefs_v1';
 const prefs = () => { try { return JSON.parse(localStorage.getItem(PK) || '{}'); } catch(_) { return {}; } };
 const savePrefs = o => { try { localStorage.setItem(PK, JSON.stringify({ ...prefs(), ...o })); } catch(_) {} };
 function vol(k) { try { const v = JSON.parse(localStorage.getItem('my55_pl_prefs_v1') || '{}')[k]; return v >= 0 && v <= 1 ? v : 1; } catch (_) { return 1; } }
-const BLOCKS = { debt:['Dług państwa','124 mld','#debtTile'], pop:['Poparcie','61%','#popTile'], month:['Miesiąc i obietnica','7','#screenGame .month'], event:['Sprawa miesiąca','Kolejki w szpitalach','#banner,#evBox'], answers:['Odpowiedzi i reakcja','Dosyp pieniędzy  ›','#reactBox,#choices,#nextBtn,#copyBtn,#nextDailyTxt'], chart:['Sondaże','<svg viewBox="0 0 200 36"><polyline points="4,26 45,20 85,30 125,14 165,18 196,8"/></svg>','#screenGame .chart'], ideo:['Mandat dnia','🤝 Prosocjalny','#ideoBox'] };
-function layoutOf(p) { const a = (Array.isArray(p.layout) ? p.layout : []).flatMap(k => k === 'hero' ? ['debt','pop'] : k).filter(k => BLOCKS[k]); return [...new Set([...a, ...Object.keys(BLOCKS)])]; }
+const BLOCKS = { debt:['Dług państwa','124 mld','#debtTile'], pop:['Poparcie','61%','#popTile'], react:['Reakcja kraju','👏 Kraj bije brawo','#reactBox'], month:['Miesiąc i obietnica','7','#screenGame .month'], event:['Sprawa miesiąca','Kolejki w szpitalach','#banner,#evBox'], answers:['Odpowiedzi i reakcja','Dosyp pieniędzy  ›','#choices,#nextBtn,#copyBtn,#nextDailyTxt'], chart:['Sondaże','<svg viewBox="0 0 200 36"><polyline points="4,26 45,20 85,30 125,14 165,18 196,8"/></svg>','#screenGame .chart'], ideo:['Mandat dnia','🤝 Prosocjalny','#ideoBox'] };
+function layoutOf(p) { const a = (Array.isArray(p.layout) ? p.layout : []).flatMap(k => k === 'hero' ? ['debt','pop'] : k).filter(k => BLOCKS[k]); if (a.length && !a.includes('react')) a.splice(a.indexOf('pop') + 1, 0, 'react'); // stare zapisane układy
+  return [...new Set([...a, ...Object.keys(BLOCKS)])]; }
 const wide = matchMedia('(min-width:900px) and (min-height:500px)');
-const PC_DEF = [['debt','pop'], ['month','event','answers'], ['chart','ideo']];
+const PC_DEF = [['debt','pop','react'], ['month','event','answers'], ['chart','ideo']];
 let homes = null; // pierwotne miejsca elementów
 function pcLayoutOf(p) {
   if (!Array.isArray(p.layoutPc)) return PC_DEF;
@@ -3087,6 +3228,7 @@ function applyPrefs() {
   soundOn = p.sound !== false;
   $('app').classList.toggle('nochart', p.chart === false);
   $('app').classList.toggle('nonotes', p.notes === false);
+  $('alertBtn').setAttribute('aria-pressed', p.alerts !== false);
   [['musicBtn', p.music !== false], ['soundBtn', soundOn], ['nightBtn', !!p.night], ['timerBtn', p.timer !== false], ['fxBtn', p.fx !== false], ['longBtn', !!p.long], ['confirmBtn', !!p.confirm], ['chartBtn', p.chart !== false], ['notesBtn', p.notes !== false], ['vibBtn', !!p.vib]].forEach(([id, on]) => $(id).setAttribute('aria-pressed', on));
   const sc = p.scale >= .8 && p.scale <= 1.4 ? p.scale : 1;
   document.documentElement.dataset.theme = th;
@@ -3349,6 +3491,61 @@ $('menuGuideX').onclick = () => { savePrefs({ noGuideTip: true }); $('gTip').hid
   document.addEventListener('visibilitychange', sync);
   sync();
 })();
+
+// === rozwijane opisy: przycisk tylko tam, gdzie tekst nie mieści się w 2 liniach ===
+function foldText(el) {
+  if (el.nextElementSibling?.classList.contains('more')) el.nextElementSibling.remove();
+  el.classList.remove('open');
+  el.classList.add('clamp');
+  if (el.scrollHeight <= el.clientHeight + 2) return el.classList.remove('clamp');
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'more'; b.textContent = 'Rozwiń';
+  b.setAttribute('aria-expanded', 'false');
+  b.onclick = () => {
+    const open = !el.classList.toggle('clamp');
+    el.classList.toggle('open', open);
+    el.scrollTop = 0;
+    b.textContent = open ? 'Zwiń' : 'Rozwiń';
+    b.setAttribute('aria-expanded', open);
+  };
+  el.after(b);
+}
+const folded = new WeakMap();
+function foldAll() {
+  document.querySelectorAll('#evDesc').forEach(el => {
+    const key = el.textContent;
+    if (!el.offsetParent || folded.get(el) === key) return;
+    foldText(el);
+    folded.set(el, key);
+  });
+}
+new MutationObserver(() => requestAnimationFrame(foldAll))
+  .observe($('screenGame'), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'style'] });
+addEventListener('resize', () => requestAnimationFrame(foldAll));
+
+// === ostrzeżenia z gry jako powiadomienie z przyciskiem X ===
+function syncToast() {
+  const src = $('banner'), playing = $('screenGame').classList.contains('active') && !game?.done;
+  if (game && game.pop >= YEAR_MIN) game.warned = false; // kryzys minął, następny ostrzeże od nowa
+  if (!playing || !src.classList.contains('show') || prefs().alerts === false) return $('toast')?.remove();
+  if (game.warned) return; // w tym kryzysie już było
+  game.warned = true;
+  writeSave(game.day, game);
+  $('toast')?.remove();
+  const left = Number(src.dataset.left);
+  const t = document.createElement('div');
+  t.id = 'toast'; t.setAttribute('role', 'alert');
+  t.innerHTML = `<i aria-hidden="true">⚠️</i><b>Rząd stracił większość</b><button type="button" aria-label="Zamknij powiadomienie">✕</button>
+    <dl><dt>Cel</dt><dd>Wróć do <strong>${YEAR_MIN}% poparcia</strong></dd>
+    <dt>Czas</dt><dd>${left > 0 ? `Decyzje do końca roku: <strong>${left}</strong>` : '<strong>Rok właśnie się kończy</strong>'}</dd>
+    <dt>Uwaga</dt><dd>W kryzysie każdy spadek poparcia <strong>kończy grę</strong></dd></dl>`;
+  t.querySelector('button').onclick = () => t.remove();
+  document.body.appendChild(t);
+}
+$('alertBtn').onclick = () => { savePrefs({ alerts: prefs().alerts === false }); applyPrefs(); syncToast(); };
+const toastWatch = new MutationObserver(syncToast);
+toastWatch.observe($('banner'), { childList: true, attributes: true, attributeFilter: ['class'] });
+toastWatch.observe($('screenGame'), { attributes: true, attributeFilter: ['class'] });
 </script>
 </body>
 </html>
