@@ -1228,6 +1228,26 @@ body .app #screenGame #reactBox.react{padding:10px!important;font-size:14px}
 .rx-stats summary u.up{color:#1ed760}.rx-stats summary u.down{color:#ff6577}
 .rx-stats .rx-row{margin:6px 0}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kadencja">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+#instDlg{margin:auto;width:min(92vw,360px);padding:22px;border-radius:22px;border:1px solid #333;background:#121215;color:#f5f5f7;line-height:1.5}
+#instDlg::backdrop{background:rgba(0,0,0,.75)}
+#instDlg ol{margin:12px 0 16px 20px}
+#instDlg li{margin-bottom:6px}
+#instDlg button{width:100%;padding:12px;border:0;border-radius:999px;background:#1ed760;color:#000;font-weight:800;cursor:pointer}
+#instTip{position:fixed;z-index:900;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:426px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(110deg,#3a101c,#101a36);color:#f5f5f7;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+#instTip[hidden]{display:none}
+#instTip img{width:44px;height:44px;border-radius:11px}
+#instTip p{flex:1;font-size:12px;line-height:1.35;color:#d1d1d6}
+#instTip b{display:block;font-size:14px;color:#fff}
+#instTip button{border:0;border-radius:999px;cursor:pointer;font-weight:800;font-size:12px;padding:9px 13px;color:#fff;background:linear-gradient(90deg,#c8203a,#1d63d0)}
+#instTip .x{background:none;padding:6px;font-size:15px}
+</style>
 </head>
 <body>
 <div id="fxLayer"></div>
@@ -1257,7 +1277,7 @@ body .app #screenGame #reactBox.react{padding:10px!important;font-size:14px}
 <div id="mood" aria-hidden="true"></div>
 <div id="drawer" hidden><nav aria-label="Menu gry"><header><b>Menu</b><button type="button" id="drX" aria-label="Zamknij">✕</button></header>
   <div class="cats">
-<section><h3>Nawigacja</h3><button type="button" id="navMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg><span>Menu gry<small>Ekran startowy z dzisiejszym wyzwaniem</small></span></button><button type="button" id="navCal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span>Kalendarz<small>Zagraj inne dni i sprawdź wyniki</small></span></button><button type="button" id="guideBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>Poradnik<small>Zasady, premie i kary</small></span></button><a id="navOther" href="https://my55.pl/gry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Inne gry<small>Przejdź do my55.pl/gry</small></span></a></section>
+<section><h3>Nawigacja</h3><button type="button" id="navMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg><span>Menu gry<small>Ekran startowy z dzisiejszym wyzwaniem</small></span></button><button type="button" id="instBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Zainstaluj na telefonie<small>Ikona na ekranie, jak zwykła aplikacja</small></span></button><button type="button" id="navCal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span>Kalendarz<small>Zagraj inne dni i sprawdź wyniki</small></span></button><button type="button" id="guideBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>Poradnik<small>Zasady, premie i kary</small></span></button><a id="navOther" href="https://my55.pl/gry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Inne gry<small>Przejdź do my55.pl/gry</small></span></a></section>
 <section><h3>Ustawienia gry</h3><button type="button" id="timerBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M12 4a9 9 0 100 18 9 9 0 000-18zM9 2h6"/></svg><span>Limit czasu<small>Pilna sprawa: 12 sekund na decyzję, potem kara. Po wyłączeniu nie ma odliczania, z wyjątkiem dzisiejszego Daily.</small></span></button><button type="button" id="alertBtn" class="sw" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg><span>Ostrzeżenia<small>Powiadomienia wyskakujące u góry, gdy rząd traci większość.</small></span></button><button type="button" id="longBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg><span>Więcej czasu<small>20 sekund zamiast 12 na pilną sprawę. Nie działa w dzisiejszym Daily.</small></span></button><button type="button" id="confirmBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg><span>Potwierdzanie decyzji<small>Opcję trzeba kliknąć dwa razy, żeby nie wybrać jej przez przypadek.</small></span></button><button type="button" id="chartBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M7 15l4-4 3 3 5-6"/></svg><span>Wykres sondaży<small>Pokazuje poparcie z kolejnych miesięcy.</small></span></button><button type="button" id="notesBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h9"/></svg><span>Szczegóły decyzji<small>Premie, kary i ostrzeżenia pod reakcją kraju.</small></span></button><button type="button" id="vibBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v16H9zM5 8v8M19 8v8"/></svg><span>Wibracje<small>Krótka wibracja po decyzji, jeśli telefon to obsługuje.</small></span></button><a href="https://my55.pl/prywatnosc" target="_blank" rel="noopener" style="display:block;text-align:center;padding:14px;text-decoration:underline;color:inherit">Polityka prywatności</a></section>
 <section><h3>Dźwięk</h3><button type="button" id="musicBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span>Muzyka<small>Podkład, który zmienia się z sytuacją w grze</small></span></button><label class="vol"><span>Głośność muzyki<output></output></span><input type="range" min="0" max="100" step="5" data-vol="musicVol"></label><button type="button" id="soundBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 010 6M19 6a8 8 0 010 12"/></svg><span>Dźwięki<small>Sygnały po każdej decyzji</small></span></button><label class="vol"><span>Głośność dźwięków<output></output></span><input type="range" min="0" max="100" step="5" data-vol="sfxVol"></label></section>
 <section><h3>Wygląd</h3><button type="button" id="nightBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/></svg><span>Tryb nocny<small>Nocny wariant kolorów</small></span></button><button type="button" id="fxBtn" class="sw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg><span>Efekty<small>Ekran trzęsie się po dużym spadku poparcia, a po wygranej leci konfetti. Nie wpływa na wynik.</small></span></button><button type="button" id="a11y" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19L9 5l6 14M5 14h8M15 19l3-8 3 8M16 16h4"/></svg><span>Czytelność<small>Motyw, rozmiar i odstępy tekstu</small></span></button><div class="vol"><span>Tło gry</span><div class="swatches"><button type="button" data-bgc="" style="--c:radial-gradient(70% 90% at 0 45%,rgba(200,20,40,0.34),transparent 70%),radial-gradient(70% 90% at 100% 45%,rgba(20,90,220,0.38),transparent 70%),#07080c" title="Klasyk" aria-label="Tło: Klasyk"></button><button type="button" data-bgc="swap" style="--c:radial-gradient(70% 90% at 0 45%,rgba(20,90,220,0.38),transparent 70%),radial-gradient(70% 90% at 100% 45%,rgba(200,20,40,0.34),transparent 70%),#07080c" title="Zamiana stron" aria-label="Tło: Zamiana stron"></button><button type="button" data-bgc="top" style="--c:radial-gradient(80% 70% at 15% 0,rgba(200,20,40,0.42),transparent 70%),radial-gradient(80% 70% at 85% 0,rgba(20,90,220,0.46),transparent 70%),#07080c" title="Światła sali" aria-label="Tło: Światła sali"></button><button type="button" data-bgc="bottom" style="--c:radial-gradient(80% 70% at 15% 100%,rgba(200,20,40,0.42),transparent 70%),radial-gradient(80% 70% at 85% 100%,rgba(20,90,220,0.46),transparent 70%),#07080c" title="Świt" aria-label="Tło: Świt"></button><button type="button" data-bgc="cross" style="--c:radial-gradient(90% 90% at 0 0,rgba(200,20,40,0.46),transparent 70%),radial-gradient(90% 90% at 100% 100%,rgba(20,90,220,0.5),transparent 70%),#07080c" title="Na skos" aria-label="Tło: Na skos"></button><button type="button" data-bgc="debate" style="--c:linear-gradient(105deg,#3d0a12,#10080d 46%,#080b16 54%,#0a2250)" title="Debata" aria-label="Tło: Debata"></button><button type="button" data-bgc="calm" style="--c:radial-gradient(70% 90% at 0 45%,rgba(200,20,40,0.15),transparent 70%),radial-gradient(70% 90% at 100% 45%,rgba(20,90,220,0.18),transparent 70%),#050507" title="Cisza" aria-label="Tło: Cisza"></button></div></div><label class="vol"><span>Rozmiar tekstu<output id="txtOut"></output></span><input type="range" id="txtSize" min="80" max="140" step="5"></label></section><section><h3>Układ gry</h3><button type="button" id="editBtn"><span>Dostosuj układ<small>Przeciągaj kafelki na podglądzie gry i zapisz</small></span></button></section>
@@ -3546,6 +3566,61 @@ $('alertBtn').onclick = () => { savePrefs({ alerts: prefs().alerts === false });
 const toastWatch = new MutationObserver(syncToast);
 toastWatch.observe($('banner'), { childList: true, attributes: true, attributeFilter: ['class'] });
 toastWatch.observe($('screenGame'), { attributes: true, attributeFilter: ['class'] });
+</script>
+<div id="instTip" role="region" aria-label="Instalacja gry" hidden>
+  <img src="icon-192.png" alt="">
+  <p><b id="tipTitle"></b><span id="tipText"></span></p>
+  <button type="button" id="tipGo">Zainstaluj</button>
+  <button type="button" class="x" id="tipX" aria-label="Zamknij">✕</button>
+</div>
+<dialog id="instDlg" aria-labelledby="instTitle">
+  <b id="instTitle">Zainstaluj Kadencję</b>
+  <ol id="instSteps"></ol>
+  <form method="dialog"><button>Rozumiem</button></form>
+</dialog>
+<script>
+// === instalacja na telefonie (PWA) ===
+(() => {
+  const btn = document.getElementById('instBtn'), dlg = document.getElementById('instDlg');
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(ua);
+  const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  let deferred = null;
+  btn.hidden = installed || !(ios || android);
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; btn.hidden = false; });
+  addEventListener('appinstalled', () => { deferred = null; btn.hidden = true; });
+  btn.addEventListener('click', async () => {
+    if (deferred) { const p = deferred; deferred = null; p.prompt(); return; }
+    const steps = ios
+      ? ['Otwórz tę stronę w Safari.', 'Stuknij „Udostępnij” (kwadrat ze strzałką w górę; czasem pod przyciskiem „…”).', 'Wybierz „Do ekranu początkowego”.', 'Stuknij „Dodaj”.']
+      : ['Otwórz tę stronę w Chrome.', 'Stuknij menu ⋮ w prawym górnym rogu.', 'Wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.'];
+    document.getElementById('instSteps').innerHTML = steps.map(t => `<li>${t}</li>`).join('');
+    dlg.showModal();
+  });
+  // zachęta: w menu i po skończonej grze; po zamknięciu 7 dni przerwy
+  const tip = document.getElementById('instTip'), TIP_KEY = 'kadencja_inst_tip';
+  let snooze = 0;
+  try { snooze = Number(localStorage.getItem(TIP_KEY)) || 0; } catch (_) {}
+  const quiet = () => { snooze = Date.now() + 7 * 864e5; tip.hidden = true; try { localStorage.setItem(TIP_KEY, snooze); } catch (_) {} };
+  const active = id => document.getElementById(id)?.classList.contains('active');
+  const closed = id => document.getElementById(id)?.hidden !== false;
+  const update = () => {
+    const copy = document.getElementById('copyBtn');
+    const end = active('screenGame') && copy && !copy.classList.contains('hidden');
+    const show = !btn.hidden && Date.now() > snooze && (active('screenMenu') || end) && closed('guide') && closed('drawer') && !dlg.open;
+    if (show) {
+      document.getElementById('tipTitle').textContent = end ? 'Wróć jutro jednym stuknięciem' : 'Miej Kadencję pod ręką';
+      document.getElementById('tipText').textContent = end ? 'Nowe wyzwanie codziennie. Dodaj grę do ekranu telefonu.' : 'Zainstaluj grę i otwieraj ją jak aplikację.';
+      document.getElementById('tipGo').textContent = ios ? 'Pokaż jak' : 'Zainstaluj';
+    }
+    tip.hidden = !show;
+  };
+  setTimeout(() => { update(); setInterval(update, 1000); }, 3000);
+  document.getElementById('tipX').onclick = quiet;
+  document.getElementById('tipGo').onclick = () => { quiet(); btn.click(); };
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
 </script>
 </body>
 </html>
