@@ -643,6 +643,13 @@ Zapiekanka</textarea><label class="ck"><input type="checkbox" id="wrm"> usuń wy
   <div class="row2"><button class="btn pri" id="qsvg" type="button">⬇ SVG</button><button class="btn" id="qpng" type="button">⬇ PNG</button></div></div>
   <div class="po"><div id="qro"></div></div></div></section>
 
+  <section id="p-pobieranie" class="pane" hidden><h3 style="margin-top:0">Pobieranie z TikToka <small>bez znaku wodnego</small></h3>
+<input class="field" id="dlv-url" type="url" placeholder="Wklej link z TikToka" aria-label="Link do filmu">
+<div class="row2" style="margin-bottom:1rem"><select class="field sel" id="dlv-fmt" aria-label="Format"><option value="mp4">MP4 (film)</option><option value="mp3">MP3 (dźwięk)</option></select>
+<select class="field sel" id="dlv-q" aria-label="Jakość"></select></div>
+<div class="row2"><button class="btn" type="button" id="dlv-go">Pobierz</button><button class="btn" type="button" id="dlv-paste">Wklej link</button><button class="btn" type="button" id="dlv-cover">Miniatura</button></div><p class="codes dsc" id="dlv-msg" role="status"></p><div id="dlv-prev" style="max-width:20rem"></div><div id="dlv-files" class="row2" style="flex-wrap:wrap"></div>
+<details><summary>Ostatnie linki</summary><div id="dlv-hist"></div><button class="btn" type="button" id="dlv-clear">Wyczyść historię</button></details></section>
+
   <section id="p-home" class="pane hub"><input class="field" id="hq" type="search" placeholder="Szukaj narzędzia…" autocomplete="off" aria-label="Szukaj narzędzia" style="margin-bottom:.6rem"><div id="hub"></div></section>
   <section id="p-liczby" class="pane" hidden><div class="seg" id="zmode" role="group" aria-label="Tryb losowania"><button type="button" data-zm="r">Zakres</button><button type="button" data-zm="k">Kostki</button><button type="button" data-zm="l">Lotto</button><button type="button" data-zm="s">Z listy</button></div>
   <div class="pg" style="margin-top:1rem"><div class="pc">
@@ -1750,11 +1757,12 @@ const TL=[["Tekst i znaki",[["symbole","★","Symbole","Znaki specjalne do skopi
 ["Generatory",[["hasla","✱","Hasła","Mocne hasła i frazy"],["it","№","Dane IT","PESEL, NIP, REGON, IBAN, dowód"],["nick","@","Nazwy użytkownika","Pomysły na nicki"],["qr","▣","Kody QR","Link, tekst, Wi‑Fi"],["liczby","⚄","Losowe liczby","Zakres, kostki, lotto, lista"]]],
 ["Gry i losowanie",[["kolo","◎","Koło fortuny","Losuj z własnej listy"],["punkty","＋","Punkty drużyn","Licznik wyników, zapis PNG"],["tabela","▤","Tabela drużyn","Liga z wynikami, zapis PNG"],["mapa","⌖","Losowe miejsce","Mapa Google i Wikipedia"]]],
 ["Testy urządzeń",[["tklaw","⌨","Test klawiatury","Sprawdź, czy każdy klawisz działa"],["tmysz","◍","Test myszy","Przyciski, dwuklik i kółko"],["tmik","◉","Test mikrofonu","Poziom i przebieg na żywo"],["tkam","◙","Test kamery","Obraz na żywo, wybór kamery"],["tglos","♪","Test głośników","Dźwięk w lewym i prawym kanale"],["tpiks","▩","Test martwych pikseli","Pełnokolorowa sekwencja ekranu"]]]];
+TL.push(["Pobieranie",[["pobieranie","⬇","Pobieranie z TikToka","Bez znaku wodnego, MP4 lub MP3"]]]);
 TL.push(["Minecraft",[["mc","▦","Minecraft HEX","Gradienty, czcionki, tryb prosty i zaawansowany"],["mcemoji","☺","Emoji Minecraft","Symbole do czatu, tabliczek i nazw"],["mody","⛏","Wyszukiwarka Minecraft","Mody, profile graczy (NameMC, LabyMod) i IP serwerów"],["modup","⟳","Aktualizator modów","Paczka .zip lub .mrpack na nową wersję gry i loader"]]],["",[["swieta","✦","Kalendarz świąt","Święto na każdy dzień roku"],["kalk","⌁","Kalkulator","Działania, volty, waty, przeliczniki, baterie"],["zegar","◷","Zegar i timer","Pełny ekran, stoper, minutnik"]]]);
-const ALL=(()=>{const a=TL.flatMap(([c,x])=>x.map(t=>[...t,c])),i=a.findIndex(t=>t[0]==="mody"),m=a.splice(i,1)[0];a.unshift(m);a.unshift(a.splice(a.findIndex(t=>t[0]==="modup"),1)[0]);const e=a.findIndex(t=>t[0]==="emoji");a.splice(e+1,0,["kolory","◐","Kolory HEX","Wybierz kolor i skopiuj HEX, RGB, HSL",""]);return a})(),T=["home",...ALL.map(t=>t[0])],HKW={modup:"aktualizator aktualizacja update paczka modpack zip mrpack mody fabric forge neoforge quilt minecraft wersja",mody:"namemc labymod laby nick skin gracz ip serwer lista modrinth curseforge plugin datapack minecraft",kolory:"hex rgb hsl kolor paleta color barwa"};
+const ALL=(()=>{const a=TL.flatMap(([c,x])=>x.map(t=>[...t,c])),i=a.findIndex(t=>t[0]==="mody"),m=a.splice(i,1)[0];a.unshift(m);["modup","pobieranie"].forEach(k=>a.unshift(a.splice(a.findIndex(t=>t[0]===k),1)[0]));const e=a.findIndex(t=>t[0]==="emoji");a.splice(e+1,0,["kolory","◐","Kolory HEX","Wybierz kolor i skopiuj HEX, RGB, HSL",""]);return a})(),T=["home",...ALL.map(t=>t[0])],HKW={modup:"aktualizator aktualizacja update paczka modpack zip mrpack mody fabric forge neoforge quilt minecraft wersja",mody:"namemc labymod laby nick skin gracz ip serwer lista modrinth curseforge plugin datapack minecraft",kolory:"hex rgb hsl kolor paleta color barwa"};
 function hub(q){q=(q||"").toLowerCase().trim();const r=$("#hub");r.replaceChildren();const L=ALL.filter(t=>!q||(t[2]+" "+t[3]+" "+(HKW[t[0]]||"")).toLowerCase().includes(q));
   if(!L.length){r.append(mk$("p","empty","Brak narzędzi o takiej nazwie."));return}
-  const g=mk$("div","tiles");L.forEach(([id,gl,n,d])=>{const b=mk$("button","tile"+(id==="mody"||id==="modup"?" ft":"")+(id==="modup"?" nw":""));b.type="button";const gi=mk$("span","gi",gl);if(id==="mody")gi.innerHTML=IC.pack;b.append(gi,mk$("span","tn2",n),mk$("span","td",d));if(id==="modup")b.append(mk$("span","nwb","Nowe"));b.onclick=()=>go(id);g.appendChild(b)});r.appendChild(g)}
+  const g=mk$("div","tiles");L.forEach(([id,gl,n,d])=>{const b=mk$("button","tile"+(id==="mody"||id==="modup"||id==="pobieranie"?" ft":"")+(id==="pobieranie"?" nw":""));b.type="button";const gi=mk$("span","gi",gl);if(id==="mody")gi.innerHTML=IC.pack;b.append(gi,mk$("span","tn2",n),mk$("span","td",d));if(id==="pobieranie")b.append(mk$("span","nwb","Nowe"));b.onclick=()=>go(id);g.appendChild(b)});r.appendChild(g)}
 $("#hq").oninput=e=>hub(e.target.value);
 ALL.forEach(t=>{const o=mk$("option","",t[2]);o.value=t[0];$("#tjump").appendChild(o)});
 function go(id){history.pushState(null,"","#"+id);route()}
@@ -2077,6 +2085,39 @@ syncL();
 </script>
 <script>
 document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".tile");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")});
+</script>
+<script>
+(()=>{const g=i=>document.getElementById("dlv-"+i),msg=t=>g("msg").textContent=t;
+const host=()=>{try{return new URL(g("url").value.trim()).hostname.toLowerCase()}catch{return""}};
+const is=(h,d)=>h===d||h.endsWith("."+d),tt=()=>is(host(),"tiktok.com");
+
+const fill=()=>{g("q").hidden=g("fmt").value==="mp3";g("q").replaceChildren(new Option("Najlepsza","hd",true,true),new Option("Standardowa","sd"))};
+g("fmt").onchange=fill;fill();
+const save=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);msg("Pobrano.")};
+async function tiktok(url,fmt,q){
+let j;try{j=await(await fetch("https://www.tikwm.com/api/?hd=1&url="+encodeURIComponent(url))).json()}catch{throw new Error("Serwis tikwm.com nie odpowiada. Spróbuj za chwilę.")}
+const d=j.data;if(j.code!==0||!d)throw new Error("Nie udało się odczytać filmu. Sprawdź, czy link jest poprawny i film publiczny.");
+if(fmt==="mp4"&&d.images)throw new Error("To pokaz zdjęć, nie film. Możesz pobrać z niego MP3.");
+const u=fmt==="mp3"?d.music:(q==="hd"&&d.hdplay)||d.play;if(!u)throw new Error("Brak pliku do pobrania.");
+const full=new URL(u,"https://www.tikwm.com").href;
+try{const r=await fetch(full);if(!r.ok)throw 0;save(await r.blob(),"tiktok-"+(d.id||Date.now())+"."+fmt)}
+catch{const a=document.createElement("a");a.href=full;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Otwórz plik";g("msg").replaceChildren("Przeglądarka nie pozwala zapisać pliku automatycznie. ",a," i zapisz go z menu.")}}
+const el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
+const link=(u,t)=>{if(!/^https?:/i.test(u))return el("span",t);const a=el("a",t);a.href=u;a.target="_blank";a.rel="noopener noreferrer";return a};
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{}return null};
+const show=(src,title)=>{const i=el("img");i.src=src;i.alt="Miniatura filmu";i.style.width="100%";g("prev").replaceChildren(i,el("p",title||""))};
+g("cover").onclick=async()=>{g("files").replaceChildren();const url=g("url").value.trim();
+if(tt()){msg("Szukam…");try{const d=(await(await fetch("https://www.tikwm.com/api/?url="+encodeURIComponent(url))).json()).data;const c=new URL(d.origin_cover||d.cover,"https://www.tikwm.com").href;show(c,d.title);g("files").append(link(c,"Otwórz okładkę"));(d.images||[]).forEach((u,k)=>g("files").append(link(u,"Zdjęcie "+(k+1))));msg("")}catch{msg("Nie udało się pobrać miniatury.")}}
+else msg("Wklej link do filmu z TikToka.")};
+g("paste").onclick=async()=>{try{g("url").value=(await navigator.clipboard.readText()).trim()}catch{msg("Przeglądarka nie dała dostępu do schowka. Wklej ręcznie.")}};
+g("url").onkeydown=e=>{if(e.key==="Enter")g("go").click()};
+const hist=()=>{try{return JSON.parse(store("dlv-hist"))||[]}catch{return[]}};
+const draw=()=>g("hist").replaceChildren(...hist().map(u=>{const b=el("button",u);b.type="button";b.className="btn";b.style.cssText="display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;margin:.3rem 0";b.onclick=()=>{g("url").value=u};return b}));
+g("clear").onclick=()=>{store("dlv-hist","[]");draw()};draw();
+g("go").onclick=async()=>{const url=g("url").value.trim(),h=host();
+if(!tt()){msg("Wklej pełny link z TikToka (z https://).");return}
+g("files").replaceChildren();store("dlv-hist",JSON.stringify([url,...hist().filter(u=>u!==url)].slice(0,8)));draw();g("go").disabled=true;msg("Pobieram, to może chwilę potrwać…");
+try{await tiktok(url,g("fmt").value,g("q").value)}catch(e){msg(e.message)}finally{g("go").disabled=false}}})();
 </script>
 </body>
 </html>
